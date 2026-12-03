@@ -1,0 +1,12 @@
+[submodule "linux"]
+	path = linux
+	url = https://github.com/torvalds/linux.git
+[submodule "third_party/musl"]
+	path = third_party/musl
+	url = https://git.musl-libc.org/git/musl
+[submodule "third_party/toybox"]
+	path = third_party/toybox
+	url = https://github.com/landley/toybox.git
+[submodule "third_party/limine"]
+	path = third_party/limine
+	url = https://github.com/limine-bootloader/limine.git
