@@ -10,3 +10,9 @@
 [submodule "third_party/limine"]
 	path = third_party/limine
 	url = https://github.com/limine-bootloader/limine.git
+[submodule "third_party/llvm"]
+	path = third_party/llvm
+	url = https://github.com/llvm/llvm-project.git
+[submodule "vittesh"]
+	path = vittesh
+	url = https://github.com/vitte-lang/vittesh.git
