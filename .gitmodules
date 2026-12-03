@@ -1,6 +1,7 @@
 [submodule "linux"]
 	path = linux
-	url = https://github.com/torvalds/linux.git
+	url = https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+	branch = linux-6.12.y
 [submodule "third_party/musl"]
 	path = third_party/musl
 	url = https://git.musl-libc.org/git/musl
@@ -16,3 +17,756 @@
 [submodule "vittesh"]
 	path = vittesh
 	url = https://github.com/vitte-lang/vittesh.git
+[submodule "firmware/linux-firmware"]
+	path = firmware/linux-firmware
+	url = https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+[submodule "third_party/glibc"]
+	path = third_party/glibc
+	url = https://github.com/bminor/glibc.git
+[submodule "third_party/libffi"]
+	path = third_party/libffi
+	url = https://github.com/libffi/libffi.git
+[submodule "third_party/zlib"]
+	path = third_party/zlib
+	url = https://github.com/madler/zlib.git
+[submodule "third_party/zstd"]
+	path = third_party/zstd
+	url = https://github.com/facebook/zstd.git
+[submodule "third_party/xz"]
+	path = third_party/xz
+	url = https://github.com/tukaani-project/xz.git
+[submodule "third_party/expat"]
+	path = third_party/expat
+	url = https://github.com/libexpat/libexpat.git
+[submodule "third_party/pcre2"]
+	path = third_party/pcre2
+	url = https://github.com/PCRE2Project/pcre2.git
+[submodule "third_party/libxml2"]
+	path = third_party/libxml2
+	url = https://github.com/GNOME/libxml2.git
+[submodule "third_party/libxslt"]
+	path = third_party/libxslt
+	url = https://github.com/GNOME/libxslt.git
+[submodule "third_party/sqlite"]
+	path = third_party/sqlite
+	url = https://github.com/sqlite/sqlite.git
+[submodule "third_party/libarchive"]
+	path = third_party/libarchive
+	url = https://github.com/libarchive/libarchive.git
+[submodule "third_party/ncurses"]
+	path = third_party/ncurses
+	url = https://github.com/mirror/ncurses.git
+[submodule "third_party/flex"]
+	path = third_party/flex
+	url = https://github.com/westes/flex.git
+[submodule "boot/edk2"]
+	path = boot/edk2
+	url = https://github.com/tianocore/edk2.git
+[submodule "boot/dracut"]
+	path = boot/dracut
+	url = https://github.com/dracut-ng/dracut-ng.git
+[submodule "boot/efibootmgr"]
+	path = boot/efibootmgr
+	url = https://github.com/rhboot/efibootmgr.git
+[submodule "boot/grub"]
+	path = boot/grub
+	url = https://git.savannah.gnu.org/git/grub.git
+[submodule "boot/shim"]
+	path = boot/shim
+	url = https://github.com/rhboot/shim.git
+[submodule "boot/pesign"]
+	path = boot/pesign
+	url = https://github.com/rhboot/pesign.git
+[submodule "boot/efivar"]
+	path = boot/efivar
+	url = https://github.com/rhboot/efivar.git
+[submodule "boot/u-boot"]
+	path = boot/u-boot
+	url = https://github.com/u-boot/u-boot.git
+[submodule "system/systemd"]
+	path = system/systemd
+	url = https://github.com/systemd/systemd.git
+[submodule "system/util-linux"]
+	path = system/util-linux
+	url = https://github.com/util-linux/util-linux.git
+[submodule "system/shadow"]
+	path = system/shadow
+	url = https://github.com/shadow-maint/shadow.git
+[submodule "system/dbus"]
+	path = system/dbus
+	url = https://gitlab.freedesktop.org/dbus/dbus.git
+[submodule "system/pam"]
+	path = system/pam
+	url = https://github.com/linux-pam/linux-pam.git
+[submodule "system/polkit"]
+	path = system/polkit
+	url = https://github.com/polkit-org/polkit.git
+[submodule "system/sudo"]
+	path = system/sudo
+	url = https://github.com/sudo-project/sudo.git
+[submodule "system/kmod"]
+	path = system/kmod
+	url = https://github.com/kmod-project/kmod.git
+[submodule "system/e2fsprogs"]
+	path = system/e2fsprogs
+	url = https://github.com/tytso/e2fsprogs.git
+[submodule "system/btrfs-progs"]
+	path = system/btrfs-progs
+	url = https://github.com/kdave/btrfs-progs.git
+[submodule "system/dosfstools"]
+	path = system/dosfstools
+	url = https://github.com/dosfstools/dosfstools.git
+[submodule "system/exfatprogs"]
+	path = system/exfatprogs
+	url = https://github.com/exfatprogs/exfatprogs.git
+[submodule "system/libfuse"]
+	path = system/libfuse
+	url = https://github.com/libfuse/libfuse.git
+[submodule "system/udisks"]
+	path = system/udisks
+	url = https://github.com/storaged-project/udisks.git
+[submodule "system/procps"]
+	path = system/procps
+	url = https://gitlab.com/procps-ng/procps.git
+[submodule "boot/mokutil"]
+	path = boot/mokutil
+	url = https://github.com/rhboot/mokutil.git
+[submodule "libraries/glib"]
+	path = libraries/glib
+	url = https://github.com/GNOME/glib.git
+[submodule "libraries/libusb"]
+	path = libraries/libusb
+	url = https://github.com/libusb/libusb.git
+[submodule "libraries/libevent"]
+	path = libraries/libevent
+	url = https://github.com/libevent/libevent.git
+[submodule "libraries/libuv"]
+	path = libraries/libuv
+	url = https://github.com/libuv/libuv.git
+[submodule "libraries/json-c"]
+	path = libraries/json-c
+	url = https://github.com/json-c/json-c.git
+[submodule "libraries/libyaml"]
+	path = libraries/libyaml
+	url = https://github.com/yaml/libyaml.git
+[submodule "libraries/icu"]
+	path = libraries/icu
+	url = https://github.com/unicode-org/icu.git
+[submodule "libraries/lz4"]
+	path = libraries/lz4
+	url = https://github.com/lz4/lz4.git
+[submodule "libraries/brotli"]
+	path = libraries/brotli
+	url = https://github.com/google/brotli.git
+[submodule "libraries/libpng"]
+	path = libraries/libpng
+	url = https://github.com/pnggroup/libpng.git
+[submodule "libraries/libjpeg-turbo"]
+	path = libraries/libjpeg-turbo
+	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
+[submodule "libraries/harfbuzz"]
+	path = libraries/harfbuzz
+	url = https://github.com/harfbuzz/harfbuzz.git
+[submodule "libraries/freetype"]
+	path = libraries/freetype
+	url = https://gitlab.freedesktop.org/freetype/freetype.git
+[submodule "libraries/fontconfig"]
+	path = libraries/fontconfig
+	url = https://gitlab.freedesktop.org/fontconfig/fontconfig.git
+[submodule "libraries/libpcap"]
+	path = libraries/libpcap
+	url = https://github.com/the-tcpdump-group/libpcap.git
+[submodule "libraries/libssh2"]
+	path = libraries/libssh2
+	url = https://github.com/libssh2/libssh2.git
+[submodule "libraries/sdl"]
+	path = libraries/sdl
+	url = https://github.com/libsdl-org/SDL.git
+[submodule "runtime/python"]
+	path = runtime/python
+	url = https://github.com/python/cpython.git
+[submodule "runtime/lua"]
+	path = runtime/lua
+	url = https://github.com/lua/lua.git
+[submodule "runtime/perl"]
+	path = runtime/perl
+	url = https://github.com/Perl/perl5.git
+[submodule "runtime/ruby"]
+	path = runtime/ruby
+	url = https://github.com/ruby/ruby.git
+[submodule "runtime/runc"]
+	path = runtime/runc
+	url = https://github.com/opencontainers/runc.git
+[submodule "toolchain/gcc"]
+	path = toolchain/gcc
+	url = https://github.com/gcc-mirror/gcc.git
+[submodule "toolchain/binutils-gdb"]
+	path = toolchain/binutils-gdb
+	url = https://sourceware.org/git/binutils-gdb.git
+[submodule "toolchain/rust"]
+	path = toolchain/rust
+	url = https://github.com/rust-lang/rust.git
+[submodule "toolchain/go"]
+	path = toolchain/go
+	url = https://github.com/golang/go.git
+[submodule "toolchain/cmake"]
+	path = toolchain/cmake
+	url = https://github.com/Kitware/CMake.git
+[submodule "toolchain/ninja"]
+	path = toolchain/ninja
+	url = https://github.com/ninja-build/ninja.git
+[submodule "toolchain/meson"]
+	path = toolchain/meson
+	url = https://github.com/mesonbuild/meson.git
+[submodule "toolchain/make"]
+	path = toolchain/make
+	url = https://github.com/mirror/make.git
+[submodule "toolchain/autoconf"]
+	path = toolchain/autoconf
+	url = https://github.com/autotools-mirror/autoconf.git
+[submodule "toolchain/automake"]
+	path = toolchain/automake
+	url = https://github.com/autotools-mirror/automake.git
+[submodule "toolchain/libtool"]
+	path = toolchain/libtool
+	url = https://github.com/autotools-mirror/libtool.git
+[submodule "toolchain/pkgconf"]
+	path = toolchain/pkgconf
+	url = https://github.com/pkgconf/pkgconf.git
+[submodule "toolchain/bison"]
+	path = toolchain/bison
+	url = https://github.com/akimd/bison.git
+[submodule "toolchain/nasm"]
+	path = toolchain/nasm
+	url = https://github.com/netwide-assembler/nasm.git
+[submodule "toolchain/git"]
+	path = toolchain/git
+	url = https://github.com/git/git.git
+[submodule "toolchain/strace"]
+	path = toolchain/strace
+	url = https://github.com/strace/strace.git
+[submodule "toolchain/ccache"]
+	path = toolchain/ccache
+	url = https://github.com/ccache/ccache.git
+[submodule "utilities/coreutils"]
+	path = utilities/coreutils
+	url = https://github.com/coreutils/coreutils.git
+[submodule "utilities/bash"]
+	path = utilities/bash
+	url = https://git.savannah.gnu.org/git/bash.git
+[submodule "utilities/grep"]
+	path = utilities/grep
+	url = https://git.savannah.gnu.org/git/grep.git
+[submodule "utilities/findutils"]
+	path = utilities/findutils
+	url = https://git.savannah.gnu.org/git/findutils.git
+[submodule "utilities/tar"]
+	path = utilities/tar
+	url = https://git.savannah.gnu.org/git/tar.git
+[submodule "utilities/gzip"]
+	path = utilities/gzip
+	url = https://git.savannah.gnu.org/git/gzip.git
+[submodule "utilities/gawk"]
+	path = utilities/gawk
+	url = https://git.savannah.gnu.org/git/gawk.git
+[submodule "utilities/curl"]
+	path = utilities/curl
+	url = https://github.com/curl/curl.git
+[submodule "utilities/htop"]
+	path = utilities/htop
+	url = https://github.com/htop-dev/htop.git
+[submodule "utilities/iproute2"]
+	path = utilities/iproute2
+	url = https://github.com/iproute2/iproute2.git
+[submodule "utilities/rsync"]
+	path = utilities/rsync
+	url = https://github.com/rsyncproject/rsync.git
+[submodule "utilities/squashfs-tools"]
+	path = utilities/squashfs-tools
+	url = https://github.com/plougher/squashfs-tools.git
+[submodule "utilities/jq"]
+	path = utilities/jq
+	url = https://github.com/jqlang/jq.git
+[submodule "utilities/tmux"]
+	path = utilities/tmux
+	url = https://github.com/tmux/tmux.git
+[submodule "utilities/smartmontools"]
+	path = utilities/smartmontools
+	url = https://github.com/smartmontools/smartmontools.git
+[submodule "services/networkmanager"]
+	path = services/networkmanager
+	url = https://github.com/NetworkManager/NetworkManager.git
+[submodule "services/dhcpcd"]
+	path = services/dhcpcd
+	url = https://github.com/NetworkConfiguration/dhcpcd.git
+[submodule "services/bluez"]
+	path = services/bluez
+	url = https://github.com/bluez/bluez.git
+[submodule "services/openssh"]
+	path = services/openssh
+	url = https://github.com/openssh/openssh-portable.git
+[submodule "services/rsyslog"]
+	path = services/rsyslog
+	url = https://github.com/rsyslog/rsyslog.git
+[submodule "services/logrotate"]
+	path = services/logrotate
+	url = https://github.com/logrotate/logrotate.git
+[submodule "services/chrony"]
+	path = services/chrony
+	url = https://github.com/mlichvar/chrony.git
+[submodule "services/nginx"]
+	path = services/nginx
+	url = https://github.com/nginx/nginx.git
+[submodule "services/podman"]
+	path = services/podman
+	url = https://github.com/containers/podman.git
+[submodule "services/buildah"]
+	path = services/buildah
+	url = https://github.com/containers/buildah.git
+[submodule "services/skopeo"]
+	path = services/skopeo
+	url = https://github.com/containers/skopeo.git
+[submodule "services/pipewire"]
+	path = services/pipewire
+	url = https://gitlab.freedesktop.org/pipewire/pipewire.git
+[submodule "services/wireplumber"]
+	path = services/wireplumber
+	url = https://gitlab.freedesktop.org/pipewire/wireplumber.git
+[submodule "security/selinux"]
+	path = security/selinux
+	url = https://github.com/SELinuxProject/selinux.git
+[submodule "security/selinux-policy"]
+	path = security/selinux-policy
+	url = https://github.com/SELinuxProject/refpolicy.git
+[submodule "security/setools"]
+	path = security/setools
+	url = https://github.com/SELinuxProject/setools.git
+[submodule "security/audit"]
+	path = security/audit
+	url = https://github.com/linux-audit/audit-userspace.git
+[submodule "security/libseccomp"]
+	path = security/libseccomp
+	url = https://github.com/seccomp/libseccomp.git
+[submodule "security/libcap-ng"]
+	path = security/libcap-ng
+	url = https://github.com/stevegrubb/libcap-ng.git
+[submodule "security/openscap"]
+	path = security/openscap
+	url = https://github.com/OpenSCAP/openscap.git
+[submodule "utilities/sed"]
+	path = utilities/sed
+	url = https://git.savannah.gnu.org/git/sed.git
+[submodule "security/compliance"]
+	path = security/compliance
+	url = https://github.com/ComplianceAsCode/content.git
+[submodule "security/lynis"]
+	path = security/lynis
+	url = https://github.com/CISOfy/lynis.git
+[submodule "security/aide"]
+	path = security/aide
+	url = https://github.com/aide/aide.git
+[submodule "security/openssl"]
+	path = security/openssl
+	url = https://github.com/openssl/openssl.git
+[submodule "security/libsodium"]
+	path = security/libsodium
+	url = https://github.com/jedisct1/libsodium.git
+[submodule "security/cryptsetup"]
+	path = security/cryptsetup
+	url = https://gitlab.com/cryptsetup/cryptsetup.git
+[submodule "security/gnupg"]
+	path = security/gnupg
+	url = https://github.com/gpg/gnupg.git
+[submodule "security/libgcrypt"]
+	path = security/libgcrypt
+	url = https://github.com/gpg/libgcrypt.git
+[submodule "security/libgpg-error"]
+	path = security/libgpg-error
+	url = https://github.com/gpg/libgpg-error.git
+[submodule "security/tpm2-tss"]
+	path = security/tpm2-tss
+	url = https://github.com/tpm2-software/tpm2-tss.git
+[submodule "security/tpm2-tools"]
+	path = security/tpm2-tools
+	url = https://github.com/tpm2-software/tpm2-tools.git
+[submodule "security/libfido2"]
+	path = security/libfido2
+	url = https://github.com/Yubico/libfido2.git
+[submodule "security/libmnl"]
+	path = security/libmnl
+	url = https://git.netfilter.org/libmnl
+[submodule "security/firewalld"]
+	path = security/firewalld
+	url = https://github.com/firewalld/firewalld.git
+[submodule "security/fail2ban"]
+	path = security/fail2ban
+	url = https://github.com/fail2ban/fail2ban.git
+[submodule "security/wireguard-tools"]
+	path = security/wireguard-tools
+	url = https://git.zx2c4.com/wireguard-tools
+[submodule "security/openvpn"]
+	path = security/openvpn
+	url = https://github.com/openvpn/openvpn.git
+[submodule "security/bubblewrap"]
+	path = security/bubblewrap
+	url = https://github.com/containers/bubblewrap.git
+[submodule "security/nmap"]
+	path = security/nmap
+	url = https://github.com/nmap/nmap.git
+[submodule "security/wireshark"]
+	path = security/wireshark
+	url = https://github.com/wireshark/wireshark.git
+[submodule "security/tcpdump"]
+	path = security/tcpdump
+	url = https://github.com/the-tcpdump-group/tcpdump.git
+[submodule "security/scapy"]
+	path = security/scapy
+	url = https://github.com/secdev/scapy.git
+[submodule "security/suricata"]
+	path = security/suricata
+	url = https://github.com/OISF/suricata.git
+[submodule "security/zeek"]
+	path = security/zeek
+	url = https://github.com/zeek/zeek.git
+[submodule "security/zap"]
+	path = security/zap
+	url = https://github.com/zaproxy/zaproxy.git
+[submodule "security/aircrack-ng"]
+	path = security/aircrack-ng
+	url = https://github.com/aircrack-ng/aircrack-ng.git
+[submodule "security/kismet"]
+	path = security/kismet
+	url = https://github.com/kismetwireless/kismet.git
+[submodule "security/mitmproxy"]
+	path = security/mitmproxy
+	url = https://github.com/mitmproxy/mitmproxy.git
+[submodule "security/openvas"]
+	path = security/openvas
+	url = https://github.com/greenbone/openvas-scanner.git
+[submodule "security/nuclei"]
+	path = security/nuclei
+	url = https://github.com/projectdiscovery/nuclei.git
+[submodule "security/subfinder"]
+	path = security/subfinder
+	url = https://github.com/projectdiscovery/subfinder.git
+[submodule "security/nikto"]
+	path = security/nikto
+	url = https://github.com/sullo/nikto.git
+[submodule "security/testssl"]
+	path = security/testssl
+	url = https://github.com/testssl/testssl.sh.git
+[submodule "security/volatility3"]
+	path = security/volatility3
+	url = https://github.com/volatilityfoundation/volatility3.git
+[submodule "security/sleuthkit"]
+	path = security/sleuthkit
+	url = https://github.com/sleuthkit/sleuthkit.git
+[submodule "security/ghidra"]
+	path = security/ghidra
+	url = https://github.com/NationalSecurityAgency/ghidra.git
+[submodule "security/radare2"]
+	path = security/radare2
+	url = https://github.com/radareorg/radare2.git
+[submodule "security/yara"]
+	path = security/yara
+	url = https://github.com/VirusTotal/yara.git
+[submodule "security/clamav"]
+	path = security/clamav
+	url = https://github.com/Cisco-Talos/clamav.git
+[submodule "security/capstone"]
+	path = security/capstone
+	url = https://github.com/capstone-engine/capstone.git
+[submodule "security/aflplusplus"]
+	path = security/aflplusplus
+	url = https://github.com/AFLplusplus/AFLplusplus.git
+[submodule "security/trivy"]
+	path = security/trivy
+	url = https://github.com/aquasecurity/trivy.git
+[submodule "security/syft"]
+	path = security/syft
+	url = https://github.com/anchore/syft.git
+[submodule "security/grype"]
+	path = security/grype
+	url = https://github.com/anchore/grype.git
+[submodule "security/wazuh"]
+	path = security/wazuh
+	url = https://github.com/wazuh/wazuh.git
+[submodule "security/falco"]
+	path = security/falco
+	url = https://github.com/falcosecurity/falco.git
+[submodule "security/osquery"]
+	path = security/osquery
+	url = https://github.com/osquery/osquery.git
+[submodule "security/sigma"]
+	path = security/sigma
+	url = https://github.com/SigmaHQ/sigma.git
+[submodule "security/gitleaks"]
+	path = security/gitleaks
+	url = https://github.com/gitleaks/gitleaks.git
+[submodule "security/cosign"]
+	path = security/cosign
+	url = https://github.com/sigstore/cosign.git
+[submodule "security/ansible"]
+	path = security/ansible
+	url = https://github.com/ansible/ansible.git
+[submodule "desktop/wayland"]
+	path = desktop/wayland
+	url = https://gitlab.freedesktop.org/wayland/wayland.git
+[submodule "desktop/wayland-protocols"]
+	path = desktop/wayland-protocols
+	url = https://gitlab.freedesktop.org/wayland/wayland-protocols.git
+[submodule "desktop/mesa"]
+	path = desktop/mesa
+	url = https://gitlab.freedesktop.org/mesa/mesa.git
+[submodule "desktop/libdrm"]
+	path = desktop/libdrm
+	url = https://gitlab.freedesktop.org/mesa/drm.git
+[submodule "desktop/libinput"]
+	path = desktop/libinput
+	url = https://gitlab.freedesktop.org/libinput/libinput.git
+[submodule "desktop/libxkbcommon"]
+	path = desktop/libxkbcommon
+	url = https://github.com/xkbcommon/libxkbcommon.git
+[submodule "desktop/pixman"]
+	path = desktop/pixman
+	url = https://gitlab.freedesktop.org/pixman/pixman.git
+[submodule "desktop/xorg-server"]
+	path = desktop/xorg-server
+	url = https://gitlab.freedesktop.org/xorg/xserver.git
+[submodule "desktop/qtbase"]
+	path = desktop/qtbase
+	url = https://github.com/qt/qtbase.git
+[submodule "desktop/qtdeclarative"]
+	path = desktop/qtdeclarative
+	url = https://github.com/qt/qtdeclarative.git
+[submodule "desktop/qtwayland"]
+	path = desktop/qtwayland
+	url = https://github.com/qt/qtwayland.git
+[submodule "desktop/qtsvg"]
+	path = desktop/qtsvg
+	url = https://github.com/qt/qtsvg.git
+[submodule "desktop/qtshadertools"]
+	path = desktop/qtshadertools
+	url = https://github.com/qt/qtshadertools.git
+[submodule "desktop/kwin"]
+	path = desktop/kwin
+	url = https://github.com/KDE/kwin.git
+[submodule "desktop/plasma-desktop"]
+	path = desktop/plasma-desktop
+	url = https://github.com/KDE/plasma-desktop.git
+[submodule "desktop/plasma-workspace"]
+	path = desktop/plasma-workspace
+	url = https://github.com/KDE/plasma-workspace.git
+[submodule "desktop/libplasma"]
+	path = desktop/libplasma
+	url = https://github.com/KDE/libplasma.git
+[submodule "desktop/kirigami"]
+	path = desktop/kirigami
+	url = https://github.com/KDE/kirigami.git
+[submodule "desktop/kconfig"]
+	path = desktop/kconfig
+	url = https://github.com/KDE/kconfig.git
+[submodule "desktop/kcoreaddons"]
+	path = desktop/kcoreaddons
+	url = https://github.com/KDE/kcoreaddons.git
+[submodule "desktop/kio"]
+	path = desktop/kio
+	url = https://github.com/KDE/kio.git
+[submodule "desktop/breeze"]
+	path = desktop/breeze
+	url = https://github.com/KDE/breeze.git
+[submodule "desktop/breeze-icons"]
+	path = desktop/breeze-icons
+	url = https://github.com/KDE/breeze-icons.git
+[submodule "desktop/extra-cmake-modules"]
+	path = desktop/extra-cmake-modules
+	url = https://github.com/KDE/extra-cmake-modules.git
+[submodule "desktop/systemsettings"]
+	path = desktop/systemsettings
+	url = https://github.com/KDE/systemsettings.git
+[submodule "desktop/plasma-nm"]
+	path = desktop/plasma-nm
+	url = https://github.com/KDE/plasma-nm.git
+[submodule "desktop/plasma-pa"]
+	path = desktop/plasma-pa
+	url = https://github.com/KDE/plasma-pa.git
+[submodule "desktop/sddm"]
+	path = desktop/sddm
+	url = https://github.com/sddm/sddm.git
+[submodule "desktop/xdg-desktop-portal"]
+	path = desktop/xdg-desktop-portal
+	url = https://github.com/flatpak/xdg-desktop-portal.git
+[submodule "desktop/xdg-desktop-portal-kde"]
+	path = desktop/xdg-desktop-portal-kde
+	url = https://github.com/KDE/xdg-desktop-portal-kde.git
+[submodule "applications/dolphin"]
+	path = applications/dolphin
+	url = https://github.com/KDE/dolphin.git
+[submodule "applications/konsole"]
+	path = applications/konsole
+	url = https://github.com/KDE/konsole.git
+[submodule "applications/kate"]
+	path = applications/kate
+	url = https://github.com/KDE/kate.git
+[submodule "applications/ark"]
+	path = applications/ark
+	url = https://github.com/KDE/ark.git
+[submodule "applications/okular"]
+	path = applications/okular
+	url = https://github.com/KDE/okular.git
+[submodule "applications/kcalc"]
+	path = applications/kcalc
+	url = https://github.com/KDE/kcalc.git
+[submodule "applications/vim"]
+	path = applications/vim
+	url = https://github.com/vim/vim.git
+[submodule "applications/neovim"]
+	path = applications/neovim
+	url = https://github.com/neovim/neovim.git
+[submodule "applications/mpv"]
+	path = applications/mpv
+	url = https://github.com/mpv-player/mpv.git
+[submodule "applications/cockpit"]
+	path = applications/cockpit
+	url = https://github.com/cockpit-project/cockpit.git
+[submodule "third_party/alsa-lib"]
+	path = third_party/alsa-lib
+	url = https://github.com/alsa-project/alsa-lib.git
+[submodule "third_party/ffmpeg"]
+	path = third_party/ffmpeg
+	url = https://github.com/FFmpeg/FFmpeg.git
+[submodule "third_party/opus"]
+	path = third_party/opus
+	url = https://github.com/xiph/opus.git
+[submodule "third_party/flac"]
+	path = third_party/flac
+	url = https://github.com/xiph/flac.git
+[submodule "third_party/ogg"]
+	path = third_party/ogg
+	url = https://github.com/xiph/ogg.git
+[submodule "third_party/vorbis"]
+	path = third_party/vorbis
+	url = https://github.com/xiph/vorbis.git
+[submodule "third_party/qemu"]
+	path = third_party/qemu
+	url = https://github.com/qemu/qemu.git
+[submodule "third_party/libvirt"]
+	path = third_party/libvirt
+	url = https://github.com/libvirt/libvirt.git
+[submodule "packaging/rpm"]
+	path = packaging/rpm
+	url = https://github.com/rpm-software-management/rpm.git
+[submodule "packaging/dnf5"]
+	path = packaging/dnf5
+	url = https://github.com/rpm-software-management/dnf5.git
+[submodule "packaging/libsolv"]
+	path = packaging/libsolv
+	url = https://github.com/openSUSE/libsolv.git
+[submodule "packaging/createrepo"]
+	path = packaging/createrepo
+	url = https://github.com/rpm-software-management/createrepo_c.git
+[submodule "packaging/flatpak"]
+	path = packaging/flatpak
+	url = https://github.com/flatpak/flatpak.git
+[submodule "packages/void-packages"]
+	path = packages/void-packages
+	url = https://github.com/void-linux/void-packages.git
+[submodule "packages/kali-meta"]
+	path = packages/kali-meta
+	url = https://gitlab.com/kalilinux/packages/kali-meta.git
+[submodule "infrastructure/buildroot"]
+	path = infrastructure/buildroot
+	url = https://github.com/buildroot/buildroot.git
+[submodule "infrastructure/koji"]
+	path = infrastructure/koji
+	url = https://github.com/koji-project/koji.git
+[submodule "infrastructure/mock"]
+	path = infrastructure/mock
+	url = https://github.com/rpm-software-management/mock.git
+[submodule "installer/calamares"]
+	path = installer/calamares
+	url = https://github.com/calamares/calamares.git
+[submodule "installer/anaconda"]
+	path = installer/anaconda
+	url = https://github.com/rhinstaller/anaconda.git
+[submodule "distribution/osbuild"]
+	path = distribution/osbuild
+	url = https://github.com/osbuild/osbuild.git
+[submodule "distribution/mkosi"]
+	path = distribution/mkosi
+	url = https://github.com/systemd/mkosi.git
+[submodule "upstream/kali-live"]
+	path = upstream/kali-live
+	url = https://gitlab.com/kalilinux/build-scripts/kali-live.git
+[submodule "upstream/live-build"]
+	path = upstream/live-build
+	url = https://salsa.debian.org/live-team/live-build.git
+[submodule "firmware/fwupd"]
+	path = firmware/fwupd
+	url = https://github.com/fwupd/fwupd.git
+[submodule "tests/ltp"]
+	path = tests/ltp
+	url = https://github.com/linux-test-project/ltp.git
+[submodule "tests/googletest"]
+	path = tests/googletest
+	url = https://github.com/google/googletest.git
+[submodule "tests/pytest"]
+	path = tests/pytest
+	url = https://github.com/pytest-dev/pytest.git
+[submodule "tests/stress-ng"]
+	path = tests/stress-ng
+	url = https://github.com/ColinIanKing/stress-ng.git
+[submodule "documentation/man-pages"]
+	path = documentation/man-pages
+	url = https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git
+[submodule "documentation/owasp-asvs"]
+	path = documentation/owasp-asvs
+	url = https://github.com/OWASP/ASVS.git
+[submodule "documentation/owasp-wstg"]
+	path = documentation/owasp-wstg
+	url = https://github.com/OWASP/wstg.git
+[submodule "scripts/shellcheck"]
+	path = scripts/shellcheck
+	url = https://github.com/koalaman/shellcheck.git
+[submodule "scripts/shfmt"]
+	path = scripts/shfmt
+	url = https://github.com/mvdan/sh.git
+[submodule "security/nftables"]
+	path = security/nftables
+	url = https://git.netfilter.org/nftables
+[submodule "security/libnftnl"]
+	path = security/libnftnl
+	url = https://git.netfilter.org/libnftnl
+[submodule "system/update-manager"]
+	path = system/update-manager
+	url = https://git.launchpad.net/update-manager
+[submodule "system/update-notifier"]
+	path = system/update-notifier
+	url = https://git.launchpad.net/update-notifier
+[submodule "system/software-properties"]
+	path = system/software-properties
+	url = https://git.launchpad.net/software-properties
+[submodule "system/apt"]
+	path = system/apt
+	url = https://salsa.debian.org/apt-team/apt.git
+[submodule "system/dpkg"]
+	path = system/dpkg
+	url = https://git.dpkg.org/git/dpkg/dpkg.git
+[submodule "system/ca-certificates"]
+	path = system/ca-certificates
+	url = https://salsa.debian.org/debian/ca-certificates.git
+[submodule "system/tzdata"]
+	path = system/tzdata
+	url = https://github.com/eggert/tz.git
+[submodule "services/cups"]
+	path = services/cups
+	url = https://github.com/OpenPrinting/cups.git
+[submodule "desktop/xdg-utils"]
+	path = desktop/xdg-utils
+	url = https://gitlab.freedesktop.org/xdg/xdg-utils.git
+[submodule "desktop/xdg-user-dirs"]
+	path = desktop/xdg-user-dirs
+	url = https://gitlab.freedesktop.org/xdg/xdg-user-dirs.git
+[submodule "services/sane-backends"]
+	path = services/sane-backends
+	url = https://gitlab.com/sane-project/backends.git
