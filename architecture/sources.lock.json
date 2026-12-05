@@ -1,0 +1,4237 @@
+{
+  "schema_version": 1,
+  "source_set_sha256": "ed6e8087d21900641577f4c519239214ce1f8c33debe7d6d181dfef2e56f2ee2",
+  "source_set_hash_inputs": "SHA-256 sur les lignes triées path<TAB>upstream_url<TAB>gitlink_SHA, avec LF final; les branch_hint sont exclus car non exécutoires.",
+  "revision_policy": "Chaque révision est le SHA complet du gitlink indexé avec son URL amont. Les branches .gitmodules sont des indications de mise à jour seulement.",
+  "build_scope_policy": "Le bootstrap-console, la gestion-paquets et les composants source_roots du profil VFD Voyager 49 sont sélectionnés. Les dépendances transitives restent bloquantes tant qu’elles n’ont pas de recette et une source verrouillée.",
+  "sources": [
+    {
+      "path": "applications/alacritty",
+      "url": "https://github.com/alacritty/alacritty.git",
+      "revision": "e6b67c3ab1470bc42370d561e63c9e7f1ab549dc",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/ark",
+      "url": "https://github.com/KDE/ark.git",
+      "revision": "92c7a8d93f94e214612cadb3b600ce88c8541473",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/audacity",
+      "url": "https://github.com/audacity/audacity.git",
+      "revision": "9bac19d1692e1f87771d57cba8aeaef63a78653b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/calibre",
+      "url": "https://github.com/kovidgoyal/calibre.git",
+      "revision": "b5f0f08126443009cd8eabb1dd97802a6ab2feb3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/cockpit",
+      "url": "https://github.com/cockpit-project/cockpit.git",
+      "revision": "f447659429cda70aa7b9d629ffb7ced254d060de",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/digikam",
+      "url": "https://github.com/KDE/digikam.git",
+      "revision": "33d0457e20adda97c003f3dee652a1749406ff9f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/discover",
+      "url": "https://github.com/KDE/discover.git",
+      "revision": "40ec4e99a363fea8d8573c60e06ff68a72444351",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/dolphin",
+      "url": "https://github.com/KDE/dolphin.git",
+      "revision": "78fe98fa5307c599c32887849a63cf2e7a434496",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/emacs",
+      "url": "https://github.com/emacs-mirror/emacs.git",
+      "revision": "23dceb61f3dfc3c726c8c6752b274d0e62147d35",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/evolution",
+      "url": "https://github.com/GNOME/evolution.git",
+      "revision": "663a62ad8500460fe3ae3e79195fe94ed89035df",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/evolution-data-server",
+      "url": "https://github.com/GNOME/evolution-data-server.git",
+      "revision": "878cb6bcc0bc2e3ce9b147d4d81f1d42db0c6ed5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/freerdp",
+      "url": "https://github.com/FreeRDP/FreeRDP.git",
+      "revision": "c25bf2b5db596430d67266dea46221c47ef18635",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/geany",
+      "url": "https://github.com/geany/geany.git",
+      "revision": "7dca687ac67544ef95746366d28be2b21032c25b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/gwenview",
+      "url": "https://github.com/KDE/gwenview.git",
+      "revision": "8aba17e2140903391620372c982ab38f6e432a9b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/helix",
+      "url": "https://github.com/helix-editor/helix.git",
+      "revision": "ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/inkscape",
+      "url": "https://gitlab.com/inkscape/inkscape.git",
+      "revision": "c5a144b79f5759be9b5722e95c016607e89ff774",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/kate",
+      "url": "https://github.com/KDE/kate.git",
+      "revision": "a6f08be146d98081e8e49330f9b0dc7b7ffd7dbb",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/kcalc",
+      "url": "https://github.com/KDE/kcalc.git",
+      "revision": "bc82b7d4e7ef60228e0550c691acc0eeaec80624",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/kdenlive",
+      "url": "https://github.com/KDE/kdenlive.git",
+      "revision": "9609659a8319f13eb221c3899af4fcb8dc72e54b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/kdevelop",
+      "url": "https://github.com/KDE/kdevelop.git",
+      "revision": "f2bbc0b6a24bbdd9b01313664a3ee1d3f7461ac3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/kitty",
+      "url": "https://github.com/kovidgoyal/kitty.git",
+      "revision": "47caef8823e8ac32653eba950121a6a6104f3f79",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/konsole",
+      "url": "https://github.com/KDE/konsole.git",
+      "revision": "355211572f6811c7bbbbb475e0cf5e7e538ee9cc",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/krita",
+      "url": "https://github.com/KDE/krita.git",
+      "revision": "c123ed6556ab82f0c1c181df4bb3ad9a1bcaf418",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/mpv",
+      "url": "https://github.com/mpv-player/mpv.git",
+      "revision": "6a981983120a7008d206bfd754837749ab8ea128",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/neovim",
+      "url": "https://github.com/neovim/neovim.git",
+      "revision": "df50a4ebd6ee01f5063b9bcb12037494680a4116",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/obs-studio",
+      "url": "https://github.com/obsproject/obs-studio.git",
+      "revision": "b14c153c57f0eb40619ab6a71306bfa3307e5564",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/okular",
+      "url": "https://github.com/KDE/okular.git",
+      "revision": "c6057f213ea7d2f9566eb85f6ce4d12074472d22",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/partitionmanager",
+      "url": "https://github.com/KDE/partitionmanager.git",
+      "revision": "06ec6dc816dcfb1dde674481784bda2113906051",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/pcmanfm-qt",
+      "url": "https://github.com/lxqt/pcmanfm-qt.git",
+      "revision": "89f3890d1657c3b69f800dd0880b4f207618e7e9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/qt-creator",
+      "url": "https://github.com/qt-creator/qt-creator.git",
+      "revision": "523f9a776ab34a8f6b8c78d6c42bf36b0702d372",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/qutebrowser",
+      "url": "https://github.com/qutebrowser/qutebrowser.git",
+      "revision": "a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/spectacle",
+      "url": "https://github.com/KDE/spectacle.git",
+      "revision": "c0cb6ad359529aa4ce402388e759550fe8ea112b",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "applications/thunar",
+      "url": "https://gitlab.xfce.org/xfce/thunar.git",
+      "revision": "5ce4a9757687f5f1e76feaa9a69ad74feabbc58e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/vim",
+      "url": "https://github.com/vim/vim.git",
+      "revision": "c549bd9fe9a14444b2f5fd8bb292fa3b20368218",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/virt-manager",
+      "url": "https://github.com/virt-manager/virt-manager.git",
+      "revision": "bac5379d085219457a39c5e7c2a5855919d58ef8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/vlc",
+      "url": "https://github.com/videolan/vlc.git",
+      "revision": "18011914ad5bfaad5a065ff249ef0cdb6bdd89f8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/dracut",
+      "url": "https://github.com/dracut-ng/dracut-ng.git",
+      "revision": "c57785a7039e4bcead3ab906ba4f523cad273144",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "boot/edk2",
+      "url": "https://github.com/tianocore/edk2.git",
+      "revision": "ad45ea459382920289b1c79999051f659d385813",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/efibootmgr",
+      "url": "https://github.com/rhboot/efibootmgr.git",
+      "revision": "0a85e9baaac8a34e4a0bb9c23dfcc9c4f759e061",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/efivar",
+      "url": "https://github.com/rhboot/efivar.git",
+      "revision": "349e5ffff281ee1f7155194344a839ef314d45d5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/grub",
+      "url": "https://git.savannah.gnu.org/git/grub.git",
+      "revision": "d38d6a1a9b79427848976f53d474392cd29c2a71",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "boot/mokutil",
+      "url": "https://github.com/rhboot/mokutil.git",
+      "revision": "ceef7516471587c2552495e9fbe1c982af34629b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/pesign",
+      "url": "https://github.com/rhboot/pesign.git",
+      "revision": "b2799409d07d986e73b82c4686fde9c6209115dd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/shim",
+      "url": "https://github.com/rhboot/shim.git",
+      "revision": "36771f8f5435a78607e4df36e038c6d887d97e4d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "boot/u-boot",
+      "url": "https://github.com/u-boot/u-boot.git",
+      "revision": "d1caced3a435607435cb7969e34499051a4ac1e6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/at-spi2-core",
+      "url": "https://github.com/GNOME/at-spi2-core.git",
+      "revision": "3455c6d1a234335b3c83d7eb6ce22f9a31b79e2e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/baloo",
+      "url": "https://github.com/KDE/baloo.git",
+      "revision": "d58e53a69d3311077b57acf159e1437a54196e85",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/bluedevil",
+      "url": "https://github.com/KDE/bluedevil.git",
+      "revision": "1dc5f9d6b3e72a3a5215c63f409364ef40996b96",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/bluez-qt",
+      "url": "https://github.com/KDE/bluez-qt.git",
+      "revision": "0aade0f8c6fb4275539d60ab15a578792a29d172",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/breeze",
+      "url": "https://github.com/KDE/breeze.git",
+      "revision": "5948fd752e312674712b985109cd902d4752d7ee",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/breeze-icons",
+      "url": "https://github.com/KDE/breeze-icons.git",
+      "revision": "af0eb77aee33c6a1b0f9ab18133e8085bc018868",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/brltty",
+      "url": "https://github.com/brltty/brltty.git",
+      "revision": "e533a4e635e8063c69b864e18eabc21429de0010",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/cairo",
+      "url": "https://gitlab.freedesktop.org/cairo/cairo.git",
+      "revision": "2b02ee86bd1595c1a354ec676324f7a323189fd3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/dconf",
+      "url": "https://github.com/GNOME/dconf.git",
+      "revision": "264e6598863fc1d9ad6edb4c58d86f82ea669927",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/espeak-ng",
+      "url": "https://github.com/espeak-ng/espeak-ng.git",
+      "revision": "ee9fa7cc4704d683020526f47a9655f14c8d5f4c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/exo",
+      "url": "https://gitlab.xfce.org/xfce/exo.git",
+      "revision": "217518ae171af81e8069d72544a1885fa592930b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/extra-cmake-modules",
+      "url": "https://github.com/KDE/extra-cmake-modules.git",
+      "revision": "5e732414679bf7c0ce0fc2b6be62b8791d5895db",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/fcitx5",
+      "url": "https://github.com/fcitx/fcitx5.git",
+      "revision": "373a3ad4983ac07054d6ce3967a59c356af942ec",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/garcon",
+      "url": "https://gitlab.xfce.org/xfce/garcon.git",
+      "revision": "f5d22b0e0e6332bd7f18ca3c573b4fb41fc67c4c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/gdk-pixbuf",
+      "url": "https://github.com/GNOME/gdk-pixbuf.git",
+      "revision": "ff4acb5b5c9a8ac29667235ec1626c996dec84de",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/glslang",
+      "url": "https://github.com/KhronosGroup/glslang.git",
+      "revision": "d1af4663be4afac702c852479b233a93272165b9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/gtk",
+      "url": "https://github.com/GNOME/gtk.git",
+      "revision": "462faf1f709f8b4381409f763ea9ffd432080ef2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/gvfs",
+      "url": "https://github.com/GNOME/gvfs.git",
+      "revision": "926dd3cdda7b2c8b4dfabe98e88ddc24e4a9365f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/i3",
+      "url": "https://github.com/i3/i3.git",
+      "revision": "8a97b0feaf1aefc1a3a9828c29df8d540344f741",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/ibus",
+      "url": "https://github.com/ibus/ibus.git",
+      "revision": "64be41f73e82aa2a8695e0a948c2b5b58e5baf7c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/karchive",
+      "url": "https://github.com/KDE/karchive.git",
+      "revision": "b6e4c0a2754da869eb6e2161c6ce1ec1af8d3048",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kcmutils",
+      "url": "https://github.com/KDE/kcmutils.git",
+      "revision": "7f0e2f2c70f6db03743ea1f8c66bcb2fce055c12",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kcolorscheme",
+      "url": "https://github.com/KDE/kcolorscheme.git",
+      "revision": "6931d0ef46f57af58a07ad6a2fef8a8c1d88ab28",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kcompletion",
+      "url": "https://github.com/KDE/kcompletion.git",
+      "revision": "e2c121ddf69daae67462da0c109d83893d432beb",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kconfig",
+      "url": "https://github.com/KDE/kconfig.git",
+      "revision": "23838ecb69d9fea799986f00b3960644c52e796c",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kconfigwidgets",
+      "url": "https://github.com/KDE/kconfigwidgets.git",
+      "revision": "38b34c142638a2f7e58753dc68cff0df121c21ee",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kcoreaddons",
+      "url": "https://github.com/KDE/kcoreaddons.git",
+      "revision": "9f08a6f99b8cdc3aee276b22396e3af302e99a35",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kcrash",
+      "url": "https://github.com/KDE/kcrash.git",
+      "revision": "35293f8517c26ffb9dc058c74cefc2dec5aba15a",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kdbusaddons",
+      "url": "https://github.com/KDE/kdbusaddons.git",
+      "revision": "514ee21178e11998448abe2b7b655e5628bc456a",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kdeclarative",
+      "url": "https://github.com/KDE/kdeclarative.git",
+      "revision": "84dfc119d59b13df8868ba816623ace3d9dc815f",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kded",
+      "url": "https://github.com/KDE/kded.git",
+      "revision": "9a54fe8bbf1ddffcd877b2c7fb4bdeeff1d35629",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kfilemetadata",
+      "url": "https://github.com/KDE/kfilemetadata.git",
+      "revision": "5407a28af28645d6e01eeae9c67bd1570eb0e168",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/kglobalaccel",
+      "url": "https://github.com/KDE/kglobalaccel.git",
+      "revision": "9813c1302a47b66c3c9f09ce48969ec630b78fee",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/ki18n",
+      "url": "https://github.com/KDE/ki18n.git",
+      "revision": "145b121c3d4aeb149f9303f90e42626f2d96e489",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kiconthemes",
+      "url": "https://github.com/KDE/kiconthemes.git",
+      "revision": "d2001a8769a990fa5282841008be739856e93925",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kinfocenter",
+      "url": "https://github.com/KDE/kinfocenter.git",
+      "revision": "7961e9749373f297bc003b8d825103c19a642510",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/kio",
+      "url": "https://github.com/KDE/kio.git",
+      "revision": "fdb066f6ef7ebd970db8773111a9e627e1bd2d6d",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kirigami",
+      "url": "https://github.com/KDE/kirigami.git",
+      "revision": "0cd5a5f63ba2014a9024eef386c9360b4232fe9a",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kitemviews",
+      "url": "https://github.com/KDE/kitemviews.git",
+      "revision": "bb5c6497f5653655ee1a955505aba82911454bea",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kjobwidgets",
+      "url": "https://github.com/KDE/kjobwidgets.git",
+      "revision": "0b6c79a265013bd9d9d2bf65f717f7fd73878dab",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kmenuedit",
+      "url": "https://github.com/KDE/kmenuedit.git",
+      "revision": "53c10edd5fa6174ae07ebc5c41c7c09634d9d73b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/knewstuff",
+      "url": "https://github.com/KDE/knewstuff.git",
+      "revision": "84cc7dae5c5c8f71db24b7290023271a99c2594c",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/knotifications",
+      "url": "https://github.com/KDE/knotifications.git",
+      "revision": "f366aa9e317c5192cdeec828908f0fdd13b51613",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kpackage",
+      "url": "https://github.com/KDE/kpackage.git",
+      "revision": "0497013e1fc7669c9fe78f6c73eb2f8794daad59",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kparts",
+      "url": "https://github.com/KDE/kparts.git",
+      "revision": "4905d0913216eed30890cadef256dabd714292f1",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kpipewire",
+      "url": "https://github.com/KDE/kpipewire.git",
+      "revision": "77fad357a469b9010ed3f42d4d098ef93398b58a",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kquickcharts",
+      "url": "https://github.com/KDE/kquickcharts.git",
+      "revision": "69feacaa45cd67d9a25b9de5279d6ccf753ea1f5",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kscreen",
+      "url": "https://github.com/KDE/kscreen.git",
+      "revision": "9371ecc3f0b74f5337a67f3d2c227c877c9084c6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/kscreenlocker",
+      "url": "https://github.com/KDE/kscreenlocker.git",
+      "revision": "bb2aa81e90a945393a8f4fe76c616fdd0a5389cd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/kservice",
+      "url": "https://github.com/KDE/kservice.git",
+      "revision": "364aa8741949ec87f3697e1eaeedb7a44f601915",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/ksvg",
+      "url": "https://github.com/KDE/ksvg.git",
+      "revision": "d42108916035f0d01a1f6781516c05bb4c72d56a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/ksystemstats",
+      "url": "https://github.com/KDE/ksystemstats.git",
+      "revision": "09152e8fb4e5e899a6513f638d47cd4a2e3dec39",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/ktexteditor",
+      "url": "https://github.com/KDE/ktexteditor.git",
+      "revision": "10b42043660b966b32740a17574767a8d79c9f22",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/ktextwidgets",
+      "url": "https://github.com/KDE/ktextwidgets.git",
+      "revision": "060d43da7b7a113e0e60f6bc0239a3d6f8515e5b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/kwallet",
+      "url": "https://github.com/KDE/kwallet.git",
+      "revision": "474f9618899262f0c842864a543b04819189dd4e",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kwallet-pam",
+      "url": "https://github.com/KDE/kwallet-pam.git",
+      "revision": "ffe8062203de8386b83023d0f10fdd347c299879",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/kwidgetsaddons",
+      "url": "https://github.com/KDE/kwidgetsaddons.git",
+      "revision": "b0108deafe73bcd1db594083942297d9b7964d03",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kwin",
+      "url": "https://github.com/KDE/kwin.git",
+      "revision": "cf2db8e8a409aaf10599f45bedc3a95527505011",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kwindowsystem",
+      "url": "https://github.com/KDE/kwindowsystem.git",
+      "revision": "abb0289023ce64c9a982643681a2233584a6bd89",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/kxmlgui",
+      "url": "https://github.com/KDE/kxmlgui.git",
+      "revision": "5d18888210f9564c722a9c75b3f87cfe407400c5",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/labwc",
+      "url": "https://github.com/labwc/labwc.git",
+      "revision": "c6a55f3b0b1ad559b1a8ccc311b897ee6139cbca",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libadwaita",
+      "url": "https://github.com/GNOME/libadwaita.git",
+      "revision": "3f74c22ced051c90950cfbd886c4827906a97bdc",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libdrm",
+      "url": "https://gitlab.freedesktop.org/mesa/drm.git",
+      "revision": "92e145ce8f6aa0d22ed52e29e81845008d53c3d3",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/libinput",
+      "url": "https://gitlab.freedesktop.org/libinput/libinput.git",
+      "revision": "2b2ea5da28bfa79308980c97ddc68c954757b540",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/libkscreen",
+      "url": "https://github.com/KDE/libkscreen.git",
+      "revision": "4c991223a2c5dad4b3dd6f6d1f543a7efe3b76f0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libksysguard",
+      "url": "https://github.com/KDE/libksysguard.git",
+      "revision": "a726d1ee3fbce7e4722f690b2661144901b58c66",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/liblxqt",
+      "url": "https://github.com/lxqt/liblxqt.git",
+      "revision": "8e9f6e6b52012ba3c5ecf3662f63e6e2a036fee1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libplasma",
+      "url": "https://github.com/KDE/libplasma.git",
+      "revision": "7f1c570a0e4421abe6515b7035744d34dd36123b",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/libqtxdg",
+      "url": "https://github.com/lxqt/libqtxdg.git",
+      "revision": "f184462052d7cbbe00e0966b2ed9571ec9fe9fd8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libsecret",
+      "url": "https://github.com/GNOME/libsecret.git",
+      "revision": "5d8ecd1b144d38555e5556054b18f8fe47039150",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libx11",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libx11.git",
+      "revision": "1b169059efaf9d52f31bf5f25a3f9eece2c2e955",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxau",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxau.git",
+      "revision": "d89458417ac61f99a74c9fcc12b7aedb093aa963",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxcb",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxcb.git",
+      "revision": "aa7f3256060451ad65a38feeccf792f44181a4e0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxcomposite",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxcomposite.git",
+      "revision": "9ec9d11ef34fd4da98a5d9551d9b6070fb934a80",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxcursor",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxcursor.git",
+      "revision": "984085b74e04a47d1f1376744d3da570cbdfb4fb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxdamage",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxdamage.git",
+      "revision": "07721c0f7b5886270ff782f4f9a2956e42690239",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxdmcp",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxdmcp.git",
+      "revision": "cd27f35c08cd8a7b14cef31d3edc021e638aab7f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxext",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxext.git",
+      "revision": "870ee96a104713501a4b4db312f7cbf6f4bba7e3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxfce4ui",
+      "url": "https://gitlab.xfce.org/xfce/libxfce4ui.git",
+      "revision": "1b39020d475886eeadcd1f48cfbf813670382873",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxfce4util",
+      "url": "https://gitlab.xfce.org/xfce/libxfce4util.git",
+      "revision": "7ee1f8a66adc2b76505f561b0233aa4ae89bbd95",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxfixes",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxfixes.git",
+      "revision": "993a1d37014fdcd0c89791927219a0daa759e77b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxi",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxi.git",
+      "revision": "52faf15466132e5cf50ae1d40d0e8e070a3b1d10",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxinerama",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxinerama.git",
+      "revision": "1382a382e6435167767db687d88817dbc8e0deaf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxkbcommon",
+      "url": "https://github.com/xkbcommon/libxkbcommon.git",
+      "revision": "15b2b4e47a350712c0ebd120a100c95a7c17e04e",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/libxrandr",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxrandr.git",
+      "revision": "4f326b30f780413efdbc06f7baa2e7f7d6b1a87c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/libxrender",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxrender.git",
+      "revision": "7f64a04488203ad2058453f209b7a115f73e5ceb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/lightdm",
+      "url": "https://github.com/canonical/lightdm.git",
+      "revision": "41aeddde32c4781a7a2509b6724ee1f89a88d751",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/lxqt-config",
+      "url": "https://github.com/lxqt/lxqt-config.git",
+      "revision": "d2658f83192e69bec8b77ddaf56e4f9f5034dde5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/lxqt-panel",
+      "url": "https://github.com/lxqt/lxqt-panel.git",
+      "revision": "f9df7e11941315ba571b5086c99a6803e3d5ae1b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/lxqt-session",
+      "url": "https://github.com/lxqt/lxqt-session.git",
+      "revision": "6f2d86b88f315d4d9fdcf2be3ca5c5eb3eb24f21",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/mesa",
+      "url": "https://gitlab.freedesktop.org/mesa/mesa.git",
+      "revision": "3b45ed48e81f5237e66199add1d4aaa25150e270",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/networkmanager-qt",
+      "url": "https://github.com/KDE/networkmanager-qt.git",
+      "revision": "b26f4500508010fb9d2d258b8870f376572c0938",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/orca",
+      "url": "https://github.com/GNOME/orca.git",
+      "revision": "074b00109a26a5b5e41248d65be84c14c3de9222",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/pango",
+      "url": "https://github.com/GNOME/pango.git",
+      "revision": "9902da6570a85ad8f2dae49798aebb9107d04985",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/pixman",
+      "url": "https://gitlab.freedesktop.org/pixman/pixman.git",
+      "revision": "b88b92e512a33a222e08352e87ff90a57d33c7b5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/plasma-desktop",
+      "url": "https://github.com/KDE/plasma-desktop.git",
+      "revision": "e8bfbcc65c0b406c3cb7b0b3526805fb7d5bb27e",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/plasma-integration",
+      "url": "https://github.com/KDE/plasma-integration.git",
+      "revision": "fa2bc0e851d16dad55ac66945c749df1d7d417c0",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/plasma-nm",
+      "url": "https://github.com/KDE/plasma-nm.git",
+      "revision": "fc94f7689e9c47ddcdc57c857f1969359c8ca207",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/plasma-pa",
+      "url": "https://github.com/KDE/plasma-pa.git",
+      "revision": "33bea1218b1cca6da724e3765d745b6487fc7ed2",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/plasma-systemmonitor",
+      "url": "https://github.com/KDE/plasma-systemmonitor.git",
+      "revision": "5e55b3b54198d6526836e121a2d44d692b258185",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/plasma-workspace",
+      "url": "https://github.com/KDE/plasma-workspace.git",
+      "revision": "0159142e0e6e25c0976aad622746db87eb6c7093",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/powerdevil",
+      "url": "https://github.com/KDE/powerdevil.git",
+      "revision": "b527bcec9d09505a2afb93fb4888fc60d81e8a5d",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qqc2-desktop-style",
+      "url": "https://github.com/KDE/qqc2-desktop-style.git",
+      "revision": "bfadc1b43ea86755fea225ea4729a9b029f8d838",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qt5compat",
+      "url": "https://github.com/qt/qt5compat.git",
+      "revision": "120d142623c4d4560a99888e5ee0c5e1b954e496",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/qtbase",
+      "url": "https://github.com/qt/qtbase.git",
+      "revision": "e8801fbab1c2ee03413da9d5964d2593cc8713bf",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qtconnectivity",
+      "url": "https://github.com/qt/qtconnectivity.git",
+      "revision": "634e18019bca2135549cc8809729b77ff4eb5c51",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/qtdeclarative",
+      "url": "https://github.com/qt/qtdeclarative.git",
+      "revision": "f74e9d80e7d2de3082f1a285621bb5e944840dbc",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qtimageformats",
+      "url": "https://github.com/qt/qtimageformats.git",
+      "revision": "0367b53da8d4e3d21f79c5f7283760c6500ebf34",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/qtmultimedia",
+      "url": "https://github.com/qt/qtmultimedia.git",
+      "revision": "9e66f262ddd1e2becba7897556356257fbba8cc8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/qtserialport",
+      "url": "https://github.com/qt/qtserialport.git",
+      "revision": "3b36168141679334376db685737f552e4e81f6e1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/qtshadertools",
+      "url": "https://github.com/qt/qtshadertools.git",
+      "revision": "8ef33974f92dc38258070048040e6c9efaf8117e",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qtsvg",
+      "url": "https://github.com/qt/qtsvg.git",
+      "revision": "e26a17e26a3bcb16336e6b6afb08cec43182b7f8",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qttools",
+      "url": "https://github.com/qt/qttools.git",
+      "revision": "ff71ae45f335d415968d755abd762e88ccf5ff45",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qttranslations",
+      "url": "https://github.com/qt/qttranslations.git",
+      "revision": "d51f7fddbd217d7f7a64898f6c14bb14f128e572",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/qtwayland",
+      "url": "https://github.com/qt/qtwayland.git",
+      "revision": "3cd98477329007be652c02af21c9c38468da3e9e",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/sddm",
+      "url": "https://github.com/sddm/sddm.git",
+      "revision": "d0937bc937d6d3105dfbc38d140bb262510ca3d4",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/shaderc",
+      "url": "https://github.com/google/shaderc.git",
+      "revision": "f2b6a3c29947cc265ec8792768fcb3a56e50dd2d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/solid",
+      "url": "https://github.com/KDE/solid.git",
+      "revision": "26425bd7ab9d33bd3794e6ec9cc0b3011cbb4288",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/sonnet",
+      "url": "https://github.com/KDE/sonnet.git",
+      "revision": "24656f5a6d4d0b4d5c37aa896e80a94638771a04",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/speech-dispatcher",
+      "url": "https://github.com/brailcom/speechd.git",
+      "revision": "e39315f010de5c5c96b673fd7ac5df51ec4e30a0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/spirv-headers",
+      "url": "https://github.com/KhronosGroup/SPIRV-Headers.git",
+      "revision": "127dc5fe0939f6669466a0ccef816f8b1f6c70fd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/spirv-tools",
+      "url": "https://github.com/KhronosGroup/SPIRV-Tools.git",
+      "revision": "faa3e5f5c2d3be6b5fabad6ed6b13c77ce767fb9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/sway",
+      "url": "https://github.com/swaywm/sway.git",
+      "revision": "2dbdca1085c3334c05c970b89b99a22f07dca4da",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/syntax-highlighting",
+      "url": "https://github.com/KDE/syntax-highlighting.git",
+      "revision": "a418fce921e3a5c40a40c44f8dd13b7e2ea02353",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/systemsettings",
+      "url": "https://github.com/KDE/systemsettings.git",
+      "revision": "89d6bfeff235490705db4546d5cfe17ea258d2be",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/vulkan-headers",
+      "url": "https://github.com/KhronosGroup/Vulkan-Headers.git",
+      "revision": "d277a0a3cda9c682708c93279f0c72cd6b0ae3f3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/vulkan-loader",
+      "url": "https://github.com/KhronosGroup/Vulkan-Loader.git",
+      "revision": "47fb7ffc516c6b3338bb498729fc712cc8d17222",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/vulkan-tools",
+      "url": "https://github.com/KhronosGroup/Vulkan-Tools.git",
+      "revision": "3306a4e1f9da7a6af81117e08315e03199d411c0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/wayland",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland.git",
+      "revision": "f2ecaa61a3a82944ae069de5413104ab7ba2109f",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/wayland-protocols",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols.git",
+      "revision": "309f384d8811c424cee01fd91612c0c1b176ae36",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/weston",
+      "url": "https://gitlab.freedesktop.org/wayland/weston.git",
+      "revision": "15df6f60341f94c6501db812c5d2ec7b029251b3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/wlroots",
+      "url": "https://gitlab.freedesktop.org/wlroots/wlroots.git",
+      "revision": "56be6364ea40d69a6036a2b578fee80620d511cf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xdg-desktop-portal",
+      "url": "https://github.com/flatpak/xdg-desktop-portal.git",
+      "revision": "6ef8433df757124c8b3eb8b45196764c9ea9718c",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/xdg-desktop-portal-kde",
+      "url": "https://github.com/KDE/xdg-desktop-portal-kde.git",
+      "revision": "51f6ef5ac6cd585271d6c43caef34a3e43819a01",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "desktop/xdg-user-dirs",
+      "url": "https://gitlab.freedesktop.org/xdg/xdg-user-dirs.git",
+      "revision": "9958a20f6cc2dd1addb063efcea059c094e3c446",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xdg-utils",
+      "url": "https://gitlab.freedesktop.org/xdg/xdg-utils.git",
+      "revision": "e6236d667c4fdbb5f86bb13feea2193e399448b9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xfce4-panel",
+      "url": "https://gitlab.xfce.org/xfce/xfce4-panel.git",
+      "revision": "4e3325f6095c3285d8f063e7ea3b4b0c34a465c9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xfce4-session",
+      "url": "https://gitlab.xfce.org/xfce/xfce4-session.git",
+      "revision": "1228fe670266cc95920cdfbe148e475e2ae5be0f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xfce4-settings",
+      "url": "https://gitlab.xfce.org/xfce/xfce4-settings.git",
+      "revision": "e8c86f3f3fcc7614dfa96e347628acde7fa6ba2c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xfconf",
+      "url": "https://gitlab.xfce.org/xfce/xfconf.git",
+      "revision": "b83c25595aea16ac82ba4ce276ebdb8c8a9bd05b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xfdesktop",
+      "url": "https://gitlab.xfce.org/xfce/xfdesktop.git",
+      "revision": "fddc49faa600776730dba2da25c98d80887c06bb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xfwm4",
+      "url": "https://gitlab.xfce.org/xfce/xfwm4.git",
+      "revision": "9df485c02b5e372f47a1c4b4541a2faa20ae897e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xorg-server",
+      "url": "https://gitlab.freedesktop.org/xorg/xserver.git",
+      "revision": "abbcc74ac768865b93031efdfb4eda345a82ff5a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "desktop/xorgproto",
+      "url": "https://gitlab.freedesktop.org/xorg/proto/xorgproto.git",
+      "revision": "4c07fe5426193546b3cadbb64ccaf15a148fb745",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "distribution/mkosi",
+      "url": "https://github.com/systemd/mkosi.git",
+      "revision": "e54e81d6d992e6120ad34f6af68d6a381d438cab",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "distribution/osbuild",
+      "url": "https://github.com/osbuild/osbuild.git",
+      "revision": "b2549feb1aa7619b5eae5203af29ce424d899533",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "documentation/man-pages",
+      "url": "https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git",
+      "revision": "7df866003504b674424eebad71a6b291fb42bc07",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "documentation/owasp-asvs",
+      "url": "https://github.com/OWASP/ASVS.git",
+      "revision": "621f8e2cce5c2eabaf626d4f3608585938fa1831",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "documentation/owasp-wstg",
+      "url": "https://github.com/OWASP/wstg.git",
+      "revision": "3eb9864077e48cfd9010bccc68d7a54c0de9ae6d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "firmware/fwupd",
+      "url": "https://github.com/fwupd/fwupd.git",
+      "revision": "7c0aeaf461fcbc5d0ebec9520da181050cc6cc89",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "firmware/linux-firmware",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+      "revision": "bfe9528e23f715e3659166da1f776d96f63e8157",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "infrastructure/buildroot",
+      "url": "https://github.com/buildroot/buildroot.git",
+      "revision": "a3529b60eb6f7c9fb6def37926bc6c266df9a9df",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "infrastructure/koji",
+      "url": "https://github.com/koji-project/koji.git",
+      "revision": "c3239d46c1abdcbda509739eb0182031b71d9f01",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "infrastructure/mock",
+      "url": "https://github.com/rpm-software-management/mock.git",
+      "revision": "e00f524c564ee48607a47002398c375910df5886",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "installer/anaconda",
+      "url": "https://github.com/rhinstaller/anaconda.git",
+      "revision": "b4d838149feae1950e470af9bc9c3c7bc7eee6d1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "installer/calamares",
+      "url": "https://github.com/calamares/calamares.git",
+      "revision": "95aa33fd2f0ea6f081fe604fb84eb829fc806d86",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "libraries/assimp",
+      "url": "https://github.com/assimp/assimp.git",
+      "revision": "b284e4d964bfc3e256a7a70db40c52e1eab35c51",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/boost",
+      "url": "https://github.com/boostorg/boost.git",
+      "revision": "7ea1ef1089f6afe431e764fc78ae237e4270be6e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/brotli",
+      "url": "https://github.com/google/brotli.git",
+      "revision": "717514a67b3f8abf53365d4471a102a60fff8ef5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/c-ares",
+      "url": "https://github.com/c-ares/c-ares.git",
+      "revision": "f1342b30bcc68e3d2cad9d3a9ef9c11f245ae023",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/duckdb",
+      "url": "https://github.com/duckdb/duckdb.git",
+      "revision": "38bffcc182e440dbdf86473c6789dfc10c2659f2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/eigen",
+      "url": "https://gitlab.com/libeigen/eigen.git",
+      "revision": "486a718ce6d0d34e3febf8b94bd8a0dbfbc8c7cd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/exiv2",
+      "url": "https://github.com/Exiv2/exiv2.git",
+      "revision": "95e9f03b7ffb95083900a0e19c9bfbb64d4ca29e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/fftw",
+      "url": "https://github.com/FFTW/fftw3.git",
+      "revision": "a7b679c528330cf6258253d6dcf5ec90552e6c93",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/flatbuffers",
+      "url": "https://github.com/google/flatbuffers.git",
+      "revision": "5eb190f00005b8dd1aa4f7ab2db9f01a39e3c76d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/fmt",
+      "url": "https://github.com/fmtlib/fmt.git",
+      "revision": "50ba042c25e6ba793bf3f4b1d64b644a2f97c87b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/fontconfig",
+      "url": "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
+      "revision": "9564f0d1d00c46dc32bbbe4abcd6d71200786173",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/freetype",
+      "url": "https://gitlab.freedesktop.org/freetype/freetype.git",
+      "revision": "f5e0fe1e18c45a7cc0eee34fc26848522bc2c924",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/gdal",
+      "url": "https://github.com/OSGeo/gdal.git",
+      "revision": "17e77d02ec3d59574e54157597d0f432a789316f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/geos",
+      "url": "https://github.com/OSGeo/geos.git",
+      "revision": "bf52678a3fdc898b56a289960d9a059e92a649a5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/glib",
+      "url": "https://github.com/GNOME/glib.git",
+      "revision": "d01ad117b36340ceeeb3498822da4b9648691ef1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/glibmm",
+      "url": "https://github.com/GNOME/glibmm.git",
+      "revision": "666cd1c2fb04cd3426e797a98d78d4b0b50dd60a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/grpc",
+      "url": "https://github.com/grpc/grpc.git",
+      "revision": "72731a193c704f3669b124490ca09a142124aa50",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/harfbuzz",
+      "url": "https://github.com/harfbuzz/harfbuzz.git",
+      "revision": "2a992dd7a061806e6e502514f4f8844935735fc7",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/hdf5",
+      "url": "https://github.com/HDFGroup/hdf5.git",
+      "revision": "77c856b333c6e80ae7fde36983a9176ff682569f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/icu",
+      "url": "https://github.com/unicode-org/icu.git",
+      "revision": "b674817ec61e36f3e3604f463e3723c6a3f5e62c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/imagemagick",
+      "url": "https://github.com/ImageMagick/ImageMagick.git",
+      "revision": "2da3d287dfd965532f66aec5a87bb39ce21588e9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/imath",
+      "url": "https://github.com/AcademySoftwareFoundation/Imath.git",
+      "revision": "5b39e4699b028b3bdd5b9712be2fdc24ab0efcb1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/json-c",
+      "url": "https://github.com/json-c/json-c.git",
+      "revision": "114482c954c66b7d421b9cf27684f84b72964c9a",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "libraries/lapack",
+      "url": "https://github.com/Reference-LAPACK/lapack.git",
+      "revision": "dd5ca4f203c0f1c479ebf6b7d73f018f75843c7a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/lcms",
+      "url": "https://github.com/mm2/Little-CMS.git",
+      "revision": "5fc56f3e989041e2e6d31cc6110839aa888ada5b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/leveldb",
+      "url": "https://github.com/google/leveldb.git",
+      "revision": "29465588d3dfdc80fba5e198037582b8fdb5dd60",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libass",
+      "url": "https://github.com/libass/libass.git",
+      "revision": "841c52561c39df6767e3948efa8e5307efb11f1f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libdeflate",
+      "url": "https://github.com/ebiggers/libdeflate.git",
+      "revision": "d168ceba9e89e6db03f463dfb0b05e1cf5dd2cf3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libevent",
+      "url": "https://github.com/libevent/libevent.git",
+      "revision": "d82464a277d0f42703702c4dfd9af6af38595a83",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libexif",
+      "url": "https://github.com/libexif/libexif.git",
+      "revision": "aa46ff2ca94b7148b3d1f50536951d837f0c4a42",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libgit2",
+      "url": "https://github.com/libgit2/libgit2.git",
+      "revision": "5d85532b28db7d0dc9e8746160c69c2d83ca62be",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libheif",
+      "url": "https://github.com/strukturag/libheif.git",
+      "revision": "12a259a5882dd99d45ec5fc77e296a3b620d1e2e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libical",
+      "url": "https://github.com/libical/libical.git",
+      "revision": "0de3134623bbde89cb887181fe2c92fc446f17e2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libjpeg-turbo",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
+      "revision": "5b2e0e9269f1fff760d867be97b7ba5f79188227",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libjxl",
+      "url": "https://github.com/libjxl/libjxl.git",
+      "revision": "3f4d67cb3bcd63880a773592d02b93829489da89",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libpcap",
+      "url": "https://github.com/the-tcpdump-group/libpcap.git",
+      "revision": "993e324303039266b72367eeab8970005beb88e4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libpng",
+      "url": "https://github.com/pnggroup/libpng.git",
+      "revision": "0fdef309cc33a24081943c2ae4096950426e0216",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libraw",
+      "url": "https://github.com/LibRaw/LibRaw.git",
+      "revision": "4ebe3c74767b979d35736d8de029a9ccf594acd3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libssh2",
+      "url": "https://github.com/libssh2/libssh2.git",
+      "revision": "2310526e5b594cf933ebffbe8e012129b87d137f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libusb",
+      "url": "https://github.com/libusb/libusb.git",
+      "revision": "98321c67031f78cb3f9ae38dd0b2994f300e69e4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libuv",
+      "url": "https://github.com/libuv/libuv.git",
+      "revision": "38a2ba80088ef38d968cfbf05455adcedd35919f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libwebp",
+      "url": "https://github.com/webmproject/libwebp.git",
+      "revision": "44e6664bddb301c36dcb2630f4015975abcd5d9a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libyaml",
+      "url": "https://github.com/yaml/libyaml.git",
+      "revision": "1ebd83d894d4fc476a23977e85a2164c28aadf6b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/libzip",
+      "url": "https://github.com/nih-at/libzip.git",
+      "revision": "a1faf65b840acb1836c676ab40a70e086209e49b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/lmdb",
+      "url": "https://github.com/LMDB/lmdb.git",
+      "revision": "ba47717cc87753f86f24135c17bfaaa82d5daf53",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/lz4",
+      "url": "https://github.com/lz4/lz4.git",
+      "revision": "e5b2e895af6f8b74fa550e5a51b809c21e8ba08d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/netcdf",
+      "url": "https://github.com/Unidata/netcdf-c.git",
+      "revision": "69d79a91d4f60f5ffc3eb365c6859a1c8a4ca7bd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/nghttp2",
+      "url": "https://github.com/nghttp2/nghttp2.git",
+      "revision": "1bf6ceac12758536ddd6ff7c1e81b76dd7861791",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/nghttp3",
+      "url": "https://github.com/ngtcp2/nghttp3.git",
+      "revision": "27268d13047ce22e9849c74427bafd19688c3785",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/ngtcp2",
+      "url": "https://github.com/ngtcp2/ngtcp2.git",
+      "revision": "4f7affe5723648a7ab75dff0e4683e06a83f8460",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/nng",
+      "url": "https://github.com/nanomsg/nng.git",
+      "revision": "caf6f9f0b220a8e182875707db3fd05142d913ea",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/openblas",
+      "url": "https://github.com/OpenMathLib/OpenBLAS.git",
+      "revision": "83febacfd3efbd7b5ed63cf063cb135c05bf5607",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/openexr",
+      "url": "https://github.com/AcademySoftwareFoundation/openexr.git",
+      "revision": "56ad82230525d0e47ba4e89ac1ec9864359c620f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/openjpeg",
+      "url": "https://github.com/uclouvain/openjpeg.git",
+      "revision": "8314119b067c0fc77834731168daaebd379fdb12",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/proj",
+      "url": "https://github.com/OSGeo/PROJ.git",
+      "revision": "4065e3538281763ec1c0f3aa3390fddf1625b116",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/protobuf",
+      "url": "https://github.com/protocolbuffers/protobuf.git",
+      "revision": "e5bed28d750c106809c00ab179f56ed5826474b0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/rocksdb",
+      "url": "https://github.com/facebook/rocksdb.git",
+      "revision": "d3285c483cd46a220fcb4011a807af7bacb01b97",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/sdl",
+      "url": "https://github.com/libsdl-org/SDL.git",
+      "revision": "0504f9331e012293ac0ae6944726c52cc9082cd8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/snappy",
+      "url": "https://github.com/google/snappy.git",
+      "revision": "946606459314e55d029c85f9a8c46f8809467f0f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/spdlog",
+      "url": "https://github.com/gabime/spdlog.git",
+      "revision": "71ab85cdcde1de4c4ab824305ec8cbde8f30c483",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/utf8proc",
+      "url": "https://github.com/JuliaStrings/utf8proc.git",
+      "revision": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "libraries/zeromq",
+      "url": "https://github.com/zeromq/libzmq.git",
+      "revision": "46493370217ac135246617fa2f6ac819d8b61bfc",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "linux",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "revision": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "branch_hint": "linux-6.18.y",
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "packages/kali-meta",
+      "url": "https://gitlab.com/kalilinux/packages/kali-meta.git",
+      "revision": "9b355253645b15f7b673449a43fcb632128d820d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "packages/void-packages",
+      "url": "https://github.com/void-linux/void-packages.git",
+      "revision": "e818a7e6d5421baf890256f24adf7e21aba5ba0a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "packaging/createrepo",
+      "url": "https://github.com/rpm-software-management/createrepo_c.git",
+      "revision": "bcf0bb773789e0825e44a2d8b98bc3874e81a5da",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "packaging/dnf5",
+      "url": "https://github.com/rpm-software-management/dnf5.git",
+      "revision": "858afae0f846dbc7d62b9ca8c5bee36db06062d6",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "packaging/flatpak",
+      "url": "https://github.com/flatpak/flatpak.git",
+      "revision": "ceef58362e932699f7da50baf0d2818268922010",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "packaging/libsolv",
+      "url": "https://github.com/openSUSE/libsolv.git",
+      "revision": "4a1b700822a0e957f01b3cf92a951e9533414d48",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "packaging/rpm",
+      "url": "https://github.com/rpm-software-management/rpm.git",
+      "revision": "f832c7e69945248dd5bcfcacfd10c176ee300fa2",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "runtime/containerd",
+      "url": "https://github.com/containerd/containerd.git",
+      "revision": "10d53ade9c5ed0c5dc9d424cdcb5a29477d23dc7",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/dotnet",
+      "url": "https://github.com/dotnet/runtime.git",
+      "revision": "2ddb3e7d43cadc7dfe4b4f687a1c0fe20f7dcff5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/elixir",
+      "url": "https://github.com/elixir-lang/elixir.git",
+      "revision": "9024c60763eabb0a0b3f3e5b1468ecbbd6ae70d6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/erlang",
+      "url": "https://github.com/erlang/otp.git",
+      "revision": "1186a01233f650c3e8aa8ad6cc7a450ee559f170",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/lua",
+      "url": "https://github.com/lua/lua.git",
+      "revision": "361c09007a04442bbce370f4a80d4f4b1357ae87",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/luajit",
+      "url": "https://github.com/LuaJIT/LuaJIT.git",
+      "revision": "b82d612fe6d4d9901e63cb9fb9d7ddd201b03180",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/mono",
+      "url": "https://github.com/mono/mono.git",
+      "revision": "0f53e9e151d92944cacab3e24ac359410c606df6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/nodejs",
+      "url": "https://github.com/nodejs/node.git",
+      "revision": "6545c348aa8de937ff68a65c65f010bf73e73700",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/openjdk",
+      "url": "https://github.com/openjdk/jdk.git",
+      "revision": "83af44ddec3ac87f3909eb4ab58b2f562681680e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/perl",
+      "url": "https://github.com/Perl/perl5.git",
+      "revision": "245465790346cc517051d1e50cb8f8adca88561b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/php",
+      "url": "https://github.com/php/php-src.git",
+      "revision": "b1a285e13001e864e9f5a27727cfa65b3f2305ec",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/python",
+      "url": "https://github.com/python/cpython.git",
+      "revision": "b40f5b9fc3993952ffe32ac14f622ba3373c55a3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/ruby",
+      "url": "https://github.com/ruby/ruby.git",
+      "revision": "845bca0acb4388bf2d92a3c7cd774e1f8f34f09b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/runc",
+      "url": "https://github.com/opencontainers/runc.git",
+      "revision": "60ffb9c948231a2edb6a60de6d63452b4aee6554",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "runtime/wasmtime",
+      "url": "https://github.com/bytecodealliance/wasmtime.git",
+      "revision": "3ab91376f5047b339866423427908cb1ed0a2fca",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "scripts/shellcheck",
+      "url": "https://github.com/koalaman/shellcheck.git",
+      "revision": "434aefb82261d2f57bcaaa4530c883d45abbb908",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "scripts/shfmt",
+      "url": "https://github.com/mvdan/sh.git",
+      "revision": "0fd309151b32fb6bd146c84a5416d97887c1ad18",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/aflplusplus",
+      "url": "https://github.com/AFLplusplus/AFLplusplus.git",
+      "revision": "d798677805de81b50aa8f45beb0342ae1617b9d8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/age",
+      "url": "https://github.com/FiloSottile/age.git",
+      "revision": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/aide",
+      "url": "https://github.com/aide/aide.git",
+      "revision": "e4c5cfc80f443aab46bfa9d8f27fe1e0f7c1cb55",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/aircrack-ng",
+      "url": "https://github.com/aircrack-ng/aircrack-ng.git",
+      "revision": "7e2256f38f3590af4c19a6ae14ed79bab02242e6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/ansible",
+      "url": "https://github.com/ansible/ansible.git",
+      "revision": "d4acd429ead59d20baad84b6fd315672c1054c6a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/apparmor",
+      "url": "https://gitlab.com/apparmor/apparmor.git",
+      "revision": "798530e7abdc042e7be2cb1605736f71ef77c707",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/audit",
+      "url": "https://github.com/linux-audit/audit-userspace.git",
+      "revision": "dbd3fd469894fbd1170248b9fdd58ee972381419",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/authelia",
+      "url": "https://github.com/authelia/authelia.git",
+      "revision": "f2cfc5ac6ca77ac61ab73633433a7b2bd0d9241c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/autopsy",
+      "url": "https://github.com/sleuthkit/autopsy.git",
+      "revision": "cb3dacdcad67abe7cf863c74f10dcdb8e25a5c21",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/bandit",
+      "url": "https://github.com/PyCQA/bandit.git",
+      "revision": "cc4f8e86a50b6c9b7ca45d94125830e2d8432633",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/bcc",
+      "url": "https://github.com/iovisor/bcc.git",
+      "revision": "329c4922402e3963f6ecff947a22e4d8df423d6c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/bpftool",
+      "url": "https://github.com/libbpf/bpftool.git",
+      "revision": "c7fcff7628909b5f03afbd1cd6e7c64f91fd88d9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/bpftrace",
+      "url": "https://github.com/bpftrace/bpftrace.git",
+      "revision": "9a799201c77163d79bfc9f76a5661aa26e63acfd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/bubblewrap",
+      "url": "https://github.com/containers/bubblewrap.git",
+      "revision": "10041dc38b56305317862a0f69d61f8f2113f774",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/capa",
+      "url": "https://github.com/mandiant/capa.git",
+      "revision": "77ded12921855744888c2bbeefbd40ef727b3984",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/capstone",
+      "url": "https://github.com/capstone-engine/capstone.git",
+      "revision": "1c22fc0d6dfb0007d83591f93f97fc43bd890b38",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/clamav",
+      "url": "https://github.com/Cisco-Talos/clamav.git",
+      "revision": "cad7b18a3e6505195fe08db1412449a18fc9f012",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/clevis",
+      "url": "https://github.com/latchset/clevis.git",
+      "revision": "dcabb67e3d8ce3d09980005af541d844b32bd84b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/compliance",
+      "url": "https://github.com/ComplianceAsCode/content.git",
+      "revision": "b80b18b3ea6ee16aebee269643b1fe4439bb669f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/cosign",
+      "url": "https://github.com/sigstore/cosign.git",
+      "revision": "df528e7545415499448894f5d6da19790875c4b2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/crowdsec",
+      "url": "https://github.com/crowdsecurity/crowdsec.git",
+      "revision": "523ecb54a1a34352a5e13a4b151c51ab404de0cb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/cryptsetup",
+      "url": "https://gitlab.com/cryptsetup/cryptsetup.git",
+      "revision": "996b22d98dc89edaec1c3ca68a477674afc72e81",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/cutter",
+      "url": "https://github.com/rizinorg/cutter.git",
+      "revision": "5d44c1dee00c614258aca7f7c62edff0c3e2e73d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/cyclonedx",
+      "url": "https://github.com/CycloneDX/cyclonedx-cli.git",
+      "revision": "b3cfa4b0edc356dad07e0b6e7ab6da0a94af0246",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/fail2ban",
+      "url": "https://github.com/fail2ban/fail2ban.git",
+      "revision": "e1ae1b580c17645c8434acca8663e6c0bca95fa2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/falco",
+      "url": "https://github.com/falcosecurity/falco.git",
+      "revision": "793504cebdbfca53138140d368cd2455bd435ad1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/firewalld",
+      "url": "https://github.com/firewalld/firewalld.git",
+      "revision": "399a21f2a631adb5ca436897f740442f6140260d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/ghidra",
+      "url": "https://github.com/NationalSecurityAgency/ghidra.git",
+      "revision": "30daeb956564273a7bc860c83258ba74d9ffd904",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks.git",
+      "revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gnupg",
+      "url": "https://github.com/gpg/gnupg.git",
+      "revision": "b0b3d1de6e14b43537bb94ca912721c05899a5c5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gnutls",
+      "url": "https://gitlab.com/gnutls/gnutls.git",
+      "revision": "fd33b330cea80728a9416af11154288f271ca875",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gosec",
+      "url": "https://github.com/securego/gosec.git",
+      "revision": "f9d10b5c8edb2590a10683c8d1e72520491621aa",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gpgme",
+      "url": "https://github.com/gpg/gpgme.git",
+      "revision": "c7cbb9a4bf254a9bfcc51c90baeea7cc19349445",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/grafana",
+      "url": "https://github.com/grafana/grafana.git",
+      "revision": "5b7058c561d3421420a7c2b501b033d28978c766",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/grype",
+      "url": "https://github.com/anchore/grype.git",
+      "revision": "9719d6262700bdeef2825a73f64b21641eb82e6c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gsa",
+      "url": "https://github.com/greenbone/gsa.git",
+      "revision": "64ecd952872f921a7e2d40bb3c73b9ebf8a7c14c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gsad",
+      "url": "https://github.com/greenbone/gsad.git",
+      "revision": "cc43e0f059cc276c0206fa5288e33e1bda313aa3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gvm-libs",
+      "url": "https://github.com/greenbone/gvm-libs.git",
+      "revision": "ccc41cec93087910c404a226c9125de861e752d4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/gvmd",
+      "url": "https://github.com/greenbone/gvmd.git",
+      "revision": "6bfd5a9662853da0a7dd0c002071be5d31a73734",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/honggfuzz",
+      "url": "https://github.com/google/honggfuzz.git",
+      "revision": "940b958dfeb6f9131fd846cae31fcc0fe996ae98",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/ima-evm-utils",
+      "url": "https://github.com/linux-integrity/ima-evm-utils.git",
+      "revision": "08723a20e00cb2e0ef36d39799d48a37fd4d7a2a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/in-toto",
+      "url": "https://github.com/in-toto/in-toto.git",
+      "revision": "e352b43ad7cb8915d84c36d791aa61346152a0a3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/keepassxc",
+      "url": "https://github.com/keepassxreboot/keepassxc.git",
+      "revision": "2bc4c186808a877226d3ec5bc1ed247d0dccc70e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/kerberos",
+      "url": "https://github.com/krb5/krb5.git",
+      "revision": "534400f90221f3f5d1eb25520490aaa3a6d18eaf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/keycloak",
+      "url": "https://github.com/keycloak/keycloak.git",
+      "revision": "c694b0de0c734d7a0f82d3ae1d214ed0327cfd92",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/kismet",
+      "url": "https://github.com/kismetwireless/kismet.git",
+      "revision": "fa120cc1c453a6fb91928ebddd879e5de9d28c4f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libassuan",
+      "url": "https://github.com/gpg/libassuan.git",
+      "revision": "92587b7bf5ffbdd34e2139f3563211cd2d04f652",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libbpf",
+      "url": "https://github.com/libbpf/libbpf.git",
+      "revision": "4f05fb027a08a8a66d03916cf6a68a91e2c720ea",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libcap-ng",
+      "url": "https://github.com/stevegrubb/libcap-ng.git",
+      "revision": "1ae238f4d5826980b89b8a061068ac99e5aca263",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libewf",
+      "url": "https://github.com/libyal/libewf.git",
+      "revision": "c55616c1506fe7f5ea648954154276b334ab6153",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libfido2",
+      "url": "https://github.com/Yubico/libfido2.git",
+      "revision": "18810eb91d4fa8e60fe9a706478074d562945b0d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libgcrypt",
+      "url": "https://github.com/gpg/libgcrypt.git",
+      "revision": "ec9515ae55b067b8a1da06953f884127df96b264",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "security/libgpg-error",
+      "url": "https://github.com/gpg/libgpg-error.git",
+      "revision": "79418698dab3e5aabf73b762426d15903d69bdda",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "security/libksba",
+      "url": "https://github.com/gpg/libksba.git",
+      "revision": "04637f2561ad90ad147499250933aee12eca8354",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libmnl",
+      "url": "https://git.netfilter.org/libmnl",
+      "revision": "8b018ca3d378fa76fee51b2e92e627ba76596122",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libnftnl",
+      "url": "https://git.netfilter.org/libnftnl",
+      "revision": "e80b3cc1d1fae424d23ec69259d4e65ab444649f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/liboqs",
+      "url": "https://github.com/open-quantum-safe/liboqs.git",
+      "revision": "43f2367590aa50d3b21737a3f294e085f9cb66cb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libregf",
+      "url": "https://github.com/libyal/libregf.git",
+      "revision": "0ee34ca220c58dcbe0e07f6b968680527aef8b26",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libressl",
+      "url": "https://github.com/libressl/portable.git",
+      "revision": "faaa1b47056907a473ff355279953b5080cd8f82",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libseccomp",
+      "url": "https://github.com/seccomp/libseccomp.git",
+      "revision": "eb588ebdb9f4a8d418cef7c6d72048d5c3563ac9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libsodium",
+      "url": "https://github.com/jedisct1/libsodium.git",
+      "revision": "8524e1f3129409416e66cb27c921d44fb70b4c87",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libtpms",
+      "url": "https://github.com/stefanberger/libtpms.git",
+      "revision": "ddc759c5f8559c04fed9b1550649624c470d8d97",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/libvshadow",
+      "url": "https://github.com/libyal/libvshadow.git",
+      "revision": "5f00f312f1ad46a6b207b68977f451a8f010d1e8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/lief",
+      "url": "https://github.com/lief-project/LIEF.git",
+      "revision": "4904cb7b49340d9b3db11973a4c563a34a55f601",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/lynis",
+      "url": "https://github.com/CISOfy/lynis.git",
+      "revision": "a9527dc768f447bce71205fa3f2b0f78492844c0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/mbedtls",
+      "url": "https://github.com/Mbed-TLS/mbedtls.git",
+      "revision": "ae4c2b2532fee699f4b2d24011b87fc275e5f2de",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/misp",
+      "url": "https://github.com/MISP/MISP.git",
+      "revision": "d66fb5ce29e7f8209db70380555d80ef93141801",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/mitmproxy",
+      "url": "https://github.com/mitmproxy/mitmproxy.git",
+      "revision": "a8e2fe536f4967c3a85c7cebe6fd8ff5953e938d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/mitre-attack",
+      "url": "https://github.com/mitre/cti.git",
+      "revision": "e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/nftables",
+      "url": "https://git.netfilter.org/nftables",
+      "revision": "6b3d177f009746656bee3073812dcc0401d4efc4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/nikto",
+      "url": "https://github.com/sullo/nikto.git",
+      "revision": "312645d873478a77986627ab1fc8cffe595e85d4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/nmap",
+      "url": "https://github.com/nmap/nmap.git",
+      "revision": "d9965ad9db62968ff7ae4c932d29376b8af4e4b4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/npth",
+      "url": "https://github.com/gpg/npth.git",
+      "revision": "d4e067d96c5e868e5208613f37dfacaab4298d7c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/nuclei",
+      "url": "https://github.com/projectdiscovery/nuclei.git",
+      "revision": "a7e988c43feb16b1ddac16ab3dc2b3218e8eb769",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/opa",
+      "url": "https://github.com/open-policy-agent/opa.git",
+      "revision": "f00d3b0e96912e34715cc07b02d70ffdf3143923",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/openbao",
+      "url": "https://github.com/openbao/openbao.git",
+      "revision": "88ea577a14fb37d6184bcf7e73b1db7a22ce8dad",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/opencti",
+      "url": "https://github.com/OpenCTI-Platform/opencti.git",
+      "revision": "2af4fe10637d66370b1d660d4d53fd13a59a362b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/opensc",
+      "url": "https://github.com/OpenSC/OpenSC.git",
+      "revision": "d1ce58328de0822ad4cfc2b33b46de996f49962b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/openscap",
+      "url": "https://github.com/OpenSCAP/openscap.git",
+      "revision": "9e964d2e9fdeb9265ae504bd02396c18040ee381",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/openssl",
+      "url": "https://github.com/openssl/openssl.git",
+      "revision": "6bc31a9f24e030fdc3632fbf5303d7958b5d216f",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "security/openvas",
+      "url": "https://github.com/greenbone/openvas-scanner.git",
+      "revision": "52acac68277efe4b83e9758c6e9cd6da9a94c4ea",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/openvpn",
+      "url": "https://github.com/openvpn/openvpn.git",
+      "revision": "d8da832e5bd899b7be59b95f1db511d70b492cfb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/oqs-provider",
+      "url": "https://github.com/open-quantum-safe/oqs-provider.git",
+      "revision": "bad5f86689abab20c4a2470cd571b383d3fc3671",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/osquery",
+      "url": "https://github.com/osquery/osquery.git",
+      "revision": "257740350592e9ff6943573410761c84e0027e70",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/oss-fuzz",
+      "url": "https://github.com/google/oss-fuzz.git",
+      "revision": "8300007e434fe316ea185a98dac0bc5c0db40b54",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/osv-scanner",
+      "url": "https://github.com/google/osv-scanner.git",
+      "revision": "837966e74d9be20ecdc5b13e7e2bca2df0792d74",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/pam-pkcs11",
+      "url": "https://github.com/OpenSC/pam_pkcs11.git",
+      "revision": "70fbcd57f0adfd73d321920c30bcef4a6085cfb3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/pip-audit",
+      "url": "https://github.com/pypa/pip-audit.git",
+      "revision": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/plaso",
+      "url": "https://github.com/log2timeline/plaso.git",
+      "revision": "34d63daad1beee52006f93de75ff17934700e3af",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/prometheus",
+      "url": "https://github.com/prometheus/prometheus.git",
+      "revision": "57766f031745fb00b97139ea2c361d9848b4ce6b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/radare2",
+      "url": "https://github.com/radareorg/radare2.git",
+      "revision": "e637e039b2b1d2457fdc8eb3225d84dd7816db91",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/rizin",
+      "url": "https://github.com/rizinorg/rizin.git",
+      "revision": "493dc59d9fd1b1ce63f1fc21d0ad6472e4f1f70a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/rustsec",
+      "url": "https://github.com/RustSec/rustsec.git",
+      "revision": "8fd04ff6ab0f95e3be8e30d819e54051d889da24",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/scapy",
+      "url": "https://github.com/secdev/scapy.git",
+      "revision": "9192d1460fdf2770526394e3f26d2ea1e26f7409",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/scorecard",
+      "url": "https://github.com/ossf/scorecard.git",
+      "revision": "4c48271472229429091d1e65621856a377c13982",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/selinux",
+      "url": "https://github.com/SELinuxProject/selinux.git",
+      "revision": "c8a3d306e9be02f3bb6401f7e7718863bb4841ce",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/selinux-policy",
+      "url": "https://github.com/SELinuxProject/refpolicy.git",
+      "revision": "9962d81b47edb8645abc3dbb77e736e88a65f955",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/semgrep",
+      "url": "https://github.com/semgrep/semgrep.git",
+      "revision": "f769b01a94fbe8cb4f71bc71a6590f37c0596b0a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/setools",
+      "url": "https://github.com/SELinuxProject/setools.git",
+      "revision": "e2fe988d53879208541b1309ec203fe814bbb3c1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/sigma",
+      "url": "https://github.com/SigmaHQ/sigma.git",
+      "revision": "9688134317a26242bf6e3a1a047e2a4451fcd648",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/sleuthkit",
+      "url": "https://github.com/sleuthkit/sleuthkit.git",
+      "revision": "38df5e7cb1e66d8ae663780f22b4026a051a8a4b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/sops",
+      "url": "https://github.com/getsops/sops.git",
+      "revision": "e122fc94e6ff8ba1c121d4beaacfaf8f941adea3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/strongswan",
+      "url": "https://github.com/strongswan/strongswan.git",
+      "revision": "e7573555010415c0e743dbaed72cf77a98d406b4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/subfinder",
+      "url": "https://github.com/projectdiscovery/subfinder.git",
+      "revision": "66583c4b36df2da67b4e6deb9cc6b65030d6d038",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/suricata",
+      "url": "https://github.com/OISF/suricata.git",
+      "revision": "0bcdc9cc467537d9d1551a0550290d1a3de4222c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/swtpm",
+      "url": "https://github.com/stefanberger/swtpm.git",
+      "revision": "6d147d0668a817e7cc138ae1fae226161c1e2d39",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/syft",
+      "url": "https://github.com/anchore/syft.git",
+      "revision": "993bc8ea1a7f4172a9154688159f771d945ce0ed",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/syzkaller",
+      "url": "https://github.com/google/syzkaller.git",
+      "revision": "86679c12a831e0ee5d2fd1ce97c7c0d9b83d16e6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/tang",
+      "url": "https://github.com/latchset/tang.git",
+      "revision": "a50fcc7a759dbedec2755cdeddb5eea3e13c13c1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/tcpdump",
+      "url": "https://github.com/the-tcpdump-group/tcpdump.git",
+      "revision": "3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/testdisk",
+      "url": "https://github.com/cgsecurity/testdisk.git",
+      "revision": "02941e1b0fce14a33932724de85cbe8385bb70d0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/testssl",
+      "url": "https://github.com/testssl/testssl.sh.git",
+      "revision": "3c1889377f6ab64bc8db09a68374a5edb9e016b4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/tpm2-tools",
+      "url": "https://github.com/tpm2-software/tpm2-tools.git",
+      "revision": "f12e679aa13406526e314898686748d0910f8b2c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/tpm2-tss",
+      "url": "https://github.com/tpm2-software/tpm2-tss.git",
+      "revision": "d6aec0307642ad2ca6b28acb7e03515a96b6858d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/tracee",
+      "url": "https://github.com/aquasecurity/tracee.git",
+      "revision": "2f9dc40c20b17c2ba27f6d92b25e62790bd48a62",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/trivy",
+      "url": "https://github.com/aquasecurity/trivy.git",
+      "revision": "6e9f1773c2204ba911895383f928b65580cd7f2c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/tuf",
+      "url": "https://github.com/theupdateframework/python-tuf.git",
+      "revision": "e7cfe1104beb45a385158b115347ca98133f7dbe",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/unicorn",
+      "url": "https://github.com/unicorn-engine/unicorn.git",
+      "revision": "7c5db94191defc1e04a4f66f4eb1220903cba837",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/velociraptor",
+      "url": "https://github.com/Velocidex/velociraptor.git",
+      "revision": "5529694b7c1653df96666b1f1f275dae9d0455b6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/volatility3",
+      "url": "https://github.com/volatilityfoundation/volatility3.git",
+      "revision": "2d31c829947777725c92bacb865c9df97bdf7c79",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/wazuh",
+      "url": "https://github.com/wazuh/wazuh.git",
+      "revision": "6bbedc0d0472c6e7a750d7db31c9a63394b8e408",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/wireguard-tools",
+      "url": "https://git.zx2c4.com/wireguard-tools",
+      "revision": "ba8556ce45c230906041a1a04450b7b638057917",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/wireshark",
+      "url": "https://github.com/wireshark/wireshark.git",
+      "revision": "fdeb037c181f9e53899471c5fd4176a3bf0c06b9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/yara",
+      "url": "https://github.com/VirusTotal/yara.git",
+      "revision": "8832f99216423b05f749096aff7a1bdbc1ca1e7d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/yara-x",
+      "url": "https://github.com/VirusTotal/yara-x.git",
+      "revision": "9a3f2db7892d3b890afbcb21425e8456e63c5e44",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/zap",
+      "url": "https://github.com/zaproxy/zaproxy.git",
+      "revision": "81c523d9cc12b10c326d859584da6fc87611582e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/zeek",
+      "url": "https://github.com/zeek/zeek.git",
+      "revision": "50c424a68330fd4c81f20ab57b2bb97bddcb3f96",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/apache",
+      "url": "https://github.com/apache/httpd.git",
+      "revision": "01aaa1634403fba8ad857256e9b983d47f14a958",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/avahi",
+      "url": "https://github.com/avahi/avahi.git",
+      "revision": "385e086f3f175426811b2cd2055a108e6a86a06d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/bind9",
+      "url": "https://github.com/isc-projects/bind9.git",
+      "revision": "93adbb480ab1c3b0873d02d43eab9f7f6f060f9b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/bluez",
+      "url": "https://github.com/bluez/bluez.git",
+      "revision": "736384fcdc45dc343c8109317510f4e2a31bd7fb",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "services/buildah",
+      "url": "https://github.com/containers/buildah.git",
+      "revision": "4a1034295418d8b218be09f7d6345514130325d6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/caddy",
+      "url": "https://github.com/caddyserver/caddy.git",
+      "revision": "23ef0d17ecbf79da414e48e2918886d4d1356d34",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/chrony",
+      "url": "https://github.com/mlichvar/chrony.git",
+      "revision": "372462ca6c1a822245544003199a24ebfad1fc0e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/cloud-init",
+      "url": "https://github.com/canonical/cloud-init.git",
+      "revision": "a0f0ea4c9a000e4d825b420a998632289b87cde4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/cups",
+      "url": "https://github.com/OpenPrinting/cups.git",
+      "revision": "4fb4b58a88b9db93b183cd9f7ea7204bd21f9846",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/dhcpcd",
+      "url": "https://github.com/NetworkConfiguration/dhcpcd.git",
+      "revision": "9ad4c11608fe2d31e2b4449b37648da9c8aa41e7",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/dovecot",
+      "url": "https://github.com/dovecot/core.git",
+      "revision": "14ded18bc9a3377e582c9cc175e1c4cd9d353673",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/exim",
+      "url": "https://github.com/Exim/exim.git",
+      "revision": "13835a3c1e057efad7da269c0f93bf2eac850205",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/frr",
+      "url": "https://github.com/FRRouting/frr.git",
+      "revision": "d0021bb396fb36f2c9f404857399fd8caede9957",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/haproxy",
+      "url": "https://github.com/haproxy/haproxy.git",
+      "revision": "72835e08bd44a2b97c6388c504adee1157906096",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/kea",
+      "url": "https://github.com/isc-projects/kea.git",
+      "revision": "1165ddb789791731f9d372f4679730ed6fa04045",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/logrotate",
+      "url": "https://github.com/logrotate/logrotate.git",
+      "revision": "4a54194cd93b2854bf2eb82aa9ccdff23c4048d0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/lxc",
+      "url": "https://github.com/lxc/lxc.git",
+      "revision": "43dd7c03daf65dc3cad64c071aad6b8983f8f7b2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/mariadb",
+      "url": "https://github.com/MariaDB/server.git",
+      "revision": "f980e724d9339de00366ec2ab3f26140efd8ea64",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/memcached",
+      "url": "https://github.com/memcached/memcached.git",
+      "revision": "9169bcaacbb2a11859fe6a7fc3a370a1385bf9a2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/modemmanager",
+      "url": "https://github.com/NetworkManager/ModemManager.git",
+      "revision": "89816a1bcc0d06a6f96dce647eef77641533da5a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/mosquitto",
+      "url": "https://github.com/eclipse-mosquitto/mosquitto.git",
+      "revision": "7ae66ca5cf5e75dca18ba2f6cbdd21453c8e51a5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/networkmanager",
+      "url": "https://github.com/NetworkManager/NetworkManager.git",
+      "revision": "dd36b36b3e0e8adcf6619ee3bd594a6853478d6d",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "services/nextcloud",
+      "url": "https://github.com/nextcloud/server.git",
+      "revision": "b5e983e161ecaa061ff5262240d68036fb20a91b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/nginx",
+      "url": "https://github.com/nginx/nginx.git",
+      "revision": "e76b6746c92d8b1167f361977032d123f8f92393",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/openldap",
+      "url": "https://github.com/openldap/openldap.git",
+      "revision": "bfd8eedc9e669e6a7677dd77d1b65a6744662145",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/openssh",
+      "url": "https://github.com/openssh/openssh-portable.git",
+      "revision": "7eb0ba1cbe23449ea2c52d8117f214a571b3af0c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/pipewire",
+      "url": "https://gitlab.freedesktop.org/pipewire/pipewire.git",
+      "revision": "612a1359101c3b8b67c7688ac9d720d38dec544c",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "services/podman",
+      "url": "https://github.com/containers/podman.git",
+      "revision": "98731c3f998efc29e2d68beb76dec1115f03bcf1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/postgresql",
+      "url": "https://github.com/postgres/postgres.git",
+      "revision": "1e5ccbddf0d907caf9e0774b8f0e2fe467146081",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/rabbitmq",
+      "url": "https://github.com/rabbitmq/rabbitmq-server.git",
+      "revision": "becd8cef11e23ba934e45f5538750443ffc5b3ac",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/rsyslog",
+      "url": "https://github.com/rsyslog/rsyslog.git",
+      "revision": "a9a5bcbbd13f16550bd3d018a0edd41bf1217c1b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/samba",
+      "url": "https://github.com/samba-team/samba.git",
+      "revision": "f748ad82c3413d342cfefe5f0034b2d089a2646d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/sane-backends",
+      "url": "https://gitlab.com/sane-project/backends.git",
+      "revision": "a749ae7f5e4d619f27c64225c956f979d96007cd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/skopeo",
+      "url": "https://github.com/containers/skopeo.git",
+      "revision": "f7289437a7821c6d262974d85a072cd873f0ebeb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/syncthing",
+      "url": "https://github.com/syncthing/syncthing.git",
+      "revision": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/unbound",
+      "url": "https://github.com/NLnetLabs/unbound.git",
+      "revision": "fb0e07fa9a401e33fdc732eebebe229f9ea8f2d6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/valkey",
+      "url": "https://github.com/valkey-io/valkey.git",
+      "revision": "864ec42c532a65c0c816b4524add8bc6d12df834",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "services/wireplumber",
+      "url": "https://gitlab.freedesktop.org/pipewire/wireplumber.git",
+      "revision": "8ce3d1af2afecde8d1f4ecc44755a6d46fe6f9e0",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "system/acpica",
+      "url": "https://github.com/acpica/acpica.git",
+      "revision": "dee9a9e3c7979750d377995e6d58ffcc30c0d55d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/apt",
+      "url": "https://salsa.debian.org/apt-team/apt.git",
+      "revision": "ccce537d78c1fad32dc5fbff2afcb49a63576cbe",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/btrfs-progs",
+      "url": "https://github.com/kdave/btrfs-progs.git",
+      "revision": "b32e9669f88ada35c203513ff0d8c7aaa017d91f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/ca-certificates",
+      "url": "https://salsa.debian.org/debian/ca-certificates.git",
+      "revision": "119d1606814d776252a25e35624cec0ae4627955",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/cronie",
+      "url": "https://github.com/cronie-crond/cronie.git",
+      "revision": "57c29130afadfd43841d06f5fc88ab3b4c091128",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/dbus",
+      "url": "https://gitlab.freedesktop.org/dbus/dbus.git",
+      "revision": "484f24ba02c0f38401632d017a7d0b630ce33ce3",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "system/dbus-broker",
+      "url": "https://github.com/bus1/dbus-broker.git",
+      "revision": "2956b5d381deeea709c53d02f10e799e50e44f4b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/dosfstools",
+      "url": "https://github.com/dosfstools/dosfstools.git",
+      "revision": "289a48b9cb5b3c589391d28aa2515c325c932c7a",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/dpkg",
+      "url": "https://git.dpkg.org/git/dpkg/dpkg.git",
+      "revision": "5623bcf036b0f840961d5b2a394fc12316c027e2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/e2fsprogs",
+      "url": "https://github.com/tytso/e2fsprogs.git",
+      "revision": "76b5934a82daa43cd54125c7f31c66139c49bd3c",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/exfatprogs",
+      "url": "https://github.com/exfatprogs/exfatprogs.git",
+      "revision": "e5f9b14500298b02b9d9daba0267a5ea48cac85a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/freeipa",
+      "url": "https://github.com/freeipa/freeipa.git",
+      "revision": "4f24bd146cbc3633f78fdc8c0fcbda5075b9552d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/kmod",
+      "url": "https://github.com/kmod-project/kmod.git",
+      "revision": "5c4d70331009a8129931b116eca27d4d530704bc",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/libblockdev",
+      "url": "https://github.com/storaged-project/libblockdev.git",
+      "revision": "6d1c4047457485c01ab2bb14e792fa4316a2ddad",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/libfuse",
+      "url": "https://github.com/libfuse/libfuse.git",
+      "revision": "a007dfb1f8b1545b2b6501e59e39fd30889f1cba",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/libnvme",
+      "url": "https://github.com/linux-nvme/libnvme.git",
+      "revision": "48b99e62834c9f85cf1e588b1f27fe696a6de22e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/lvm2",
+      "url": "https://github.com/lvmteam/lvm2.git",
+      "revision": "0b58c33cdc51d26087a6e69c2f19ed660a43e989",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/ntfs-3g",
+      "url": "https://github.com/tuxera/ntfs-3g.git",
+      "revision": "ff38bd642136e0ed96bf9e6627245dd054c16703",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/numactl",
+      "url": "https://github.com/numactl/numactl.git",
+      "revision": "e336e843ff12d6c7e603b1a919bca8efc3b99d6b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/nvme-cli",
+      "url": "https://github.com/linux-nvme/nvme-cli.git",
+      "revision": "3cd30a31351263ee4a91cc03abac0918931d119b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/openrc",
+      "url": "https://github.com/OpenRC/openrc.git",
+      "revision": "cc377edcec197f21ef7b404c9942e1c618bbac55",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/ostree",
+      "url": "https://github.com/ostreedev/ostree.git",
+      "revision": "5ce0736bb4bc04cac27f6877f5c2ad2e94e9d84a",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/pam",
+      "url": "https://github.com/linux-pam/linux-pam.git",
+      "revision": "a9eba8dc365abcf52e747240a67c280cf7050bfd",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/polkit",
+      "url": "https://github.com/polkit-org/polkit.git",
+      "revision": "a43292f63f3bd11b5e6a3624bdf76f6d77dac94a",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "system/procps",
+      "url": "https://gitlab.com/procps-ng/procps.git",
+      "revision": "fe779c031ca20cb17039cb847e50f103732e4a1d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/shadow",
+      "url": "https://github.com/shadow-maint/shadow.git",
+      "revision": "3dbda82be6f89236785fa003986b0cd671be2f18",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/snapper",
+      "url": "https://github.com/openSUSE/snapper.git",
+      "revision": "da931ed12d9e47f7205d22b28cd9248fdb669ed2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/software-properties",
+      "url": "https://git.launchpad.net/software-properties",
+      "revision": "02bfa5ae3026843835e540bc507a517863e39c64",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/sssd",
+      "url": "https://github.com/SSSD/sssd.git",
+      "revision": "c4c2852ee93aec5adb5d55aff051848197d7ce6d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/sudo",
+      "url": "https://github.com/sudo-project/sudo.git",
+      "revision": "b61bd4c886b1147a8418a9f60bb0bffa89dbcc49",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/systemd",
+      "url": "https://github.com/systemd/systemd.git",
+      "revision": "8277cc85f87015ec4854124841fca09b5c5e92b4",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/tzdata",
+      "url": "https://github.com/eggert/tz.git",
+      "revision": "7189953453f28f692c4483ce12468e70efcbaabc",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "system/udisks",
+      "url": "https://github.com/storaged-project/udisks.git",
+      "revision": "dd6e7ee2460741d092a1c68602a9d84a4e041c74",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/update-manager",
+      "url": "https://git.launchpad.net/update-manager",
+      "revision": "42dedb4e366bdc562a037f6f91adb74c731e3e46",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/update-notifier",
+      "url": "https://git.launchpad.net/update-notifier",
+      "revision": "2c32b1a84fd4bb04f8c7bcb0cf3e916be7fe3fa9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "system/util-linux",
+      "url": "https://github.com/util-linux/util-linux.git",
+      "revision": "e840a17ee4d9a9232d64d35d8d4c66baabae615a",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "tests/googletest",
+      "url": "https://github.com/google/googletest.git",
+      "revision": "be8e93c4af1a74234d7d3e3bc2ff0bfa99443bd5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "tests/ltp",
+      "url": "https://github.com/linux-test-project/ltp.git",
+      "revision": "b603b3a875a9122123a3ed978217c26c1b83da26",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "tests/pytest",
+      "url": "https://github.com/pytest-dev/pytest.git",
+      "revision": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "tests/stress-ng",
+      "url": "https://github.com/ColinIanKing/stress-ng.git",
+      "revision": "86527d9ef6f9ea0c06c27051bbffb9fa9ea46c33",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/alsa-lib",
+      "url": "https://github.com/alsa-project/alsa-lib.git",
+      "revision": "e7648f1acaa9ca08ac30fcfb53afd82cc8338a88",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/expat",
+      "url": "https://github.com/libexpat/libexpat.git",
+      "revision": "d053bdf66371a476769b728b84200299cf75797c",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/ffmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg.git",
+      "revision": "979c397ce79b02448f1b6976cf981f6e70fa96d0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/flac",
+      "url": "https://github.com/xiph/flac.git",
+      "revision": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/flex",
+      "url": "https://github.com/westes/flex.git",
+      "revision": "0babb3b77750578405ebcbe7da8abb098a9a7acf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/glibc",
+      "url": "https://github.com/bminor/glibc.git",
+      "revision": "556261af84e8dcaa7706032f41bdd101a55db0f0",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "third_party/libarchive",
+      "url": "https://github.com/libarchive/libarchive.git",
+      "revision": "d8f47bcb67378c00ec2000e5f2fd092dcd52351d",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/libffi",
+      "url": "https://github.com/libffi/libffi.git",
+      "revision": "11ce72839c2d3245fecdde5ec89d041fff3d9624",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/libvirt",
+      "url": "https://github.com/libvirt/libvirt.git",
+      "revision": "d141050f61cbf890962261baa05d4aa32ceb43af",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/libxml2",
+      "url": "https://github.com/GNOME/libxml2.git",
+      "revision": "9efd021b6b7a7d8fba15386aadf83a5632725463",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/libxslt",
+      "url": "https://github.com/GNOME/libxslt.git",
+      "revision": "24ee4028314847b061c2a2a50919b36736828bea",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/limine",
+      "url": "https://github.com/limine-bootloader/limine.git",
+      "revision": "7166c8600f2aba95b4ea171f4cf4131515f8ea1e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/llvm",
+      "url": "https://github.com/llvm/llvm-project.git",
+      "revision": "a12a9d7de128113f1e90750298e18c576cb4c7ed",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/musl",
+      "url": "https://git.musl-libc.org/git/musl",
+      "revision": "7813e9119eb5fe681b6750b8a033a0490bca0941",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/ncurses",
+      "url": "https://github.com/mirror/ncurses.git",
+      "revision": "87c2c84cbd2332d6d94b12a1dcaf12ad1a51a938",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/ogg",
+      "url": "https://github.com/xiph/ogg.git",
+      "revision": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/opus",
+      "url": "https://github.com/xiph/opus.git",
+      "revision": "20d68ddd27e124a046f77b27c9cc7b97e9605044",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/pcre2",
+      "url": "https://github.com/PCRE2Project/pcre2.git",
+      "revision": "094dc288259ffd7c528c978d487f10ddea0baad3",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/qemu",
+      "url": "https://github.com/qemu/qemu.git",
+      "revision": "fbb87b0d358a3e8ab11d59bcdf80ac34c97f6e3e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/sqlite",
+      "url": "https://github.com/sqlite/sqlite.git",
+      "revision": "d95803c19c86b05661c747bf07a7d07adc0c6297",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/toybox",
+      "url": "https://github.com/landley/toybox.git",
+      "revision": "6a0c0ef5eeb2c43e4feef9781398c1718b8bddcb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/vorbis",
+      "url": "https://github.com/xiph/vorbis.git",
+      "revision": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "third_party/xz",
+      "url": "https://github.com/tukaani-project/xz.git",
+      "revision": "c5257f9d7e8af4282f6455aadaff34a95e92b159",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/zlib",
+      "url": "https://github.com/madler/zlib.git",
+      "revision": "a28e8d5acad59823917e4e556a87584a803ac15e",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "third_party/zstd",
+      "url": "https://github.com/facebook/zstd.git",
+      "revision": "f8ebfae68b2658320d7be249a695ad8795afacbd",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "toolchain/autoconf",
+      "url": "https://github.com/autotools-mirror/autoconf.git",
+      "revision": "a5dd14d6894e948bd1c312d11453f70a9dd7b47e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/automake",
+      "url": "https://github.com/autotools-mirror/automake.git",
+      "revision": "49d40961656504baeb22271cf8b3b17e4fc0ebdb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/bazel",
+      "url": "https://github.com/bazelbuild/bazel.git",
+      "revision": "802885adf66d52f87e6b5d3c46b3f348c8508610",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/binutils-gdb",
+      "url": "https://sourceware.org/git/binutils-gdb.git",
+      "revision": "6ce87bbc521cf46eaee9a1f7ef61cee2cdfb3e32",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "toolchain/bison",
+      "url": "https://github.com/akimd/bison.git",
+      "revision": "25b3d0e1a3f97a33615099e4b211f3953990c203",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/ccache",
+      "url": "https://github.com/ccache/ccache.git",
+      "revision": "43bff5101ad4b292edfceae00345de952fbace04",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/cmake",
+      "url": "https://github.com/Kitware/CMake.git",
+      "revision": "7177eba5896ef80f6a0bc50be3cd6a1f17274c81",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/crosstool-ng",
+      "url": "https://github.com/crosstool-ng/crosstool-ng.git",
+      "revision": "f1a846afb814adb19104cad04c4a0b8d8c052618",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/crystal",
+      "url": "https://github.com/crystal-lang/crystal.git",
+      "revision": "c84919a99ef062e229828b22c40a183f1c4a7228",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/distcc",
+      "url": "https://github.com/distcc/distcc.git",
+      "revision": "8d569d192141615e26a3f0b65315822e7c814c3d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/dmd",
+      "url": "https://github.com/dlang/dmd.git",
+      "revision": "118cf315f69a1997aa5472e56e15360d6f8a17a6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/doxygen",
+      "url": "https://github.com/doxygen/doxygen.git",
+      "revision": "c28bb6bf12266ea89d8e07b1147c07aaf2f180bf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/gcc",
+      "url": "https://github.com/gcc-mirror/gcc.git",
+      "revision": "78d4ac73dd391005b895a6148cd9831e28e1208b",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "toolchain/git",
+      "url": "https://github.com/git/git.git",
+      "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/go",
+      "url": "https://github.com/golang/go.git",
+      "revision": "74f57fa2fc09dd419c7ec6e907f212c09de5edbf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/gradle",
+      "url": "https://github.com/gradle/gradle.git",
+      "revision": "18b5ccd3dc9ef70ad8581ab520250fb610d4482e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/ldc",
+      "url": "https://github.com/ldc-developers/ldc.git",
+      "revision": "4c975005fa0f5c194f513d5d1521dfda0a899e2e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/libtool",
+      "url": "https://github.com/autotools-mirror/libtool.git",
+      "revision": "181de9efcf38425a4d04561134615343dc893fcb",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/make",
+      "url": "https://github.com/mirror/make.git",
+      "revision": "c63a5bc6a2881d515bb3020ed477fcba08fb2f3d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/maven",
+      "url": "https://github.com/apache/maven.git",
+      "revision": "657817f09ab264dfe9d0df06834402e897251644",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/meson",
+      "url": "https://github.com/mesonbuild/meson.git",
+      "revision": "8b8aa6489e4e485af2bb46e116ea2250a66886da",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/nasm",
+      "url": "https://github.com/netwide-assembler/nasm.git",
+      "revision": "fbdc88565ccccfa0e8c69b21b1953d1eded02e89",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/nim",
+      "url": "https://github.com/nim-lang/Nim.git",
+      "revision": "44a185fad545566fb1226fae520ee8dc53bcc049",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/ninja",
+      "url": "https://github.com/ninja-build/ninja.git",
+      "revision": "2d5f93382a99e061313b91a47b9fb14ceeee81be",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/ocaml",
+      "url": "https://github.com/ocaml/ocaml.git",
+      "revision": "2bf144f262fed8a6aa47b33316e6a656099cf9f7",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/pkgconf",
+      "url": "https://github.com/pkgconf/pkgconf.git",
+      "revision": "6cbc9ddb8bc3ec5a827ff04f926326c419a403f3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/rust",
+      "url": "https://github.com/rust-lang/rust.git",
+      "revision": "a8e6cff860164451493592a5cd65861d84a47218",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/strace",
+      "url": "https://github.com/strace/strace.git",
+      "revision": "0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/tree-sitter",
+      "url": "https://github.com/tree-sitter/tree-sitter.git",
+      "revision": "17a48392d4555e98eaf809947ff40d42349fbf31",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/valgrind",
+      "url": "https://sourceware.org/git/valgrind.git",
+      "revision": "41e667fc0e7a71e2e54915fe6391c14d7042c3cd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/yasm",
+      "url": "https://github.com/yasm/yasm.git",
+      "revision": "09d1bc90ed53d0ec3e9b074f111058cbf262ed56",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "toolchain/zig",
+      "url": "https://github.com/ziglang/zig.git",
+      "revision": "738d2be9d6b6ef3ff3559130c05159ef53336224",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "upstream/expat-reference",
+      "url": "https://github.com/libexpat/libexpat.git",
+      "revision": "d053bdf66371a476769b728b84200299cf75797c",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "upstream/kali-live",
+      "url": "https://gitlab.com/kalilinux/build-scripts/kali-live.git",
+      "revision": "adb2e38941662f105b57134e0155ec468da294ad",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "upstream/linux-pam-reference",
+      "url": "https://github.com/linux-pam/linux-pam.git",
+      "revision": "a9eba8dc365abcf52e747240a67c280cf7050bfd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "upstream/live-build",
+      "url": "https://salsa.debian.org/live-team/live-build.git",
+      "revision": "531cdb9854e04d08c3c3770463454d8a5e91b129",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "upstream/ninja-reference",
+      "url": "https://github.com/Kitware/ninja.git",
+      "revision": "7659b3d8f4f6204f6f9a1b3a5c9832334fa2834f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/7zip",
+      "url": "https://github.com/ip7z/7zip.git",
+      "revision": "d3296e39e1f1f92c7b41c0c3848e65640428d42d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/alsa-utils",
+      "url": "https://github.com/alsa-project/alsa-utils.git",
+      "revision": "f3537ede21d0bc5b34835988752523b08459c532",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/bash",
+      "url": "https://git.savannah.gnu.org/git/bash.git",
+      "revision": "9c465866b7d849378369ef700cbe2965aa9691e3",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/bat",
+      "url": "https://github.com/sharkdp/bat.git",
+      "revision": "0329d58dd998f6da762b8baad99cd7c89feef5d6",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/borg",
+      "url": "https://github.com/borgbackup/borg.git",
+      "revision": "07c5fcda381f955542cf4dd80538edb96f5ccab2",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/btop",
+      "url": "https://github.com/aristocratos/btop.git",
+      "revision": "dff655f59e11bd0a571df43ca9128a96466c35bf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/coreutils",
+      "url": "https://github.com/coreutils/coreutils.git",
+      "revision": "4a2b8aa5d3e332fc9cd3230aaff9a6fb65f0389b",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/curl",
+      "url": "https://github.com/curl/curl.git",
+      "revision": "3bc821130fe06bed4ede783fc5812afdb599894f",
+      "branch_hint": null,
+      "build_scope": "gestion-paquets"
+    },
+    {
+      "path": "utilities/diffutils",
+      "url": "https://git.savannah.gnu.org/git/diffutils.git",
+      "revision": "52a5c2ed7dcf46ab9b18797c8c44e7a377818024",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/dmidecode",
+      "url": "https://github.com/mirror/dmidecode.git",
+      "revision": "b70f6ee0f2e879deebc630da20d27d350407889e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/fastfetch",
+      "url": "https://github.com/fastfetch-cli/fastfetch.git",
+      "revision": "825866dbb810379722f173772447ac9914af2e9e",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/fd",
+      "url": "https://github.com/sharkdp/fd.git",
+      "revision": "84821c4fb548a925fefb3d779b8d073eba411bb3",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/findutils",
+      "url": "https://git.savannah.gnu.org/git/findutils.git",
+      "revision": "71d158fdd51b755fd85cc763435fb675b541acd9",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/fio",
+      "url": "https://github.com/axboe/fio.git",
+      "revision": "14cb88074d190c5193ad062660ea31ce4aae57b0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/fish",
+      "url": "https://github.com/fish-shell/fish-shell.git",
+      "revision": "fedc4bb3ec9f0bd0b69518ceb2537a3e95df4e55",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/fzf",
+      "url": "https://github.com/junegunn/fzf.git",
+      "revision": "4ed1e6e8ce1d92845c2639cd7a6c7d8246f46238",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/gawk",
+      "url": "https://git.savannah.gnu.org/git/gawk.git",
+      "revision": "dcdc423eed2e5702335db4e099b8c6dd0f3029aa",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/grep",
+      "url": "https://git.savannah.gnu.org/git/grep.git",
+      "revision": "e187ca53198c7aafb28da64da86d1bd59244c3cc",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/gzip",
+      "url": "https://git.savannah.gnu.org/git/gzip.git",
+      "revision": "3c44961ec300520b115a9055c30c1169bd29273e",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/htop",
+      "url": "https://github.com/htop-dev/htop.git",
+      "revision": "b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/iperf",
+      "url": "https://github.com/ESnet/iperf.git",
+      "revision": "c8c980d535d5ca4f1a547891d6a2eebf0e9ec98d",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/iproute2",
+      "url": "https://github.com/iproute2/iproute2.git",
+      "revision": "d7e038f994799205b805df3629ab40ac0c97f9ee",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/iputils",
+      "url": "https://github.com/iputils/iputils.git",
+      "revision": "5fe14c68725a326edb54634e92ad7ed76f4c05a4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/jq",
+      "url": "https://github.com/jqlang/jq.git",
+      "revision": "8bf28fba7c01bb700a2bc8d2d6d502d1c274dd14",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/lm-sensors",
+      "url": "https://github.com/lm-sensors/lm-sensors.git",
+      "revision": "cb9a02a34035bfac3029cc1f4d981d099586a2cf",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/mc",
+      "url": "https://github.com/MidnightCommander/mc.git",
+      "revision": "fc7e0bc5a5ed7a86fd770f48d790a9e9eb7086f5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/nano",
+      "url": "https://git.savannah.gnu.org/git/nano.git",
+      "revision": "27e7369e23687b3e68ad5d2e88268ee8830f7076",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/nnn",
+      "url": "https://github.com/jarun/nnn.git",
+      "revision": "a93d0bd4c1871bc442165c792c1433984bd1cde5",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/nushell",
+      "url": "https://github.com/nushell/nushell.git",
+      "revision": "5b622d2cf7efd13d6d3ad784a84c1876d6c15aa9",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/oksh",
+      "url": "https://github.com/ibara/oksh.git",
+      "revision": "15f69e430e27eebee4dd9eb5c1fd570804ab15bd",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/patch",
+      "url": "https://git.savannah.gnu.org/git/patch.git",
+      "revision": "dda194a7ad220b43c50681c84b1659dadf11af1b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/pciutils",
+      "url": "https://github.com/pciutils/pciutils.git",
+      "revision": "f3bf645929ff3224f1abc0ebb2b2f3e947b238d4",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/psmisc",
+      "url": "https://github.com/Distrotech/psmisc.git",
+      "revision": "23d91f98afb90c66eb9e1206e9aade591355bea0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/ranger",
+      "url": "https://github.com/ranger/ranger.git",
+      "revision": "4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/rclone",
+      "url": "https://github.com/rclone/rclone.git",
+      "revision": "d6ae4141c4c3cd3ec30eab56614e825cb3f1d788",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/restic",
+      "url": "https://github.com/restic/restic.git",
+      "revision": "f6b8187e1065245e3fb86c652e5aae0cb7880dde",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/ripgrep",
+      "url": "https://github.com/BurntSushi/ripgrep.git",
+      "revision": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/rsync",
+      "url": "https://github.com/rsyncproject/rsync.git",
+      "revision": "4da56401d84048095793652deecac02f80ca8d3f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/sed",
+      "url": "https://git.savannah.gnu.org/git/sed.git",
+      "revision": "a179e7a8addabe81470b2da9d5d276e14ceeae13",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/smartmontools",
+      "url": "https://github.com/smartmontools/smartmontools.git",
+      "revision": "5f6dba16ea9377cc2c2b5b8558c03f783e41d79f",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/squashfs-tools",
+      "url": "https://github.com/plougher/squashfs-tools.git",
+      "revision": "3bd46f82c9163459bd78cbe6917e595ac2459a7d",
+      "branch_hint": null,
+      "build_scope": "voyager-49-workstation"
+    },
+    {
+      "path": "utilities/sysbench",
+      "url": "https://github.com/akopytov/sysbench.git",
+      "revision": "3ceba0b1e115f8c50d1d045a4574d8ed643bd497",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/tar",
+      "url": "https://git.savannah.gnu.org/git/tar.git",
+      "revision": "4e76fbad0b19c912305d53ff9a57baf8e9c63819",
+      "branch_hint": null,
+      "build_scope": "bootstrap-console"
+    },
+    {
+      "path": "utilities/tmux",
+      "url": "https://github.com/tmux/tmux.git",
+      "revision": "528c95d2efd57f1fb1daf8c7afecad0996ef58d0",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/usbutils",
+      "url": "https://github.com/gregkh/usbutils.git",
+      "revision": "06df383d9deb6a3ccc3fb9eb1f271770409b777b",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/wget",
+      "url": "https://git.savannah.gnu.org/git/wget.git",
+      "revision": "3e48e3c54bbd3dbf98a618ad93f2a3bf95eca728",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/which",
+      "url": "https://git.savannah.gnu.org/git/which.git",
+      "revision": "dbc1ccf36a920a216d290a0ccb1ee425e2cef0bc",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "utilities/zsh",
+      "url": "https://github.com/zsh-users/zsh.git",
+      "revision": "fc0197106219e8faf731178c0063bd6d4b5200b1",
+      "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "vittesh",
+      "url": "https://github.com/vitte-lang/vittesh.git",
+      "revision": "af3a0487a8e3869bda557a8ba246d00af66f2272",
+      "branch_hint": null,
+      "build_scope": "différé"
+    }
+  ]
+}

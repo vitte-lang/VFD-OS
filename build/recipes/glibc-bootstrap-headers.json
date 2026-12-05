@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "name": "glibc-bootstrap-headers",
+  "source": "third_party/glibc",
+  "source_mode": "git-archive",
+  "revision": "556261af84e8dcaa7706032f41bdd101a55db0f0",
+  "version": "2.44",
+  "phase": "toolchain",
+  "build_system": "GNU Autoconf and Make",
+  "license_spdx": "LGPL-2.1-or-later",
+  "install_root": "none",
+  "install_subdir": "",
+  "build_dependencies": ["gcc-bootstrap", "linux-headers"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "configure glibc bootstrap headers",
+      "cwd": "build",
+      "argv": [
+        "{source}/configure",
+        "--prefix=/usr",
+        "--host={triplet}",
+        "--with-headers={sysroot}/usr/include",
+        "--enable-kernel=6.18.66",
+        "--disable-werror"
+      ],
+      "env": { "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc" }
+    },
+    {
+      "name": "install glibc bootstrap headers",
+      "cwd": "build",
+      "argv": [
+        "make",
+        "install-bootstrap-headers=yes",
+        "install-headers",
+        "install_root={sysroot}"
+      ],
+      "env": { "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc" }
+    },
+    {
+      "name": "create bootstrap gnu stubs header",
+      "cwd": "build",
+      "argv": ["touch", "{sysroot}/usr/include/gnu/stubs.h"],
+      "env": { "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc" }
+    },
+    {
+      "name": "build glibc startup objects",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}", "csu/subdir_lib"],
+      "env": { "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc" }
+    },
+    {
+      "name": "stage glibc startup objects",
+      "cwd": "build",
+      "argv": [
+        "install",
+        "-D",
+        "-m",
+        "644",
+        "{build}/csu/crt1.o",
+        "{sysroot}/usr/lib/crt1.o"
+      ],
+      "env": {}
+    },
+    {
+      "name": "stage glibc initialization object",
+      "cwd": "build",
+      "argv": [
+        "install",
+        "-D",
+        "-m",
+        "644",
+        "{build}/csu/crti.o",
+        "{sysroot}/usr/lib/crti.o"
+      ],
+      "env": {}
+    },
+    {
+      "name": "stage glibc termination object",
+      "cwd": "build",
+      "argv": [
+        "install",
+        "-D",
+        "-m",
+        "644",
+        "{build}/csu/crtn.o",
+        "{sysroot}/usr/lib/crtn.o"
+      ],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "sysroot", "path": "usr/include/gnu/stubs.h" },
+    { "root": "sysroot", "path": "usr/lib/crt1.o" },
+    { "root": "sysroot", "path": "usr/lib/crti.o" },
+    { "root": "sysroot", "path": "usr/lib/crtn.o" }
+  ]
+}

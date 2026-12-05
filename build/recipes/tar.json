@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": "tar",
+  "source": "utilities/tar",
+  "source_mode": "worktree",
+  "required_submodules": ["gnulib", "paxutils"],
+  "revision": "4e76fbad0b19c912305d53ff9a57baf8e9c63819",
+  "version": "1.35.90",
+  "phase": "base",
+  "build_system": "GNU Autotools and Make",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["glibc-target", "gcc-runtime"],
+  "runtime_dependencies": ["glibc-target", "gcc-runtime"],
+  "commands": [
+    {
+      "name": "copy tar and its pinned Gnulib source",
+      "cwd": "build",
+      "argv": ["rsync", "-a", "--exclude=.git", "{source}/", "{build}/"],
+      "env": {}
+    },
+    {
+      "name": "bootstrap tar from its pinned Gnulib submodule",
+      "cwd": "build",
+      "argv": ["./bootstrap", "--no-git", "--skip-po"],
+      "env": {"GNULIB_SRCDIR": "{source}/gnulib"}
+    },
+    {
+      "name": "configure tar for the VFD target",
+      "cwd": "build",
+      "argv": ["./configure", "--host={triplet}", "--prefix=/usr", "--disable-nls"],
+      "env": {}
+    },
+    {
+      "name": "compile tar",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}"],
+      "env": {}
+    },
+    {
+      "name": "stage tar in the target root",
+      "cwd": "build",
+      "argv": ["make", "DESTDIR={prefix}", "install"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "usr/bin/tar" }
+  ]
+}

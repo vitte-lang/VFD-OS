@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "name": "gcc-bootstrap",
+  "source": "toolchain/gcc",
+  "revision": "78d4ac73dd391005b895a6148cd9831e28e1208b",
+  "version": "16.2.0",
+  "phase": "toolchain",
+  "build_system": "GNU Autotools",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "toolchain",
+  "install_subdir": "",
+  "build_dependencies": ["binutils"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "configure bootstrap GCC C compiler",
+      "cwd": "build",
+      "argv": [
+        "{source}/configure",
+        "--target={triplet}",
+        "--prefix={toolchain}/bootstrap",
+        "--with-sysroot={sysroot}",
+        "--with-as={toolchain}/{triplet}/bin/as",
+        "--with-ld={toolchain}/{triplet}/bin/ld",
+        "--with-gnu-as",
+        "--with-gnu-ld",
+        "--with-newlib",
+        "--without-headers",
+        "--disable-bootstrap",
+        "--disable-nls",
+        "--disable-multilib",
+        "--disable-shared",
+        "--disable-threads",
+        "--disable-libatomic",
+        "--disable-libgomp",
+        "--disable-libquadmath",
+        "--disable-libssp",
+        "--disable-libstdcxx",
+        "--disable-libsanitizer",
+        "--enable-languages=c"
+      ],
+      "env": { "GIT_DIR": "/dev/null" }
+    },
+    {
+      "name": "compile bootstrap GCC",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}", "all-gcc"],
+      "env": { "GIT_DIR": "/dev/null" }
+    },
+    {
+      "name": "install bootstrap GCC",
+      "cwd": "build",
+      "argv": ["make", "install-gcc"],
+      "env": { "GIT_DIR": "/dev/null" }
+    }
+  ],
+  "outputs": [
+    { "root": "toolchain", "path": "bootstrap/bin/x86_64-vfdos-linux-gnu-gcc" },
+    { "root": "toolchain", "path": "bootstrap/libexec/gcc/x86_64-vfdos-linux-gnu/16.2.0/cc1" }
+  ]
+}

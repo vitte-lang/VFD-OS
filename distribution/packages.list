@@ -1,0 +1,7 @@
+# Buildroot package set for the boot-tested console prototype only.
+# The full VFD Voyager 49 workstation source profile is distribution/voyager_49.profile.json.
+toolchain: buildroot-internal, x86_64, glibc
+kernel: linux 6.18 LTS, EFI stub, serial console, initramfs
+bootloader: grub2, BIOS + x86_64 UEFI
+userspace: busybox, ash shell, init, getty, core command applets
+image-tools: host-xorriso, host-dosfstools, host-mtools

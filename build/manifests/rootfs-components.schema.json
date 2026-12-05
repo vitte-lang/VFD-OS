@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vfd-os:schema:rootfs-components:v1",
+  "title": "VFD-OS root filesystem build manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "product",
+    "image_version",
+    "rootfs_kind",
+    "architecture",
+    "target_triplet",
+    "project_commit",
+    "source_set_sha256",
+    "kernel_release",
+    "kernel_features",
+    "initramfs_modules",
+    "locales",
+    "components"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "product": { "const": "VFD-OS" },
+    "image_version": { "type": "string", "minLength": 1 },
+    "rootfs_kind": { "enum": ["live", "target"] },
+    "architecture": { "const": "x86_64" },
+    "target_triplet": { "const": "x86_64-vfdos-linux-gnu" },
+    "project_commit": { "type": "string", "pattern": "^[a-f0-9]{40,64}$" },
+    "source_set_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "kernel_release": { "type": "string", "minLength": 1 },
+    "kernel_features": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "initramfs_modules": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "locales": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "source_path", "source_revision", "license_spdx"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "source_path": { "type": "string", "minLength": 1 },
+          "source_revision": { "type": "string", "pattern": "^[a-f0-9]{40,64}$" },
+          "license_spdx": { "type": "string", "minLength": 1 },
+          "patches": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

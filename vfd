@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Pilote de construction VFD Voyager."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import platform
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from scripts import build_driver
+
+
+ROOT = Path(__file__).resolve().parent
+PROJECT_VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+IMAGE_BUILDER = ROOT / "scripts/build-live-iso.py"
+PROTOTYPE_SCRIPTS = {
+    "build": ROOT / "scripts/build.sh",
+    "iso": ROOT / "scripts/build-iso.sh",
+    "test-boot": ROOT / "scripts/test-boot.sh",
+}
+BUILD_CONTAINER_SCRIPT = ROOT / "scripts/run-container-build.sh"
+HOST_TOOLS = ("git", "rsync", "mksquashfs", "xorriso")
+PROJECT_GRUB_OUTPUTS = (
+    ROOT / "build/out/host-tools/bin/grub-mkrescue",
+    ROOT / "build/out/host-tools/bin/grub-mkimage",
+    ROOT / "build/out/grub/x86_64-efi/modinfo.sh",
+)
+
+
+def prepare() -> int:
+    if not sys.platform.startswith("linux"):
+        print("Hôte requis : Linux x86_64; l'hôte courant n'est pas Linux.", file=sys.stderr)
+        return 2
+    if platform.machine().lower() not in {"x86_64", "amd64"}:
+        print(f"Hôte requis : x86_64; architecture détectée : {platform.machine()}.", file=sys.stderr)
+        return 2
+    missing = [tool for tool in HOST_TOOLS if shutil.which(tool) is None]
+    if missing:
+        print("Outils hôte manquants : " + ", ".join(missing), file=sys.stderr)
+        print("Installez la liste build/host/ubuntu-24.04-packages.txt sur l'hôte Linux.", file=sys.stderr)
+        return 2
+    absent_grub = [str(path.relative_to(ROOT)) for path in PROJECT_GRUB_OUTPUTS if not path.exists()]
+    if absent_grub:
+        print("Outils GRUB VFD-OS non construits depuis les sources épinglées : " + ", ".join(absent_grub), file=sys.stderr)
+        return 2
+    print("Hôte Linux x86_64 et outils ISO disponibles.")
+    print("Les rootfs live/cible et leurs manifestes de build restent requis avant l'assemblage.")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"VFD Voyager {PROJECT_VERSION}",
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("prepare", help="vérifier l'hôte pour l'assemblage d'image")
+    sources_parser = subparsers.add_parser("sources", help="vérifier les sources verrouillées du profil Voyager")
+    sources_parser.add_argument("--sync", action="store_true", help="initialiser seulement les sources sélectionnées absentes")
+    plan_parser = subparsers.add_parser("plan", help="valider et afficher l'ordre du graphe de recettes")
+    plan_parser.add_argument("target", nargs="?", default="all", help="all, phase (toolchain/base/desktop/installer), nom de recette ou chemin source")
+    build_parser = subparsers.add_parser("build", help="construire selon le DAG de recettes vérifié")
+    build_actions = build_parser.add_subparsers(dest="build_action", required=True)
+    build_actions.add_parser("toolchain", help="construire les recettes de toolchain")
+    build_actions.add_parser("base", help="construire les composants du système de base")
+    build_actions.add_parser("all", help="construire tous les composants du profil")
+    component_parser = build_actions.add_parser("component", help="construire un composant et ses dépendances")
+    component_parser.add_argument("name", help="nom de recette ou chemin source verrouillé")
+    assemble_parser = subparsers.add_parser("assemble", help="assembler un artefact VFD-OS")
+    assemble_parser.add_argument("artifact", choices=("live-iso", "console-iso"))
+    assemble_parser.add_argument("--kernel", type=Path, help="noyau live si plusieurs sont présents")
+    assemble_parser.add_argument("--initramfs", type=Path, help="initramfs live si plusieurs sont présents")
+    assemble_parser.add_argument("--out-dir", type=Path, help="répertoire de destination de l’ISO")
+    prototype_parser = subparsers.add_parser(
+        "prototype",
+        help="construire et tester l’image console minimale via le sous-module Buildroot",
+    )
+    prototype_parser.add_argument("action", choices=tuple(PROTOTYPE_SCRIPTS))
+    known = parser.parse_args()
+    if known.command == "prepare":
+        return prepare()
+    if known.command == "sources":
+        return build_driver.verify_sources(sync_missing=known.sync)
+    if known.command == "plan":
+        return build_driver.plan(known.target)
+    if known.command == "build":
+        if known.build_action == "component":
+            build_args = ["component", known.name]
+            target = known.name
+        else:
+            build_args = [known.build_action]
+            target = known.build_action
+        if sys.platform == "linux":
+            return build_driver.build(target)
+        preflight_status = build_driver.preflight(target)
+        if preflight_status:
+            return preflight_status
+        env = {**os.environ, "VFD_SOURCE_STATUS_PREVERIFIED": "1"}
+        return subprocess.run(
+            ["bash", str(BUILD_CONTAINER_SCRIPT), *build_args], cwd=ROOT, env=env, check=False
+        ).returncode
+    if known.command == "prototype":
+        script = PROTOTYPE_SCRIPTS[known.action]
+        return subprocess.run(["bash", str(script)], cwd=ROOT, check=False).returncode
+    if known.command == "assemble" and known.artifact == "console-iso":
+        return subprocess.run(["bash", str(ROOT / "scripts/build-console-iso.sh")], cwd=ROOT, check=False).returncode
+    command = [sys.executable, str(IMAGE_BUILDER)]
+    for option in ("kernel", "initramfs", "out_dir"):
+        value = getattr(known, option)
+        if value is not None:
+            command.extend(("--" + option.replace("_", "-"), str(value)))
+    return subprocess.run(command, check=False).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "linux-headers",
+  "source": "linux",
+  "source_mode": "git-archive",
+  "revision": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "version": "6.18.66",
+  "phase": "toolchain",
+  "build_system": "Linux Kbuild",
+  "license_spdx": "GPL-2.0-only",
+  "install_root": "sysroot",
+  "install_subdir": "",
+  "build_dependencies": ["gcc-bootstrap"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "install Linux x86_64 UAPI headers",
+      "cwd": "source",
+      "argv": [
+        "make",
+        "-j{jobs}",
+        "ARCH=x86",
+        "headers_install",
+        "INSTALL_HDR_PATH={prefix}/usr"
+      ],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "sysroot", "path": "usr/include/linux/version.h" },
+    { "root": "sysroot", "path": "usr/include/asm/unistd.h" },
+    { "root": "sysroot", "path": "usr/include/asm-generic/unistd.h" }
+  ]
+}

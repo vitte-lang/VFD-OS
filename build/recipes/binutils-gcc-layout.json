@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "name": "binutils-gcc-layout",
+  "source": "toolchain/binutils-gdb",
+  "revision": "6ce87bbc521cf46eaee9a1f7ef61cee2cdfb3e32",
+  "version": "2.47",
+  "phase": "toolchain",
+  "build_system": "GNU Make and symbolic links",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "none",
+  "install_subdir": "",
+  "build_dependencies": ["binutils"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "create GCC target tool directory",
+      "cwd": "build",
+      "argv": ["mkdir", "-p", "{toolchain}/{triplet}/bin"],
+      "env": {}
+    },
+    {
+      "name": "link cross assembler for GCC",
+      "cwd": "build",
+      "argv": ["ln", "-sfn", "../../bin/{triplet}-as", "{toolchain}/{triplet}/bin/as"],
+      "env": {}
+    },
+    {
+      "name": "link cross linker for GCC",
+      "cwd": "build",
+      "argv": ["ln", "-sfn", "../../bin/{triplet}-ld", "{toolchain}/{triplet}/bin/ld"],
+      "env": {}
+    },
+    {
+      "name": "link cross archiver for GCC",
+      "cwd": "build",
+      "argv": ["ln", "-sfn", "../../bin/{triplet}-ar", "{toolchain}/{triplet}/bin/ar"],
+      "env": {}
+    },
+    {
+      "name": "link cross ranlib for GCC",
+      "cwd": "build",
+      "argv": ["ln", "-sfn", "../../bin/{triplet}-ranlib", "{toolchain}/{triplet}/bin/ranlib"],
+      "env": {}
+    },
+    {
+      "name": "link cross nm for GCC",
+      "cwd": "build",
+      "argv": ["ln", "-sfn", "../../bin/{triplet}-nm", "{toolchain}/{triplet}/bin/nm"],
+      "env": {}
+    },
+    {
+      "name": "provide the legacy GCC toolchain prefix",
+      "cwd": "build",
+      "argv": ["ln", "-sfn", "toolchain-voyager_49", "{toolchain_compat}"],
+      "env": {}
+    },
+    {
+      "name": "write GCC tool layout manifest marker",
+      "cwd": "build",
+      "argv": ["touch", "{toolchain}/{triplet}/bin/.vfd-gcc-layout"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "toolchain", "path": "x86_64-vfdos-linux-gnu/bin/.vfd-gcc-layout" }
+  ]
+}

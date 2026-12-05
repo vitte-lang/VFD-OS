@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": "gawk",
+  "source": "utilities/gawk",
+  "source_mode": "git-archive",
+  "revision": "dcdc423eed2e5702335db4e099b8c6dd0f3029aa",
+  "version": "5.4.60",
+  "phase": "base",
+  "build_system": "GNU Autoconf and Make",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["glibc-target", "gcc-runtime"],
+  "runtime_dependencies": ["glibc-target", "gcc-runtime"],
+  "commands": [
+    {
+      "name": "copy GNU Awk sources into the isolated build tree",
+      "cwd": "build",
+      "argv": ["cp", "-a", "{source}/.", "{build}/."],
+      "env": {}
+    },
+    {
+      "name": "configure GNU Awk for the VFD target",
+      "cwd": "build",
+      "argv": [
+        "./configure",
+        "--host={triplet}",
+        "--prefix=/usr",
+        "--without-mpfr"
+      ],
+      "env": {}
+    },
+    {
+      "name": "compile GNU Awk",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}"],
+      "env": {}
+    },
+    {
+      "name": "stage GNU Awk in the target root",
+      "cwd": "build",
+      "argv": ["make", "DESTDIR={prefix}", "install"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "usr/bin/gawk" },
+    { "root": "target", "path": "usr/bin/awk" }
+  ]
+}

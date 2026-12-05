@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "name": "binutils",
+  "source": "toolchain/binutils-gdb",
+  "revision": "6ce87bbc521cf46eaee9a1f7ef61cee2cdfb3e32",
+  "version": "2.47",
+  "phase": "toolchain",
+  "build_system": "GNU Autotools",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "toolchain",
+  "install_subdir": "",
+  "build_dependencies": [],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "configure cross binutils",
+      "cwd": "build",
+      "argv": [
+        "{source}/configure",
+        "--target={triplet}",
+        "--prefix={toolchain}",
+        "--with-sysroot={sysroot}",
+        "--disable-nls",
+        "--disable-werror",
+        "--disable-multilib",
+        "--disable-gdb",
+        "--disable-gdbserver",
+        "--disable-gprofng",
+        "--disable-gold"
+      ],
+      "env": {}
+    },
+    {
+      "name": "compile cross binutils",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}"],
+      "env": {}
+    },
+    {
+      "name": "install cross binutils",
+      "cwd": "build",
+      "argv": ["make", "install"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-as" },
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-ld" },
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-ar" },
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-ranlib" },
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-strip" },
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-objcopy" },
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-readelf" }
+  ]
+}

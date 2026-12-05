@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "vfd-rootfs-config",
+  "source": "project:rootfs/etc",
+  "revision": "336893b250e59c99847523f2961aa93bb932a8199cf746b64d956e5b6ab4a85e",
+  "version": "voyager_49",
+  "phase": "base",
+  "build_system": "VFD root filesystem configuration",
+  "license_spdx": "MIT",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["glibc-target"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "stage VFD identity, issue banner and shell profile",
+      "cwd": "build",
+      "argv": ["rsync", "-a", "{project}/rootfs/etc/", "{prefix}/etc/"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "etc/os-release" },
+    { "root": "target", "path": "etc/issue" },
+    { "root": "target", "path": "etc/profile" },
+    { "root": "target", "path": "etc/passwd" },
+    { "root": "target", "path": "etc/group" },
+    { "root": "target", "path": "etc/hostname" },
+    { "root": "target", "path": "etc/hosts" }
+  ]
+}

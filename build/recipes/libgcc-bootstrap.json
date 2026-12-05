@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "libgcc-bootstrap",
+  "source": "toolchain/gcc",
+  "build_directory": "gcc-bootstrap",
+  "revision": "78d4ac73dd391005b895a6148cd9831e28e1208b",
+  "version": "16.2.0",
+  "phase": "toolchain",
+  "build_system": "GNU Make",
+  "license_spdx": "GPL-3.0-or-later WITH GCC-exception-3.1",
+  "install_root": "none",
+  "install_subdir": "",
+  "build_dependencies": ["binutils-gcc-layout", "glibc-bootstrap-headers"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "refresh target libgcc cache for the isolated bootstrap prefix",
+      "cwd": "build",
+      "argv": ["rm", "-f", "{build}/x86_64-vfdos-linux-gnu/libgcc/config.cache"],
+      "env": { "GIT_DIR": "/dev/null" }
+    },
+    {
+      "name": "build bootstrap libgcc",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}", "all-target-libgcc"],
+      "env": { "GIT_DIR": "/dev/null" }
+    },
+    {
+      "name": "stage bootstrap libgcc",
+      "cwd": "build",
+      "argv": ["make", "install-target-libgcc"],
+      "env": { "GIT_DIR": "/dev/null" }
+    }
+  ],
+  "outputs": [
+    { "root": "toolchain", "path": "bootstrap/lib/gcc/x86_64-vfdos-linux-gnu/16.2.0/libgcc.a" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": "gcc-runtime",
+  "source": "toolchain/gcc",
+  "source_mode": "git-archive",
+  "revision": "78d4ac73dd391005b895a6148cd9831e28e1208b",
+  "version": "16.2.0",
+  "phase": "base",
+  "build_system": "GNU Autotools and Make",
+  "license_spdx": "GPL-3.0-or-later WITH GCC-exception-3.1",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["glibc-target", "gcc-final"],
+  "runtime_dependencies": ["glibc-target"],
+  "commands": [
+    {
+      "name": "stage the C++ standard library runtime",
+      "cwd": "build",
+      "argv": [
+        "install",
+        "-D",
+        "-m",
+        "0755",
+        "{toolchain}/{triplet}/lib64/libstdc++.so.6",
+        "{prefix}/usr/lib64/libstdc++.so.6"
+      ],
+      "env": {}
+    },
+    {
+      "name": "stage the GCC support runtime",
+      "cwd": "build",
+      "argv": [
+        "install",
+        "-D",
+        "-m",
+        "0755",
+        "{toolchain}/{triplet}/lib64/libgcc_s.so.1",
+        "{prefix}/usr/lib64/libgcc_s.so.1"
+      ],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "usr/lib64/libstdc++.so.6" },
+    { "root": "target", "path": "usr/lib64/libgcc_s.so.1" }
+  ]
+}

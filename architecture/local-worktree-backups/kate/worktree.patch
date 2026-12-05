@@ -1,0 +1,1247 @@
+diff --git a/addons/acpclient/acpclientserver.cpp b/addons/acpclient/acpclientserver.cpp
+index 7a817ca..8e2ff69 100644
+--- a/addons/acpclient/acpclientserver.cpp
++++ b/addons/acpclient/acpclientserver.cpp
+@@ -205,7 +205,8 @@ void ACPClientServer::drainRemainingOutput()
+         return;
+     }
+ 
+-    for (const QByteArray &line : rest.split('\n')) {
++    const auto lines = rest.split('\n');
++    for (const QByteArray &line : lines) {
+         if (line.trimmed().isEmpty()) {
+             continue;
+         }
+diff --git a/addons/filetree/autotests/filetree_model_test.cpp b/addons/filetree/autotests/filetree_model_test.cpp
+index cfea29c..e022045 100644
+--- a/addons/filetree/autotests/filetree_model_test.cpp
++++ b/addons/filetree/autotests/filetree_model_test.cpp
+@@ -4,11 +4,18 @@
+  */
+ #include "filetree_model_test.h"
+ 
++#include "katefiletree.h"
+ #include "katefiletreemodel.h"
++#include "katefiletreeproxymodel.h"
+ 
+ #include "document_dummy.h"
+ 
++#include <KTextEditor/MainWindow>
++
+ #include <QAbstractItemModelTester>
++#include <QAction>
++#include <QMenu>
++#include <QSet>
+ #include <QTest>
+ 
+ QTEST_MAIN(FileTreeModelTest)
+@@ -595,4 +602,56 @@ void FileTreeModelTest::rename()
+     qDeleteAll(documents);
+ }
+ 
++/**
++ * Stands in for the Kate main window, with an External Tools plugin offering an action for documents.
++ */
++class FakeMainWindow : public QObject
++{
++    Q_OBJECT
++
++public Q_SLOTS:
++    QObject *pluginView(const QString &name)
++    {
++        return name == QStringLiteral("externaltoolsplugin") ? this : nullptr;
++    }
++
++    QAction *externalToolsForDocumentAction(KTextEditor::Document *)
++    {
++        return new QAction(QStringLiteral("External Tools"));
++    }
++};
++
++void FileTreeModelTest::contextMenuEntriesDescribed()
++{
++    FakeMainWindow fakeMainWindow;
++    KTextEditor::MainWindow mainWindow(&fakeMainWindow);
++    DummyDocument document("file:///context-menu-test/document.txt");
++    KateFileTreeModel model(nullptr, nullptr);
++    model.documentOpened(&document);
++    KateFileTreeProxyModel proxy;
++    proxy.setSourceModel(&model);
++    KateFileTree tree(&mainWindow, nullptr);
++    tree.setModel(&proxy);
++
++    // a local document and its folder show all entries, each one must be configurable
++    QSet<QString> shown;
++    const QModelIndex documentIndex = proxy.mapFromSource(model.docIndex(&document));
++    for (const auto &index : {documentIndex, documentIndex.parent()}) {
++        QMenu menu;
++        tree.buildContextMenu(index, menu);
++        for (const auto *action : menu.actions()) {
++            if (!action->isSeparator()) {
++                shown.insert(KateContextMenu::actionKey(action));
++            }
++        }
++    }
++
++    QSet<QString> described;
++    for (const auto &entry : KateFileTree::contextMenuDescription().entries) {
++        described.insert(entry.key);
++    }
++    QCOMPARE(shown, described);
++}
++
++#include "filetree_model_test.moc"
+ #include "moc_filetree_model_test.cpp"
+diff --git a/addons/filetree/autotests/filetree_model_test.h b/addons/filetree/autotests/filetree_model_test.h
+index baa7b08..21d5073 100644
+--- a/addons/filetree/autotests/filetree_model_test.h
++++ b/addons/filetree/autotests/filetree_model_test.h
+@@ -42,6 +42,8 @@ private Q_SLOTS:
+     void rename_data();
+     void rename();
+ 
++    void contextMenuEntriesDescribed();
++
+ private:
+     void walkTree(KateFileTreeModel &model, const QModelIndex &i, ResultNode &node);
+ };
+diff --git a/addons/filetree/katefiletree.cpp b/addons/filetree/katefiletree.cpp
+index 43d73d0..e2fbc1e 100644
+--- a/addons/filetree/katefiletree.cpp
++++ b/addons/filetree/katefiletree.cpp
+@@ -206,7 +206,7 @@ QAction *KateFileTree::setupOption(QActionGroup *group,
+                                    const Func &slot,
+                                    Qt::CheckState checked /* = Qt::Unchecked */)
+ {
+-    auto *new_action = new QAction(icon, text, this);
++    auto *new_action = new QAction(icon, text, group);
+     new_action->setWhatsThis(whatsThis);
+     new_action->setActionGroup(group);
+     new_action->setCheckable(true);
+@@ -294,9 +294,54 @@ void KateFileTree::mouseClicked(const QModelIndex &index)
+     }
+ }
+ 
++KateContextMenu::MenuDescription KateFileTree::contextMenuDescription()
++{
++    return {
++        .id = KateContextMenu::DocumentsMenu,
++        .name = i18n("Documents"),
++        .iconName = QStringLiteral("folder-documents-symbolic"),
++        .entries =
++            {
++                {QStringLiteral("open_with"), i18nc("@action:inmenu", "Open With"), QStringLiteral("system-run")},
++                {QStringLiteral("open"), i18n("Open..."), {}},
++                {QStringLiteral("copy_location"), i18nc("@action:inmenu", "Copy Location"), QStringLiteral("edit-copy-path")},
++                {QStringLiteral("rename"), i18nc("@action:inmenu", "Rename..."), QStringLiteral("edit-rename")},
++                {QStringLiteral("delete"), i18nc("@action:inmenu", "Delete"), QStringLiteral("edit-delete")},
++                {QStringLiteral("reload"), i18nc("@action:inmenu", "Reloa&d"), QStringLiteral("view-refresh")},
++                {QStringLiteral("show_git_history"), i18n("Show Git History"), QStringLiteral("view-history")},
++                {QStringLiteral("pin_document"), i18n("Pin/Unpin Document"), QStringLiteral("pin")},
++                {QStringLiteral("external_tools"), i18n("External Tools"), QStringLiteral("system-run")},
++                {QStringLiteral("open_containing_folder"), i18nc("@action:inmenu", "Open Containing Folder"), QStringLiteral("document-open-folder")},
++                {QStringLiteral("close"), i18nc("@action:inmenu", "Close"), QStringLiteral("document-close")},
++                {QStringLiteral("close_other"), i18nc("@action:inmenu", "Close Other"), QStringLiteral("document-close")},
++                {QStringLiteral("print"), i18n("Print"), QStringLiteral("document-print")},
++                {QStringLiteral("print_preview"), i18n("Print Preview"), QStringLiteral("document-print-preview")},
++                {QStringLiteral("expand_recursively"), i18nc("@action:inmenu", "Expand Recursively"), QStringLiteral("view-list-tree")},
++                {QStringLiteral("collapse_recursively"), i18nc("@action:inmenu", "Collapse Recursively"), QStringLiteral("view-list-tree")},
++                {QStringLiteral("view_mode"), i18nc("@action:inmenu", "View Mode"), {}},
++                {QStringLiteral("sort_by"), i18nc("@action:inmenu", "Sort By"), QStringLiteral("view-sort")},
++                {QStringLiteral("clear_history"), i18nc("@action:inmenu", "Clear History"), QStringLiteral("edit-clear-history")},
++            },
++    };
++}
++
+ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+ {
+-    m_indexContextMenu = indexAt(event->pos());
++    QMenu menu(this);
++    buildContextMenu(indexAt(event->pos()), menu);
++    KateContextMenu::Manager::applyHiddenActions(&menu, KateContextMenu::DocumentsMenu);
++    menu.exec(viewport()->mapToGlobal(event->pos()));
++
++    if (m_previouslySelected.isValid()) {
++        selectionModel()->setCurrentIndex(m_previouslySelected, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
++    }
++
++    event->accept();
++}
++
++void KateFileTree::buildContextMenu(const QModelIndex &index, QMenu &menu)
++{
++    m_indexContextMenu = index;
+     if (m_indexContextMenu.isValid()) {
+         selectionModel()->setCurrentIndex(m_indexContextMenu, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+     }
+@@ -307,12 +352,20 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+     bool isWidgetDir = m_proxyModel->isWidgetDir(m_indexContextMenu);
+     bool isWidget = m_indexContextMenu.data(KateFileTreeModel::WidgetRole).value<QWidget *>() != nullptr;
+ 
++    const auto description = contextMenuDescription();
++    const auto addAction = [this, &description, &menu](const QString &key, Func slot, const QString &whatsThis) {
++        QAction *action = description.createAction(key, &menu);
++        connect(action, &QAction::triggered, this, slot);
++        action->setWhatsThis(whatsThis);
++        return action;
++    };
++
+     // File open action
+     // shown only if the current index is a directory or a doc
+     // opens the file dialog in the parent directory of the doc or the selected dir
+     QAction *fileOpen = nullptr;
+     if (isDir || doc) {
+-        fileOpen = new QAction(i18n("Open..."));
++        fileOpen = description.createAction(QStringLiteral("open"), &menu);
+         auto path = m_indexContextMenu.data(KateFileTreeModel::PathRole).value<QString>();
+         connect(fileOpen, &QAction::triggered, this, [this, path, isDir, doc] {
+             const auto startUrl = isDir ? QUrl::fromLocalFile(QDir(path).absolutePath()) : doc->url();
+@@ -323,52 +376,31 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+         });
+     }
+ 
+-    auto filelistReloadDocument = new QAction(QIcon::fromTheme(QStringLiteral("view-refresh")), i18nc("@action:inmenu", "Reloa&d"), this);
+-    connect(filelistReloadDocument, &QAction::triggered, this, &KateFileTree::slotDocumentReload);
+-    filelistReloadDocument->setWhatsThis(i18n("Reload selected document(s) from disk."));
+-
+-    auto filelistCloseDocument = new QAction(QIcon::fromTheme(QStringLiteral("document-close")), i18nc("@action:inmenu", "Close"), this);
+-    connect(filelistCloseDocument, &QAction::triggered, this, &KateFileTree::slotDocumentClose);
+-    filelistCloseDocument->setWhatsThis(i18n("Close the current document."));
+-
+-    auto filelistExpandRecursive = new QAction(QIcon::fromTheme(QStringLiteral("view-list-tree")), i18nc("@action:inmenu", "Expand Recursively"), this);
+-    connect(filelistExpandRecursive, &QAction::triggered, this, &KateFileTree::slotExpandRecursive);
+-    filelistExpandRecursive->setWhatsThis(i18n("Expand the file list sub tree recursively."));
+-
+-    auto filelistCollapseRecursive = new QAction(QIcon::fromTheme(QStringLiteral("view-list-tree")), i18nc("@action:inmenu", "Collapse Recursively"), this);
+-    connect(filelistCollapseRecursive, &QAction::triggered, this, &KateFileTree::slotCollapseRecursive);
+-    filelistCollapseRecursive->setWhatsThis(i18n("Collapse the file list sub tree recursively."));
+-
+-    auto filelistCloseOtherDocument = new QAction(QIcon::fromTheme(QStringLiteral("document-close")), i18nc("@action:inmenu", "Close Other"), this);
+-    connect(filelistCloseOtherDocument, &QAction::triggered, this, &KateFileTree::slotDocumentCloseOther);
+-    filelistCloseOtherDocument->setWhatsThis(i18n("Close other documents in this folder."));
+-
++    auto filelistReloadDocument = addAction(QStringLiteral("reload"), &KateFileTree::slotDocumentReload, i18n("Reload selected document(s) from disk."));
++    auto filelistCloseDocument = addAction(QStringLiteral("close"), &KateFileTree::slotDocumentClose, i18n("Close the current document."));
++    auto filelistExpandRecursive =
++        addAction(QStringLiteral("expand_recursively"), &KateFileTree::slotExpandRecursive, i18n("Expand the file list sub tree recursively."));
++    auto filelistCollapseRecursive =
++        addAction(QStringLiteral("collapse_recursively"), &KateFileTree::slotCollapseRecursive, i18n("Collapse the file list sub tree recursively."));
++    auto filelistCloseOtherDocument =
++        addAction(QStringLiteral("close_other"), &KateFileTree::slotDocumentCloseOther, i18n("Close other documents in this folder."));
+     auto filelistOpenContainingFolder =
+-        new QAction(QIcon::fromTheme(QStringLiteral("document-open-folder")), i18nc("@action:inmenu", "Open Containing Folder"), this);
+-    connect(filelistOpenContainingFolder, &QAction::triggered, this, &KateFileTree::slotOpenContainingFolder);
+-    filelistOpenContainingFolder->setWhatsThis(i18n("Open the folder this file is located in."));
+-
+-    auto filelistCopyFilename = new QAction(QIcon::fromTheme(QStringLiteral("edit-copy-path")), i18nc("@action:inmenu", "Copy Location"), this);
+-    connect(filelistCopyFilename, &QAction::triggered, this, &KateFileTree::slotCopyFilename);
+-    filelistCopyFilename->setWhatsThis(i18n("Copy path and filename to the clipboard."));
++        addAction(QStringLiteral("open_containing_folder"), &KateFileTree::slotOpenContainingFolder, i18n("Open the folder this file is located in."));
++    auto filelistCopyFilename = addAction(QStringLiteral("copy_location"), &KateFileTree::slotCopyFilename, i18n("Copy path and filename to the clipboard."));
++    auto filelistRenameFile = addAction(QStringLiteral("rename"), &KateFileTree::slotRenameFile, i18n("Rename the selected file."));
++    auto filelistDeleteDocument = addAction(QStringLiteral("delete"), &KateFileTree::slotDocumentDelete, i18n("Close and delete selected file from storage."));
+ 
+-    auto filelistRenameFile = new QAction(QIcon::fromTheme(QStringLiteral("edit-rename")), i18nc("@action:inmenu", "Rename..."), this);
+-    connect(filelistRenameFile, &QAction::triggered, this, &KateFileTree::slotRenameFile);
+-    filelistRenameFile->setWhatsThis(i18n("Rename the selected file."));
+-
+-    auto filelistPrintDocument = KStandardAction::print(this, &KateFileTree::slotPrintDocument, this);
++    // the standard actions keep their own text and icon
++    auto filelistPrintDocument = KateContextMenu::setActionKey(KStandardAction::print(this, &KateFileTree::slotPrintDocument, &menu), QStringLiteral("print"));
+     filelistPrintDocument->setWhatsThis(i18n("Print selected document."));
+ 
+-    auto filelistPrintDocumentPreview = KStandardAction::printPreview(this, &KateFileTree::slotPrintDocumentPreview, this);
++    auto filelistPrintDocumentPreview =
++        KateContextMenu::setActionKey(KStandardAction::printPreview(this, &KateFileTree::slotPrintDocumentPreview, &menu), QStringLiteral("print_preview"));
+     filelistPrintDocumentPreview->setWhatsThis(i18n("Show print preview of current document"));
+ 
+-    auto filelistDeleteDocument = new QAction(QIcon::fromTheme(QStringLiteral("edit-delete")), i18nc("@action:inmenu", "Delete"), this);
+-    connect(filelistDeleteDocument, &QAction::triggered, this, &KateFileTree::slotDocumentDelete);
+-    filelistDeleteDocument->setWhatsThis(i18n("Close and delete selected file from storage."));
+-
+     // setup context menu action groups
+ 
+-    auto *modeGroup = new QActionGroup(this);
++    auto *modeGroup = new QActionGroup(&menu);
+ 
+     auto treeModeAction = setupOption(modeGroup,
+                                       QIcon::fromTheme(QStringLiteral("view-list-tree")),
+@@ -383,7 +415,7 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+                                       i18n("Set view style to List Mode"),
+                                       &KateFileTree::slotListMode);
+ 
+-    auto *sortGroup = new QActionGroup(this);
++    auto *sortGroup = new QActionGroup(&menu);
+ 
+     auto sortByFile = setupOption(sortGroup,
+                                   QIcon(),
+@@ -401,7 +433,7 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+                                           i18n("Sort by Opening Order"),
+                                           &KateFileTree::slotSortOpeningOrder);
+ 
+-    auto customSorting = new QAction(QIcon(), i18n("Custom Sorting"), this);
++    auto customSorting = new QAction(QIcon(), i18n("Custom Sorting"), sortGroup);
+     customSorting->setCheckable(true);
+     customSorting->setActionGroup(sortGroup);
+     connect(customSorting, &QAction::triggered, this, [this] {
+@@ -418,15 +450,12 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+     sortByOpeningOrder->setChecked(sortRole == KateFileTreeModel::OpeningOrderRole);
+     customSorting->setChecked(sortRole == CustomSorting);
+ 
+-    auto resetHistory = new QAction(QIcon::fromTheme(QStringLiteral("edit-clear-history")), i18nc("@action:inmenu", "Clear History"), this);
+-    connect(resetHistory, &QAction::triggered, this, &KateFileTree::slotResetHistory);
+-    resetHistory->setWhatsThis(i18n("Clear edit/view history."));
++    auto resetHistory = addAction(QStringLiteral("clear_history"), &KateFileTree::slotResetHistory, i18n("Clear edit/view history."));
+ 
+-    QMenu menu(this);
+     if (doc) {
+         if (doc->url().isValid()) {
+-            QMenu *openWithMenu = menu.addMenu(i18nc("@action:inmenu", "Open With"));
+-            openWithMenu->setIcon(QIcon::fromTheme(QStringLiteral("system-run")));
++            QMenu *openWithMenu = description.createMenu(QStringLiteral("open_with"), &menu);
++            menu.addMenu(openWithMenu);
+             connect(openWithMenu, &QMenu::aboutToShow, this, [this, openWithMenu]() {
+                 slotFixOpenWithMenu(openWithMenu);
+             });
+@@ -442,8 +471,8 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+ 
+             if (doc->url().isLocalFile()) {
+                 {
+-                    auto a = menu.addAction(i18n("Show Git History"));
+-                    a->setIcon(QIcon::fromTheme(QStringLiteral("view-history")));
++                    auto a = description.createAction(QStringLiteral("show_git_history"), &menu);
++                    menu.addAction(a);
+                     connect(a, &QAction::triggered, this, [doc] {
+                         auto url = doc->url();
+                         if (url.isValid() && url.isLocalFile()) {
+@@ -452,12 +481,14 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+                     });
+                 }
+ 
+-                QAction *pinAction;
++                QAction *pinAction = description.createAction(QStringLiteral("pin_document"), &menu);
+                 if (Utils::isDocumentPinned(doc)) {
+-                    pinAction = menu.addAction(QIcon::fromTheme(QStringLiteral("window-unpin")), i18n("Unpin Document"));
++                    pinAction->setIcon(QIcon::fromTheme(QStringLiteral("window-unpin")));
++                    pinAction->setText(i18n("Unpin Document"));
+                 } else {
+-                    pinAction = menu.addAction(QIcon::fromTheme(QStringLiteral("pin")), i18n("Pin Document"));
++                    pinAction->setText(i18n("Pin Document"));
+                 }
++                menu.addAction(pinAction);
+                 connect(pinAction, &QAction::triggered, this, [doc] {
+                     Utils::togglePinDocument(doc);
+                 });
+@@ -468,6 +499,7 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+                     QMetaObject::invokeMethod(externaltoolsplugin, "externalToolsForDocumentAction", Q_RETURN_ARG(QAction *, a), doc);
+                     if (a) {
+                         a->setParent(&menu);
++                        KateContextMenu::setActionKey(a, QStringLiteral("external_tools"));
+                         menu.addAction(a);
+                     }
+                 }
+@@ -504,11 +536,13 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+     }
+ 
+     menu.addSeparator();
+-    QMenu *view_menu = menu.addMenu(i18nc("@action:inmenu", "View Mode"));
++    QMenu *view_menu = description.createMenu(QStringLiteral("view_mode"), &menu);
++    menu.addMenu(view_menu);
+     view_menu->addAction(treeModeAction);
+     view_menu->addAction(listModeAction);
+ 
+-    QMenu *sort_menu = menu.addMenu(QIcon::fromTheme(QStringLiteral("view-sort")), i18nc("@action:inmenu", "Sort By"));
++    QMenu *sort_menu = description.createMenu(QStringLiteral("sort_by"), &menu);
++    menu.addMenu(sort_menu);
+     sort_menu->addAction(sortByFile);
+     sort_menu->addAction(sortByPath);
+     sort_menu->addAction(sortByOpeningOrder);
+@@ -519,14 +553,6 @@ void KateFileTree::contextMenuEvent(QContextMenuEvent *event)
+     if (m_sourceModel->shadingEnabled()) {
+         menu.addAction(resetHistory);
+     }
+-
+-    menu.exec(viewport()->mapToGlobal(event->pos()));
+-
+-    if (m_previouslySelected.isValid()) {
+-        selectionModel()->setCurrentIndex(m_previouslySelected, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+-    }
+-
+-    event->accept();
+ }
+ 
+ bool KateFileTree::eventFilter(QObject *o, QEvent *e)
+diff --git a/addons/filetree/katefiletree.h b/addons/filetree/katefiletree.h
+index 088d222..6396bd8 100644
+--- a/addons/filetree/katefiletree.h
++++ b/addons/filetree/katefiletree.h
+@@ -6,6 +6,8 @@
+ 
+ #pragma once
+ 
++#include <katecontextmenu.h>
++
+ #include <QIcon>
+ #include <QTreeView>
+ #include <QUrl>
+@@ -33,6 +35,14 @@ public:
+     void setShowCloseButton(bool show);
+     void setMiddleClickToClose(bool value);
+ 
++    /**
++     * Configurable entries of the context menu.
++     */
++    static KateContextMenu::MenuDescription contextMenuDescription();
++
++    /** Populate a context menu for the given index without showing it. */
++    void buildContextMenu(const QModelIndex &index, QMenu &menu);
++
+ public Q_SLOTS:
+     void slotDocumentClose();
+     void slotExpandRecursive();
+diff --git a/addons/filetree/katefiletreeplugin.cpp b/addons/filetree/katefiletreeplugin.cpp
+index 126e57b..e90bdae 100644
+--- a/addons/filetree/katefiletreeplugin.cpp
++++ b/addons/filetree/katefiletreeplugin.cpp
+@@ -11,6 +11,7 @@
+ #include "katefiletreeconfigpage.h"
+ #include "katefiletreemodel.h"
+ #include "katefiletreeproxymodel.h"
++#include <kateapp.h>
+ 
+ #include <ktexteditor/application.h>
+ #include <ktexteditor/view.h>
+@@ -40,10 +41,17 @@ Q_LOGGING_CATEGORY(FILETREE, "kate-filetree", QtWarningMsg)
+ KateFileTreePlugin::KateFileTreePlugin(QObject *parent)
+     : KTextEditor::Plugin(parent)
+ {
++    // allow to configure the entries of the context menu
++    if (auto *app = KateApp::self()) {
++        app->contextMenuManager()->registerMenu(KateFileTree::contextMenuDescription());
++    }
+ }
+ 
+ KateFileTreePlugin::~KateFileTreePlugin()
+ {
++    if (auto *app = KateApp::self()) {
++        app->contextMenuManager()->unregisterMenu(KateContextMenu::DocumentsMenu);
++    }
+     m_settings.save();
+ }
+ 
+diff --git a/addons/project/kateprojectplugin.cpp b/addons/project/kateprojectplugin.cpp
+index b50d70a..1a82c11 100644
+--- a/addons/project/kateprojectplugin.cpp
++++ b/addons/project/kateprojectplugin.cpp
+@@ -10,9 +10,11 @@
+ #include "kateproject.h"
+ #include "kateprojectconfigpage.h"
+ #include "kateprojectpluginview.h"
++#include "kateprojecttreeviewcontextmenu.h"
+ #include "ktexteditor_utils.h"
+ 
+ #include <kateapp.h>
++#include <katecontextmenu.h>
+ 
+ #include <ktexteditor/application.h>
+ #include <ktexteditor/editor.h>
+@@ -138,6 +140,11 @@ KateProjectPlugin::KateProjectPlugin(QObject *parent)
+     // make project plugin variables known to KTextEditor::Editor
+     registerVariables();
+ 
++    // allow to configure the entries of the project tree context menu
++    if (auto *app = KateApp::self()) {
++        app->contextMenuManager()->registerMenu(KateProjectTreeViewContextMenu::description());
++    }
++
+     // forward to meta-object system friendly version
+     connect(this, &KateProjectPlugin::projectCreated, this, &KateProjectPlugin::projectAdded);
+     connect(this, &KateProjectPlugin::pluginViewProjectClosing, this, &KateProjectPlugin::projectRemoved);
+@@ -154,6 +161,9 @@ KateProjectPlugin::KateProjectPlugin(QObject *parent)
+ KateProjectPlugin::~KateProjectPlugin()
+ {
+     unregisterVariables();
++    if (auto *app = KateApp::self()) {
++        app->contextMenuManager()->unregisterMenu(KateContextMenu::ProjectsMenu);
++    }
+ 
+     for (KateProject *project : std::as_const(m_projects)) {
+         delete project;
+diff --git a/addons/project/kateprojectpluginview.cpp b/addons/project/kateprojectpluginview.cpp
+index d93e230..af15adb 100755
+--- a/addons/project/kateprojectpluginview.cpp
++++ b/addons/project/kateprojectpluginview.cpp
+@@ -11,6 +11,7 @@
+ #include "fileutil.h"
+ #include "gitprocess.h"
+ #include "gitwidget.h"
++#include "katecontextmenu.h"
+ #include "kateproject.h"
+ #include "kateprojectinfoview.h"
+ #include "kateprojectinfoviewindex.h"
+@@ -714,6 +715,13 @@ void KateProjectPluginView::slotViewCreated(KTextEditor::View *view)
+      */
+     view->registerCompletionModel(m_plugin->completion());
+ 
++    /**
++     * show Git Hosting below the common editing actions, XMLGUI puts the entries of plugins at the top
++     */
++    connect(view, &KTextEditor::View::contextMenuAboutToShow, this, [](KTextEditor::View *, QMenu *menu) {
++        KateContextMenu::moveActionsToEnd(menu, {QStringLiteral("popup_git_hosting")});
++    });
++
+     /**
+      * remember for this view we need to cleanup!
+      */
+diff --git a/addons/project/kateprojecttreeviewcontextmenu.cpp b/addons/project/kateprojecttreeviewcontextmenu.cpp
+index 620aef8..9db0879 100644
+--- a/addons/project/kateprojecttreeviewcontextmenu.cpp
++++ b/addons/project/kateprojecttreeviewcontextmenu.cpp
+@@ -16,6 +16,7 @@
+ #include "kateprojectplugin.h"
+ #include "kateprojectpluginview.h"
+ #include "kateprojectviewtree.h"
++#include <kateapp.h>
+ 
+ #include <KAuthorized>
+ #include <KIO/OpenFileManagerWindowJob>
+@@ -34,8 +35,8 @@
+ #include <QDesktopServices>
+ #include <QDir>
+ #include <QFileInfo>
+-#include <QIcon>
+ #include <QFutureWatcher>
++#include <QIcon>
+ #include <QInputDialog>
+ #include <QMenu>
+ #include <QMessageBox>
+@@ -112,41 +113,49 @@ void KateProjectTreeViewContextMenu::exec(const QString &filename, const QModelI
+      * Create context menu
+      */
+     QMenu menu(parent);
++    const auto menuDescription = description();
+ 
+     /**
+      * Copy Path, always available, put that to the top
+      */
+-    QAction *copyAction = menu.addAction(QIcon::fromTheme(QStringLiteral("edit-copy-path")), i18n("Copy Location"));
++    QAction *copyAction = menuDescription.createAction(QStringLiteral("copy_location"), &menu);
++    menu.addAction(copyAction);
+ 
+     const bool isRootDirectory = !index.isValid();
+ 
+     QAction *addFile = nullptr;
+     QAction *addFolder = nullptr;
+     if (isRootDirectory || index.data(KateProjectItem::TypeRole).toInt() == KateProjectItem::Directory) {
+-        addFile = menu.addAction(QIcon::fromTheme(QStringLiteral("document-new")), i18n("New File…"));
+-        addFolder = menu.addAction(QIcon::fromTheme(QStringLiteral("folder-new")), i18n("New Folder…"));
++        addFile = menuDescription.createAction(QStringLiteral("new_file"), &menu);
++        addFolder = menuDescription.createAction(QStringLiteral("new_folder"), &menu);
++        menu.addAction(addFile);
++        menu.addAction(addFolder);
+     }
+ 
+     // we can ATM only handle file renames
+     QAction *rename = nullptr;
+     QAction *fileDelete = nullptr;
+     if (index.data(KateProjectItem::TypeRole).toInt() == KateProjectItem::File) {
+-        rename = menu.addAction(QIcon::fromTheme(QStringLiteral("edit-rename")), i18n("&Rename"));
++        rename = menuDescription.createAction(QStringLiteral("rename"), &menu);
++        menu.addAction(rename);
+     }
+ 
+     // allowing to delete the entire project root seems stupid :)
+     if (filename != parent->project()->baseDir()) {
+-        fileDelete = menu.addAction(QIcon::fromTheme(QStringLiteral("delete")), i18n("Delete"));
++        fileDelete = menuDescription.createAction(QStringLiteral("delete"), &menu);
++        menu.addAction(fileDelete);
+     }
+ 
+     /**
+      * File Properties Dialog
+      */
+-    auto filePropertiesAction = menu.addAction(QIcon::fromTheme(QStringLiteral("dialog-object-properties")), i18n("Properties"));
++    auto filePropertiesAction = menuDescription.createAction(QStringLiteral("properties"), &menu);
++    menu.addAction(filePropertiesAction);
+ 
+     QUrl url = QUrl::fromLocalFile(filename);
+     menu.addSeparator();
+-    QMenu *openWithMenu = menu.addMenu(QIcon::fromTheme(QStringLiteral("system-run")), i18n("Open With"));
++    QMenu *openWithMenu = menuDescription.createMenu(QStringLiteral("open_with"), &menu);
++    menu.addMenu(openWithMenu);
+     KateFileActions::prepareOpenWithMenu(url, openWithMenu);
+     openWithMenu->setEnabled(!openWithMenu->isEmpty());
+ 
+@@ -154,7 +163,9 @@ void KateProjectTreeViewContextMenu::exec(const QString &filename, const QModelI
+      * Open external terminal here
+      */
+     if (KateProjectInfoViewTerminal::isLoadable() && KAuthorized::authorize(QStringLiteral("shell_access"))) {
+-        menu.addAction(QIcon::fromTheme(QStringLiteral("terminal")), i18n("Open Internal Terminal Here"), parent, [parent, &filename]() {
++        QAction *internalTerminal = menuDescription.createAction(QStringLiteral("open_internal_terminal"), &menu);
++        menu.addAction(internalTerminal);
++        QObject::connect(internalTerminal, &QAction::triggered, parent, [parent, &filename]() {
+             QFileInfo checkFile(filename);
+             if (checkFile.isFile()) {
+                 parent->openTerminal(checkFile.absolutePath());
+@@ -166,13 +177,15 @@ void KateProjectTreeViewContextMenu::exec(const QString &filename, const QModelI
+ 
+     QAction *terminal = nullptr;
+     if (KAuthorized::authorize(QStringLiteral("shell_access"))) {
+-        terminal = menu.addAction(QIcon::fromTheme(QStringLiteral("utilities-terminal")), i18n("Open External Terminal Here"));
++        terminal = menuDescription.createAction(QStringLiteral("open_external_terminal"), &menu);
++        menu.addAction(terminal);
+     }
+ 
+     /**
+      * Open Containing folder
+      */
+-    auto openContaingFolderAction = menu.addAction(QIcon::fromTheme(QStringLiteral("document-open-folder")), i18n("&Open Containing Folder"));
++    auto openContaingFolderAction = menuDescription.createAction(QStringLiteral("open_containing_folder"), &menu);
++    menu.addAction(openContaingFolderAction);
+ 
+     /**
+      * Git history
+@@ -181,12 +194,13 @@ void KateProjectTreeViewContextMenu::exec(const QString &filename, const QModelI
+     QMenu gitMenu; // must live as long as the maybe filled menu items should live
+     if (GitUtils::isGitRepo(QFileInfo(filename).absolutePath())) {
+         menu.addSeparator();
+-        fileHistory = menu.addAction(i18n("Show Git History"));
+-        fileHistory->setIcon(QIcon::fromTheme(QStringLiteral("view-history")));
++        fileHistory = menuDescription.createAction(QStringLiteral("show_git_history"), &menu);
++        menu.addAction(fileHistory);
+     }
+ 
+     if (QFileInfo(filename).isFile()) {
+-        QMenu *hostingMenu = menu.addMenu(QIcon::fromTheme(QStringLiteral("vcs-branch")), i18n("Git Hosting"));
++        QMenu *hostingMenu = menuDescription.createMenu(QStringLiteral("git_hosting"), &menu);
++        menu.addMenu(hostingMenu);
+         QAction *detectingAction = hostingMenu->addAction(i18n("Detecting Git hosting service…"));
+         detectingAction->setEnabled(false);
+ 
+@@ -221,13 +235,15 @@ void KateProjectTreeViewContextMenu::exec(const QString &filename, const QModelI
+         QMetaObject::invokeMethod(externaltoolsplugin, "externalToolsForDocumentAction", Q_RETURN_ARG(QAction *, a), doc);
+         if (a) {
+             a->setParent(&menu);
++            KateContextMenu::setActionKey(a, QStringLiteral("external_tools"));
+             menu.addAction(a);
+         }
+     }
+ 
+     const int itemType = isRootDirectory ? KateProjectItem::Project : index.data(KateProjectItem::TypeRole).toInt();
+-    Q_EMIT parent->m_pluginView->projectTreeContextMenuAboutToShow(
+-        &menu, QFileInfo(filename).absoluteFilePath(), parent->project()->baseDir(), itemType);
++    Q_EMIT parent->m_pluginView->projectTreeContextMenuAboutToShow(&menu, QFileInfo(filename).absoluteFilePath(), parent->project()->baseDir(), itemType);
++
++    KateContextMenu::Manager::applyHiddenActions(&menu, KateContextMenu::ProjectsMenu);
+ 
+     /**
+      * run menu and handle the triggered action
+@@ -291,3 +307,28 @@ void KateProjectTreeViewContextMenu::exec(const QString &filename, const QModelI
+         }
+     }
+ }
++
++KateContextMenu::MenuDescription KateProjectTreeViewContextMenu::description()
++{
++    return {
++        .id = KateContextMenu::ProjectsMenu,
++        .name = i18n("Projects"),
++        .iconName = QStringLiteral("project-open"),
++        .entries =
++            {
++                {QStringLiteral("copy_location"), i18n("Copy Location"), QStringLiteral("edit-copy-path")},
++                {QStringLiteral("new_file"), i18n("New File…"), QStringLiteral("document-new")},
++                {QStringLiteral("new_folder"), i18n("New Folder…"), QStringLiteral("folder-new")},
++                {QStringLiteral("rename"), i18n("&Rename"), QStringLiteral("edit-rename")},
++                {QStringLiteral("delete"), i18n("Delete"), QStringLiteral("delete")},
++                {QStringLiteral("properties"), i18n("Properties"), QStringLiteral("dialog-object-properties")},
++                {QStringLiteral("open_with"), i18n("Open With"), QStringLiteral("system-run")},
++                {QStringLiteral("open_internal_terminal"), i18n("Open Internal Terminal Here"), QStringLiteral("terminal")},
++                {QStringLiteral("open_external_terminal"), i18n("Open External Terminal Here"), QStringLiteral("utilities-terminal")},
++                {QStringLiteral("open_containing_folder"), i18n("&Open Containing Folder"), QStringLiteral("document-open-folder")},
++                {QStringLiteral("show_git_history"), i18n("Show Git History"), QStringLiteral("view-history")},
++                {QStringLiteral("git_hosting"), i18n("Git Hosting"), QStringLiteral("vcs-branch")},
++                {QStringLiteral("external_tools"), i18n("External Tools"), QStringLiteral("system-run")},
++            },
++    };
++}
+diff --git a/addons/project/kateprojecttreeviewcontextmenu.h b/addons/project/kateprojecttreeviewcontextmenu.h
+index 46fc6e4..1970db2 100644
+--- a/addons/project/kateprojecttreeviewcontextmenu.h
++++ b/addons/project/kateprojecttreeviewcontextmenu.h
+@@ -7,6 +7,8 @@
+ 
+ #pragma once
+ 
++#include <katecontextmenu.h>
++
+ #include <QPoint>
+ #include <QString>
+ 
+@@ -21,4 +23,9 @@ public:
+      * @return project
+      */
+     static void exec(const QString &filename, const QModelIndex &index, const QPoint &pos, KateProjectViewTree *parent);
++
++    /**
++     * Configurable entries of the context menu.
++     */
++    static KateContextMenu::MenuDescription description();
+ };
+diff --git a/apps/lib/CMakeLists.txt b/apps/lib/CMakeLists.txt
+index caf6872..543acb8 100644
+--- a/apps/lib/CMakeLists.txt
++++ b/apps/lib/CMakeLists.txt
+@@ -143,6 +143,7 @@ target_sources(
+     kateapp.cpp
+     kateconfigdialog.cpp
+     kateconfigplugindialogpage.cpp
++    katecontextmenu.cpp
+     katedocmanager.cpp
+     katefileactions.cpp
+     katemainwindow.cpp
+diff --git a/apps/lib/autotests/CMakeLists.txt b/apps/lib/autotests/CMakeLists.txt
+index d8ffa94..05df655 100644
+--- a/apps/lib/autotests/CMakeLists.txt
++++ b/apps/lib/autotests/CMakeLists.txt
+@@ -38,6 +38,7 @@ kate_executable_tests(
+     file_history_tests
+     exec_tests
+     diagnostic_inline_notes_test
++    context_menu_config_test
+ )
+ 
+ # expects some Linux specific idioms
+diff --git a/apps/lib/autotests/kate_view_mgmt_tests.cpp b/apps/lib/autotests/kate_view_mgmt_tests.cpp
+index 2ef4819..fb5b311 100644
+--- a/apps/lib/autotests/kate_view_mgmt_tests.cpp
++++ b/apps/lib/autotests/kate_view_mgmt_tests.cpp
+@@ -849,6 +849,22 @@ void KateViewManagementTests::testTabbarContextMenu()
+ 
+         rightVS->buildContextMenu(0, menu);
+         QVERIFY(!menu.isEmpty());
++
++        // A document menu must expose exactly the entries offered by settings.
++        QStringList describedKeys;
++        for (const auto &entry : KateViewSpace::tabContextMenuDescription(mw).entries) {
++            describedKeys.push_back(entry.key);
++        }
++        QStringList constructedKeys;
++        for (auto *action : menu.actions()) {
++            if (!action->isSeparator()) {
++                constructedKeys.push_back(KateContextMenu::actionKey(action));
++            }
++        }
++        describedKeys.sort();
++        constructedKeys.sort();
++        QCOMPARE(constructedKeys, describedKeys);
++
+         QVERIFY(getAction(menu, "Copy Location")->isEnabled());
+         QVERIFY(getAction(menu, "Copy Filename")->isEnabled());
+         QVERIFY(getAction(menu, "Rename...")->isEnabled());
+@@ -892,6 +908,13 @@ void KateViewManagementTests::testTabbarContextMenu()
+         QMenu menu;
+         leftVS->buildContextMenu(1, menu);
+         QVERIFY(!menu.isEmpty());
++        QStringList widgetKeys;
++        for (auto *action : menu.actions()) {
++            if (!action->isSeparator()) {
++                widgetKeys.push_back(KateContextMenu::actionKey(action));
++            }
++        }
++        QCOMPARE(widgetKeys, QStringList({QStringLiteral("close_tab"), QStringLiteral("close_other_tabs"), QStringLiteral("close_all_tabs")}));
+         auto closeTab = getAction(menu, "Close Tab");
+         QVERIFY(closeTab && closeTab->isEnabled());
+         closeTab->trigger();
+diff --git a/apps/lib/kateapp.cpp b/apps/lib/kateapp.cpp
+index 08c7e75..1ab6875 100644
+--- a/apps/lib/kateapp.cpp
++++ b/apps/lib/kateapp.cpp
+@@ -354,6 +354,11 @@ KateApp *KateApp::self()
+     return appSelf;
+ }
+ 
++KateContextMenu::Manager *KateApp::contextMenuManager()
++{
++    return &m_contextMenuManager;
++}
++
+ void KateApp::initPostApplicationCreation(KAboutData &aboutData)
+ {
+ #ifdef WITH_DBUS
+diff --git a/apps/lib/kateapp.h b/apps/lib/kateapp.h
+index 011ee6e..0493ef6 100644
+--- a/apps/lib/kateapp.h
++++ b/apps/lib/kateapp.h
+@@ -9,6 +9,7 @@
+ 
+ #include <ktexteditor/application.h>
+ 
++#include "katecontextmenu.h"
+ #include "katedocmanager.h"
+ #include "katepluginmanager.h"
+ #include "kateprivate_export.h"
+@@ -199,6 +200,9 @@ public:
+      */
+     KateStashManager *stashManager();
+ 
++    /** Context menu configuration, owned for the lifetime of the application. */
++    KateContextMenu::Manager *contextMenuManager();
++
+     /**
+      * window management
+      */
+@@ -498,6 +502,9 @@ private:
+      */
+     KateDocManager m_docManager;
+ 
++    // Construct before the plugin manager so plugin registration remains valid during teardown.
++    KateContextMenu::Manager m_contextMenuManager;
++
+     /**
+      * plugin manager
+      */
+diff --git a/apps/lib/kateconfigdialog.cpp b/apps/lib/kateconfigdialog.cpp
+index 5a86e8e..8b0d6b8 100644
+--- a/apps/lib/kateconfigdialog.cpp
++++ b/apps/lib/kateconfigdialog.cpp
+@@ -16,10 +16,12 @@
+ 
+ #include "kateapp.h"
+ #include "kateconfigplugindialogpage.h"
++#include "katecontextmenu.h"
+ #include "katedebug.h"
+ #include "katemainwindow.h"
+ #include "katepluginmanager.h"
+ #include "katesessionmanager.h"
++#include "kateviewspace.h"
+ #include "ui_sessionconfigwidget.h"
+ 
+ #include <KActionCollection>
+@@ -28,6 +30,8 @@
+ #include <KLocalizedString>
+ #include <KMessageBox>
+ #include <KSharedConfig>
++#include <KTextEditor/View>
++#include <KXMLGUIFactory>
+ 
+ #include <QCheckBox>
+ #include <QCloseEvent>
+@@ -42,12 +46,15 @@
+ #include <QLabel>
+ #include <QLineEdit>
+ #include <QListView>
++#include <QMenu>
+ #include <QPainter>
+ #include <QScreen>
+ #include <QScrollArea>
+ #include <QScrollBar>
++#include <QSet>
+ #include <QSpinBox>
+ #include <QTimer>
++#include <QTreeWidget>
+ #include <QVBoxLayout>
+ 
+ KateConfigDialog::KateConfigDialog(KateMainWindow *parent)
+@@ -83,6 +90,7 @@ KateConfigDialog::KateConfigDialog(KateMainWindow *parent)
+     // second: add out own config pages
+     // this includes all plugin config pages, added to the bottom
+     addBehaviorPage();
++    addContextMenuPage();
+     addSessionPage();
+     addFeedbackPage();
+ 
+@@ -428,6 +436,108 @@ void KateConfigDialog::addBehaviorPage()
+     layout->addStretch(1); // :-] works correct without autoadd
+ }
+ 
++void KateConfigDialog::addContextMenuPage()
++{
++    auto *page = new QFrame(this);
++    KPageWidgetItem *item = addScrollablePage(page, i18n("Context Menus"));
++    m_allPages.insert(item);
++    item->setHeader(i18n("Context Menus"));
++    item->setIcon(QIcon::fromTheme(QStringLiteral("application-menu")));
++
++    // same layout as the plugins page: edge to edge list with a filter below
++    auto *layout = new QVBoxLayout(page);
++    layout->setSpacing(0);
++    layout->setContentsMargins(0, 0, 0, 0);
++
++    auto *label = new QLabel(i18n("Select which entries should be shown in the context menus:"), page);
++    label->setWordWrap(true);
++    const int margin = style()->pixelMetric(QStyle::PM_LayoutLeftMargin);
++    label->setContentsMargins(margin, margin, margin, margin);
++    layout->addWidget(label);
++
++    m_contextMenuActions = new QTreeWidget(page);
++    m_contextMenuActions->setObjectName(QStringLiteral("contextMenuEntries"));
++    m_contextMenuActions->setHeaderHidden(true);
++    m_contextMenuActions->setSelectionMode(QAbstractItemView::NoSelection);
++    m_contextMenuActions->setUniformRowHeights(true);
++    label->setBuddy(m_contextMenuActions);
++    layout->addWidget(m_contextMenuActions, 1);
++
++    const auto addMenu = [this](const QString &id, const QString &name, const QIcon &icon) {
++        m_hiddenContextMenuActions.insert(id, KateApp::self()->contextMenuManager()->hiddenActions(id));
++        auto *menuItem = new QTreeWidgetItem(m_contextMenuActions, {name});
++        menuItem->setIcon(0, icon);
++        menuItem->setData(0, Qt::UserRole, id);
++        menuItem->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled | Qt::ItemIsAutoTristate);
++        return menuItem;
++    };
++
++    const auto addEntry = [this](QTreeWidgetItem *menuItem, const QString &key, const QString &text, const QIcon &icon) {
++        auto *entryItem = new QTreeWidgetItem(menuItem, {text.isEmpty() ? key : text});
++        entryItem->setIcon(0, icon);
++        entryItem->setData(0, Qt::UserRole, key);
++        entryItem->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
++        const bool hidden = m_hiddenContextMenuActions.value(menuItem->data(0, Qt::UserRole).toString()).contains(key);
++        entryItem->setCheckState(0, hidden ? Qt::Unchecked : Qt::Checked);
++    };
++
++    // the editor context menu is assembled via XMLGUI, list the entries of the current one, this includes the ones added by plugins
++    QTreeWidgetItem *editorItem = addMenu(KateContextMenu::EditorMenu, i18n("Editor"), QIcon::fromTheme(QStringLiteral("accessories-text-editor")));
++    // the menu is shared by all views, the first client defining it creates it, e.g. a plugin before any view exists
++    KTextEditor::View *view = m_mainWindow->activeView();
++    auto *editorMenu = view ? qobject_cast<QMenu *>(m_mainWindow->guiFactory()->container(QStringLiteral("ktexteditor_popup"), nullptr)) : nullptr;
++    const QList<QAction *> actions = editorMenu ? editorMenu->actions() : QList<QAction *>();
++    QSet<QString> listedKeys;
++    for (QAction *action : actions) {
++        const QString key = KateContextMenu::actionKey(action);
++        if (!key.isEmpty() && !listedKeys.contains(key)) {
++            listedKeys.insert(key);
++            addEntry(editorItem, key, KLocalizedString::removeAcceleratorMarker(action->text()), action->icon());
++        }
++    }
++    if (editorItem->childCount() == 0) {
++        auto *hint = new QTreeWidgetItem(editorItem, {i18n("Open a document to configure the entries of this menu.")});
++        hint->setFlags(Qt::NoItemFlags);
++        editorItem->setFlags(Qt::ItemIsEnabled);
++    }
++
++    // menus built on demand describe their entries
++    auto menus = KateApp::self()->contextMenuManager()->registeredMenus();
++    menus.prepend(KateViewSpace::tabContextMenuDescription(m_mainWindow));
++    for (const auto &menu : std::as_const(menus)) {
++        QTreeWidgetItem *menuItem = addMenu(menu.id, menu.name, QIcon::fromTheme(menu.iconName));
++        for (const auto &entry : menu.entries) {
++            addEntry(menuItem, entry.key, KLocalizedString::removeAcceleratorMarker(entry.text), QIcon::fromTheme(entry.iconName));
++        }
++    }
++
++    m_contextMenuActions->expandAll();
++
++    // add filter to allow to search for entries, a matching menu shows all its entries
++    auto *filter = new QLineEdit(page);
++    layout->addWidget(filter);
++    filter->setPlaceholderText(i18n("Filter…"));
++    filter->setClearButtonEnabled(true);
++    filter->setProperty("_breeze_borders_sides", QVariant::fromValue(QFlags{Qt::TopEdge}));
++    connect(filter, &QLineEdit::textChanged, this, [this](const QString &text) {
++        const QString pattern = text.trimmed();
++        for (int i = 0; i < m_contextMenuActions->topLevelItemCount(); ++i) {
++            QTreeWidgetItem *menuItem = m_contextMenuActions->topLevelItem(i);
++            const bool menuMatches = menuItem->text(0).contains(pattern, Qt::CaseInsensitive);
++            bool anyEntryMatches = false;
++            for (int j = 0; j < menuItem->childCount(); ++j) {
++                QTreeWidgetItem *entryItem = menuItem->child(j);
++                const bool entryMatches = menuMatches || entryItem->text(0).contains(pattern, Qt::CaseInsensitive);
++                entryItem->setHidden(!entryMatches);
++                anyEntryMatches = anyEntryMatches || entryMatches;
++            }
++            menuItem->setHidden(!menuMatches && !anyEntryMatches);
++        }
++    });
++
++    connect(m_contextMenuActions, &QTreeWidget::itemChanged, this, &KateConfigDialog::slotChanged);
++}
++
+ void KateConfigDialog::addSessionPage()
+ {
+     KSharedConfig::Ptr config = KSharedConfig::openConfig();
+@@ -700,6 +810,38 @@ void KateConfigDialog::slotApply()
+ 
+         cg.writeEntry("Enable Context ToolView", m_hintViewEnabled->isChecked());
+ 
++        if (m_contextMenuActions) {
++            for (int i = 0; i < m_contextMenuActions->topLevelItemCount(); ++i) {
++                const QTreeWidgetItem *menuItem = m_contextMenuActions->topLevelItem(i);
++                const QString menuId = menuItem->data(0, Qt::UserRole).toString();
++
++                QStringList hidden;
++                QSet<QString> listed;
++                for (int j = 0; j < menuItem->childCount(); ++j) {
++                    const QTreeWidgetItem *entryItem = menuItem->child(j);
++                    const QString key = entryItem->data(0, Qt::UserRole).toString();
++                    if (key.isEmpty()) {
++                        continue;
++                    }
++                    listed.insert(key);
++                    if (entryItem->checkState(0) == Qt::Unchecked) {
++                        hidden.push_back(key);
++                    }
++                }
++
++                // keep hidden entries not available right now, e.g. from currently disabled plugins
++                const QStringList previouslyHidden = m_hiddenContextMenuActions.value(menuId);
++                for (const QString &key : previouslyHidden) {
++                    if (!listed.contains(key) && !hidden.contains(key)) {
++                        hidden.push_back(key);
++                    }
++                }
++
++                KateApp::self()->contextMenuManager()->setHiddenActions(menuId, hidden);
++                m_hiddenContextMenuActions.insert(menuId, hidden);
++            }
++        }
++
+         // patch document modified warn state
+         const QList<KTextEditor::Document *> &docs = KateApp::self()->documentManager()->documentList();
+         for (KTextEditor::Document *doc : docs) {
+diff --git a/apps/lib/kateconfigdialog.h b/apps/lib/kateconfigdialog.h
+index 891a6a1..e7044bd 100644
+--- a/apps/lib/kateconfigdialog.h
++++ b/apps/lib/kateconfigdialog.h
+@@ -26,6 +26,7 @@ class QComboBox;
+ class QSpinBox;
+ class KateMainWindow;
+ class QLineEdit;
++class QTreeWidget;
+ 
+ namespace Ui
+ {
+@@ -69,6 +70,7 @@ protected:
+ 
+ private:
+     void addBehaviorPage();
++    void addContextMenuPage();
+     void addSessionPage();
+     void addPluginsPage();
+     void addFeedbackPage();
+@@ -110,6 +112,8 @@ private:
+     QCheckBox *m_diagnosticsInlineMessages = nullptr;
+     QCheckBox *m_hintViewEnabled = nullptr;
+     QLineEdit *m_pathEdit = nullptr;
++    QTreeWidget *m_contextMenuActions = nullptr;
++    QHash<QString, QStringList> m_hiddenContextMenuActions;
+ 
+     std::unique_ptr<Ui::SessionConfigWidget> sessionConfigUi;
+ 
+diff --git a/apps/lib/kateviewmanager.cpp b/apps/lib/kateviewmanager.cpp
+index 4458354..effe432 100644
+--- a/apps/lib/kateviewmanager.cpp
++++ b/apps/lib/kateviewmanager.cpp
+@@ -10,6 +10,7 @@
+ #include "kateviewmanager.h"
+ 
+ #include "kateapp.h"
++#include "katecontextmenu.h"
+ #include "katedocmanager.h"
+ #include "katemainwindow.h"
+ #include "kateupdatedisabler.h"
+@@ -770,6 +771,11 @@ KTextEditor::View *KateViewManager::createView(KTextEditor::Document *doc, KateV
+     // clang-format on
+     connect(view, &KTextEditor::View::focusIn, this, &KateViewManager::activateSpace);
+ 
++    // hide the context menu entries the user doesn't want to see
++    connect(view, &KTextEditor::View::contextMenuAboutToShow, this, [](KTextEditor::View *, QMenu *menu) {
++        KateApp::self()->contextMenuManager()->applyHiddenActions(menu, KateContextMenu::EditorMenu);
++    });
++
+     Q_EMIT viewCreated(view);
+ 
+     if (!vs) {
+diff --git a/apps/lib/kateviewspace.cpp b/apps/lib/kateviewspace.cpp
+index 42e1cbb..cd6af12 100644
+--- a/apps/lib/kateviewspace.cpp
++++ b/apps/lib/kateviewspace.cpp
+@@ -9,6 +9,7 @@
+ 
+ #include "diffwidget.h"
+ #include "kateapp.h"
++#include "katecontextmenu.h"
+ #include "katedocmanager.h"
+ #include "katefileactions.h"
+ #include "katemainwindow.h"
+@@ -1147,6 +1148,7 @@ void KateViewSpace::showContextMenu(int idx, const QPoint &globalPos)
+ {
+     QMenu menu(this);
+     buildContextMenu(idx, menu);
++    KateApp::self()->contextMenuManager()->applyHiddenActions(&menu, KateContextMenu::TabMenu);
+     if (!menu.isEmpty()) {
+         menu.exec(globalPos);
+     }
+@@ -1162,15 +1164,18 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+     auto docOrWidget = m_tabBar->tabDocument(tabIndex);
+     auto activeView = KTextEditor::Editor::instance()->application()->activeMainWindow()->activeView();
+     auto activeDocument = activeView ? activeView->document() : nullptr; // used for compareUsing which is used with another
++    const auto menuDescription = tabContextMenuDescription(m_viewManager->mainWindow());
+ 
+-    auto aCloseTab = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-close")), i18n("&Close Tab"));
++    auto aCloseTab = menuDescription.createAction(QStringLiteral("close_tab"), &menu);
++    menu.addAction(aCloseTab);
+     connect(aCloseTab, &QAction::triggered, this, [this, tabIndex] {
+         QTimer::singleShot(0, this, [this, tabIndex]() {
+             closeTabRequest(tabIndex);
+         });
+     });
+ 
+-    QAction *aCloseOtherTabs = menu.addAction(i18n("Close &Other Tabs"));
++    QAction *aCloseOtherTabs = menuDescription.createAction(QStringLiteral("close_other_tabs"), &menu);
++    menu.addAction(aCloseOtherTabs);
+     aCloseOtherTabs->setEnabled(m_tabBar->documentList().size() > 1);
+     connect(aCloseOtherTabs, &QAction::triggered, this, [this, docOrWidget] {
+         QTimer::singleShot(0, this, [this, docOrWidget]() {
+@@ -1184,7 +1189,8 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+         });
+     });
+ 
+-    auto aCloseAllTabs = menu.addAction(i18n("Close All &Tabs"));
++    auto aCloseAllTabs = menuDescription.createAction(QStringLiteral("close_all_tabs"), &menu);
++    menu.addAction(aCloseAllTabs);
+     aCloseAllTabs->setEnabled(m_tabBar->documentList().size() > 1);
+     connect(aCloseAllTabs, &QAction::triggered, this, [this] {
+         QTimer::singleShot(0, this, [this]() {
+@@ -1207,6 +1213,7 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+     auto addActionFromCollection = [this](QMenu *m, const char *action_name) {
+         QAction *action = m_viewManager->mainWindow()->action(QLatin1StringView(action_name));
+         auto newAction = m->addAction(action->icon(), action->text());
++        KateContextMenu::setActionKey(newAction, QLatin1StringView(action_name));
+         return newAction;
+     };
+ 
+@@ -1215,7 +1222,8 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+ 
+     menu.addAction(KStandardAction::open(m_viewManager, &KateViewManager::slotDocumentOpen, this));
+ 
+-    QAction *aDetachTab = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-detach")), i18n("D&etach Document"));
++    QAction *aDetachTab = menuDescription.createAction(QStringLiteral("detach_document"), &menu);
++    menu.addAction(aDetachTab);
+     connect(aDetachTab, &QAction::triggered, this, [this, doc] {
+         detachDocument(doc);
+     });
+@@ -1261,14 +1269,13 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+         Qt::QueuedConnection);
+ 
+     menu.addSeparator();
+-    QAction *compare = menu.addAction(i18n("Compare with Active Document"));
+-    compare->setIcon(QIcon::fromTheme(QStringLiteral("vcs-diff")));
++    QAction *compare = menuDescription.createAction(QStringLiteral("compare_with_active_document"), &menu);
++    menu.addAction(compare);
+     connect(compare, &QAction::triggered, this, [this, activeDocument, doc] {
+         DiffWidgetManager::diffDocs(activeDocument, doc, m_viewManager->mainWindow()->wrapper());
+     });
+ 
+-    auto *compareUsing = new QMenu(i18n("Compare with Active Document Using"), &menu);
+-    compareUsing->setIcon(QIcon::fromTheme(QStringLiteral("vcs-diff")));
++    auto *compareUsing = menuDescription.createMenu(QStringLiteral("compare_with_active_document_using"), &menu);
+     menu.addMenu(compareUsing);
+ 
+     if (KateApp::isKate() && !doc->url().isEmpty()) {
+@@ -1280,6 +1287,8 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+             pinAction = menu.addAction(QIcon::fromTheme(QStringLiteral("pin")), i18n("Pin Document"));
+         }
+ 
++        KateContextMenu::setActionKey(pinAction, QStringLiteral("pin_document"));
++
+         connect(pinAction, &QAction::triggered, KateApp::self()->documentManager(), [doc] {
+             KateApp::self()->documentManager()->togglePinDocument(doc);
+         });
+@@ -1317,6 +1326,46 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+     }
+ }
+ 
++KateContextMenu::MenuDescription KateViewSpace::tabContextMenuDescription(KateMainWindow *mainWindow)
++{
++    // entries backed by main window actions use their current text and icon
++    const auto fromCollection = [mainWindow](const QString &name, const QString &fallbackText) {
++        QAction *action = mainWindow ? mainWindow->action(name) : nullptr;
++        if (!action) {
++            return KateContextMenu::Entry{name, fallbackText, QString()};
++        }
++        return KateContextMenu::Entry{name, action->text(), action->icon().name()};
++    };
++
++    KateContextMenu::MenuDescription description{
++        .id = KateContextMenu::TabMenu,
++        .name = i18n("Tab"),
++        .iconName = QStringLiteral("tab-new"),
++        .entries = {},
++    };
++
++    auto &entries = description.entries;
++    entries.push_back({QStringLiteral("close_tab"), i18n("&Close Tab"), QStringLiteral("tab-close")});
++    entries.push_back({QStringLiteral("close_other_tabs"), i18n("Close &Other Tabs"), QString()});
++    entries.push_back({QStringLiteral("close_all_tabs"), i18n("Close All &Tabs"), QString()});
++    entries.push_back(fromCollection(QStringLiteral("reopen_latest_closed_document"), i18n("Reopen Latest Closed Document")));
++    entries.push_back(fromCollection(QStringLiteral("file_open"), i18n("Open…")));
++    entries.push_back({QStringLiteral("detach_document"), i18n("D&etach Document"), QStringLiteral("tab-detach")});
++    entries.push_back(fromCollection(QStringLiteral("file_copy_filepath"), i18n("Copy Location")));
++    entries.push_back(fromCollection(QStringLiteral("file_copy_filename"), i18n("Copy File Name")));
++    entries.push_back(fromCollection(QStringLiteral("file_open_containing_folder"), i18n("Open Containing Folder")));
++    entries.push_back(fromCollection(QStringLiteral("file_properties"), i18n("Properties")));
++    entries.push_back(fromCollection(QStringLiteral("file_rename"), i18n("Rename…")));
++    entries.push_back(fromCollection(QStringLiteral("file_delete"), i18n("Delete")));
++    entries.push_back({QStringLiteral("compare_with_active_document"), i18n("Compare with Active Document"), QStringLiteral("vcs-diff")});
++    entries.push_back({QStringLiteral("compare_with_active_document_using"), i18n("Compare with Active Document Using"), QStringLiteral("vcs-diff")});
++    if (KateApp::isKate()) {
++        entries.push_back({QStringLiteral("pin_document"), i18n("Pin/Unpin Document"), QStringLiteral("pin")});
++    }
++
++    return description;
++}
++
+ void KateViewSpace::saveConfig(KConfig *config, int myIndex, const QString &viewConfGrp)
+ {
+     const QString groupname = QString(viewConfGrp + QStringLiteral("-ViewSpace %1")).arg(myIndex);
+diff --git a/apps/lib/kateviewspace.h b/apps/lib/kateviewspace.h
+index b07ccb0..3a275a0 100644
+--- a/apps/lib/kateviewspace.h
++++ b/apps/lib/kateviewspace.h
+@@ -12,6 +12,7 @@
+ #include <ktexteditor/view.h>
+ 
+ #include "doc_or_widget.h"
++#include "katecontextmenu.h"
+ #include "kateprivate_export.h"
+ #include "katetabbar.h"
+ 
+@@ -243,6 +244,11 @@ public:
+ 
+     void detachDocument(KTextEditor::Document *doc);
+ 
++    /**
++     * Configurable entries of the tab context menu, see buildContextMenu.
++     */
++    static KateContextMenu::MenuDescription tabContextMenuDescription(class KateMainWindow *mainWindow);
++
+ protected:
+     // DND
+     void dragEnterEvent(QDragEnterEvent *e) override;
+diff --git a/doc/kate/configuring.docbook b/doc/kate/configuring.docbook
+index ee1529c..b81a960 100644
+--- a/doc/kate/configuring.docbook
++++ b/doc/kate/configuring.docbook
+@@ -233,6 +233,21 @@ when that file's view receives focus.</para>
+ </variablelist>
+ </sect2>
+ 
++<sect2 id="config-dialog-context-menu">
++<title>Context Menus</title>
++
++<para>This page lists the entries of the context menus of &kate;, grouped by
++menu: the context menu of the editor, of the tabs and, if the corresponding
++plugins are enabled, of the <guilabel>Documents</guilabel> and
++<guilabel>Projects</guilabel> tool views. Uncheck an entry to hide it from the
++context menu. Hidden entries stay available in the main menu and via their
++shortcuts.</para>
++
++<para>The entries of the editor context menu include the ones added by plugins,
++only the entries available in the current window are listed. Entries of plugins
++that are currently disabled keep their setting.</para>
++</sect2>
++
+ <sect2 id="config-dialog-sessions">
+ <title>Session</title>
+ 

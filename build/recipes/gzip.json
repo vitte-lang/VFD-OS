@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": "gzip",
+  "source": "utilities/gzip",
+  "source_mode": "worktree",
+  "required_submodules": ["gnulib"],
+  "revision": "3c44961ec300520b115a9055c30c1169bd29273e",
+  "version": "git-3c44961",
+  "phase": "base",
+  "build_system": "GNU Autotools and Make",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["glibc-target", "gcc-runtime"],
+  "runtime_dependencies": ["glibc-target", "gcc-runtime"],
+  "commands": [
+    {
+      "name": "copy gzip and its pinned Gnulib source",
+      "cwd": "build",
+      "argv": ["rsync", "-a", "--exclude=.git", "{source}/", "{build}/"],
+      "env": {}
+    },
+    {
+      "name": "bootstrap gzip from its pinned Gnulib submodule",
+      "cwd": "build",
+      "argv": ["./bootstrap", "--no-git", "--skip-po"],
+      "env": {"GNULIB_SRCDIR": "{source}/gnulib"}
+    },
+    {
+      "name": "configure gzip for the VFD target",
+      "cwd": "build",
+      "argv": ["./configure", "--host={triplet}", "--prefix=/usr", "--disable-nls"],
+      "env": {}
+    },
+    {
+      "name": "compile gzip",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}"],
+      "env": {}
+    },
+    {
+      "name": "stage gzip in the target root",
+      "cwd": "build",
+      "argv": ["make", "DESTDIR={prefix}", "install"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "usr/bin/gzip" },
+    { "root": "target", "path": "usr/bin/gunzip" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "name": "coreutils",
+  "source": "utilities/coreutils",
+  "source_mode": "worktree",
+  "required_submodules": ["gnulib"],
+  "revision": "4a2b8aa5d3e332fc9cd3230aaff9a6fb65f0389b",
+  "version": "git-4a2b8aa",
+  "phase": "base",
+  "build_system": "GNU Autotools and Make",
+  "license_spdx": "GPL-3.0-or-later",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["glibc-target", "gcc-runtime"],
+  "runtime_dependencies": ["glibc-target", "gcc-runtime"],
+  "commands": [
+    {
+      "name": "copy coreutils and its pinned Gnulib source",
+      "cwd": "build",
+      "argv": ["rsync", "-a", "--exclude=.git", "{source}/", "{build}/"],
+      "env": {}
+    },
+    {
+      "name": "bootstrap coreutils from its pinned Gnulib submodule",
+      "cwd": "build",
+      "argv": ["./bootstrap", "--no-git", "--skip-po"],
+      "env": {"GNULIB_SRCDIR": "{source}/gnulib"}
+    },
+    {
+      "name": "materialize the Gnulib open wrapper with its close declaration",
+      "cwd": "build",
+      "argv": [
+        "python3",
+        "-c",
+        "from pathlib import Path; p=Path('lib/open.c'); s=p.read_text(encoding='utf-8'); marker='#include <sys/stat.h>'; assert s.count(marker)==1; p.unlink(missing_ok=True); p.write_text(s.replace(marker, marker+chr(10)+'#include <unistd.h>', 1), encoding='utf-8')"
+      ],
+      "env": {}
+    },
+    {
+      "name": "configure coreutils for the VFD target",
+      "cwd": "build",
+      "argv": ["./configure", "--host={triplet}", "--prefix=/usr", "--disable-nls"],
+      "env": {}
+    },
+    {
+      "name": "compile coreutils",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}"],
+      "env": {}
+    },
+    {
+      "name": "stage coreutils in the target root",
+      "cwd": "build",
+      "argv": ["make", "DESTDIR={prefix}", "install"],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "usr/bin/ls" },
+    { "root": "target", "path": "usr/bin/cp" },
+    { "root": "target", "path": "usr/bin/mv" },
+    { "root": "target", "path": "usr/bin/rm" }
+  ]
+}

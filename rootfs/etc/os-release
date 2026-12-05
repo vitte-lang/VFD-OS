@@ -1,0 +1,9 @@
+NAME="VFD Voyager"
+PRETTY_NAME="VFD Voyager 49"
+ID=vfdos
+VERSION="Voyager 49"
+VERSION_ID="voyager_49"
+VERSION_CODENAME=voyager_49
+BUILD_ID=live
+ANSI_COLOR="1;34"
+HOME_URL="https://github.com/vitte/VFD-OS"

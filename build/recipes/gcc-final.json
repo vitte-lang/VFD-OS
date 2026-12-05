@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "name": "gcc-final",
+  "source": "toolchain/gcc",
+  "revision": "78d4ac73dd391005b895a6148cd9831e28e1208b",
+  "version": "16.2.0",
+  "phase": "toolchain",
+  "build_system": "GNU Autotools and Make",
+  "license_spdx": "GPL-3.0-or-later WITH GCC-exception-3.1",
+  "install_root": "none",
+  "install_subdir": "",
+  "build_dependencies": ["binutils-gcc-layout", "glibc"],
+  "runtime_dependencies": ["glibc"],
+  "commands": [
+    {
+      "name": "configure final C and C++ GCC",
+      "cwd": "build",
+      "argv": [
+        "{source}/configure",
+        "--target={triplet}",
+        "--prefix={toolchain}",
+        "--with-sysroot={sysroot}",
+        "--with-native-system-header-dir=/usr/include",
+        "--with-gnu-as",
+        "--with-gnu-ld",
+        "--disable-bootstrap",
+        "--disable-nls",
+        "--disable-multilib",
+        "--disable-libsanitizer",
+        "--enable-languages=c,c++",
+        "--enable-threads=posix",
+        "--enable-shared",
+        "--enable-__cxa_atexit",
+        "--enable-clocale=gnu"
+      ],
+      "env": { "GIT_DIR": "/dev/null" }
+    },
+    {
+      "name": "compile final GCC and target libraries",
+      "cwd": "build",
+      "argv": ["make", "-j{jobs}"],
+      "env": { "GIT_DIR": "/dev/null" }
+    },
+    {
+      "name": "install final GCC and target libraries",
+      "cwd": "build",
+      "argv": ["make", "install"],
+      "env": { "GIT_DIR": "/dev/null" }
+    }
+  ],
+  "outputs": [
+    { "root": "toolchain", "path": "bin/x86_64-vfdos-linux-gnu-g++" },
+    { "root": "toolchain", "path": "libexec/gcc/x86_64-vfdos-linux-gnu/16.2.0/cc1plus" }
+  ]
+}

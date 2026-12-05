@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "name": "glibc",
+  "source": "third_party/glibc",
+  "source_mode": "git-archive",
+  "revision": "556261af84e8dcaa7706032f41bdd101a55db0f0",
+  "version": "2.44",
+  "phase": "toolchain",
+  "build_system": "GNU Autoconf and Make",
+  "license_spdx": "LGPL-2.1-or-later",
+  "install_root": "none",
+  "install_subdir": "",
+  "build_dependencies": ["libgcc-bootstrap"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "configure complete glibc",
+      "cwd": "build",
+      "argv": [
+        "{source}/configure",
+        "--prefix=/usr",
+        "--host={triplet}",
+        "--with-headers={sysroot}/usr/include",
+        "--enable-kernel=6.18.66",
+        "--disable-werror"
+      ],
+      "env": {
+        "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc",
+        "AR": "{toolchain}/bin/{triplet}-ar",
+        "LD": "{toolchain}/bin/{triplet}-ld",
+        "NM": "{toolchain}/bin/{triplet}-nm",
+        "OBJCOPY": "{toolchain}/bin/{triplet}-objcopy",
+        "OBJDUMP": "{toolchain}/bin/{triplet}-objdump",
+        "RANLIB": "{toolchain}/bin/{triplet}-ranlib",
+        "STRIP": "{toolchain}/bin/{triplet}-strip"
+      }
+    },
+    {
+      "name": "compile complete glibc",
+      "cwd": "build",
+      "argv": [
+        "make",
+        "-j{jobs}",
+        "CXX=",
+        "AR={toolchain}/bin/{triplet}-ar",
+        "LD={toolchain}/bin/{triplet}-ld",
+        "NM={toolchain}/bin/{triplet}-nm",
+        "OBJCOPY={toolchain}/bin/{triplet}-objcopy",
+        "OBJDUMP={toolchain}/bin/{triplet}-objdump",
+        "RANLIB={toolchain}/bin/{triplet}-ranlib",
+        "STRIP={toolchain}/bin/{triplet}-strip"
+      ],
+      "env": {
+        "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc",
+        "AR": "{toolchain}/bin/{triplet}-ar",
+        "LD": "{toolchain}/bin/{triplet}-ld",
+        "NM": "{toolchain}/bin/{triplet}-nm",
+        "OBJCOPY": "{toolchain}/bin/{triplet}-objcopy",
+        "OBJDUMP": "{toolchain}/bin/{triplet}-objdump",
+        "RANLIB": "{toolchain}/bin/{triplet}-ranlib",
+        "STRIP": "{toolchain}/bin/{triplet}-strip"
+      }
+    },
+    {
+      "name": "install complete glibc into the sysroot",
+      "cwd": "build",
+      "argv": [
+        "make",
+        "CXX=",
+        "install_root={sysroot}",
+        "AR={toolchain}/bin/{triplet}-ar",
+        "LD={toolchain}/bin/{triplet}-ld",
+        "NM={toolchain}/bin/{triplet}-nm",
+        "OBJCOPY={toolchain}/bin/{triplet}-objcopy",
+        "OBJDUMP={toolchain}/bin/{triplet}-objdump",
+        "RANLIB={toolchain}/bin/{triplet}-ranlib",
+        "STRIP={toolchain}/bin/{triplet}-strip",
+        "install"
+      ],
+      "env": {
+        "CC": "{toolchain}/bootstrap/bin/{triplet}-gcc",
+        "AR": "{toolchain}/bin/{triplet}-ar",
+        "LD": "{toolchain}/bin/{triplet}-ld",
+        "NM": "{toolchain}/bin/{triplet}-nm",
+        "OBJCOPY": "{toolchain}/bin/{triplet}-objcopy",
+        "OBJDUMP": "{toolchain}/bin/{triplet}-objdump",
+        "RANLIB": "{toolchain}/bin/{triplet}-ranlib",
+        "STRIP": "{toolchain}/bin/{triplet}-strip"
+      }
+    }
+  ],
+  "outputs": [
+    { "root": "sysroot", "path": "usr/include/stdio.h" },
+    { "root": "sysroot", "path": "usr/lib64/libc.so" },
+    { "root": "sysroot", "path": "lib64/libc.so.6" },
+    { "root": "sysroot", "path": "lib64/ld-linux-x86-64.so.2" },
+    { "root": "sysroot", "path": "usr/lib64/libc_nonshared.a" }
+  ]
+}

@@ -1,0 +1,11 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+COPY ubuntu-24.04-packages.txt /tmp/vfd-host-packages.txt
+RUN apt-get update \
+    && xargs -r apt-get install -y --no-install-recommends < /tmp/vfd-host-packages.txt \
+    && rm -rf /var/lib/apt/lists/* /tmp/vfd-host-packages.txt
+
+WORKDIR /workspace
+ENTRYPOINT ["python3", "/workspace/vfd"]

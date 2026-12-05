@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "vfd-init",
+  "source": "project:rootfs/init.c",
+  "revision": "e670c82727004073ece938a7cb4b7236a48da0c38ebf00fde12145557c26babc",
+  "version": "voyager_49",
+  "phase": "base",
+  "build_system": "VFD init with the GNU C compiler",
+  "license_spdx": "MIT",
+  "install_root": "target",
+  "install_subdir": "",
+  "build_dependencies": ["gcc-final", "glibc-target"],
+  "runtime_dependencies": [],
+  "commands": [
+    {
+      "name": "compile the static VFD live init process",
+      "cwd": "build",
+      "argv": [
+        "{toolchain}/bin/{triplet}-gcc",
+        "-static",
+        "-Os",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-o",
+        "{prefix}/init",
+        "{project}/rootfs/init.c"
+      ],
+      "env": {}
+    }
+  ],
+  "outputs": [
+    { "root": "target", "path": "init" }
+  ]
+}

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: CC0-1.0
+---
+componentName: vfdos
+welcomeStyleCalamares: false
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: VFD Voyager
+  shortProductName: VFD Voyager
+  version: "@IMAGE_VERSION@"
+  shortVersion: "@IMAGE_VERSION@"
+  versionedName: "VFD Voyager @IMAGE_VERSION@"
+  shortVersionedName: "VFD Voyager @IMAGE_VERSION@"
+  bootloaderEntryName: VFD Voyager
+  productUrl: ""
+  supportUrl: ""
+  knownIssuesUrl: ""
+  releaseNotesUrl: ""
+  donateUrl: ""
