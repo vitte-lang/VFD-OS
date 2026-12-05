@@ -1,6 +1,6 @@
 # Audit du dépôt et du graphe de compilation — VFD-OS
 
-- **Date du relevé :** 2026-12-04
+- **Date du relevé :** 2026-12-06
 - **Base :** gitlinks de l’index du dépôt et sources locales présentes
 - **Jeu de sources :** `ed6e8087d21900641577f4c519239214ce1f8c33debe7d6d181dfef2e56f2ee2`
 - **Décisions d’architecture :** [ADR-0001](ADR-0001-bootstrap-platform.md), [ADR-0002](ADR-0002-source-governance.md), [ADR-0003](ADR-0003-build-engine.md), [périmètre du premier build](initial-build-set-v1.md)
@@ -8,32 +8,23 @@
 
 ## Résultat de l’inspection
 
-Le dépôt contient **604 sous-modules Git directs**. Le bootstrap console et le dépôt de paquets couvrent **23 sources `bootstrap-console` et 18 sources `gestion-paquets`**. Le profil cible VFD Voyager 49 ajoute **79 sources `voyager-49-workstation`**, soit **120 sources sélectionnées** au total ; les **484 autres sources restent différées**. Ces 120 chemins sont une sélection de périmètre, pas un graphe de build fermé : les recettes et dépendances transitives restent à écrire et à vérifier.
+Le dépôt contient **606 sous-modules Git directs**. Le bootstrap console et le dépôt de paquets couvrent **23 sources `bootstrap-console` et 18 sources `gestion-paquets`**. Le profil cible VFD Voyager 49 ajoute **79 sources `voyager-49-workstation`**, soit **120 sources sélectionnées** au total ; les **486 autres sources restent différées**. Ces 120 chemins sont une sélection de périmètre, pas un graphe de build fermé : les recettes et dépendances transitives restent à écrire et à vérifier.
 
-Le verrou initial ne contenait que 257 entrées. `architecture/sources.lock.json` et `architecture/submodules-inventory-v1.csv` ont été régénérés à partir des 604 gitlinks actuellement indexés. Sept gitlinks du socle ont été alignés sur les releases retenues dans ADR-0001 ; aucun sous-module n’a été supprimé ou déplacé.
+Le verrou initial ne contenait que 257 entrées. `architecture/sources.lock.json` et `architecture/submodules-inventory-v1.csv` ont été régénérés à partir des 606 gitlinks indexés. Les sept gitlinks du socle restent alignés sur les releases retenues dans ADR-0001 ; FreeCAD et FLOSS ont été ajoutés comme sous-modules directs. Aucun sous-module existant n’a été supprimé ou déplacé.
 
-Parmi les 604 checkouts directs, **600 correspondent au SHA du gitlink indexé**. Quatre sources différées ont un checkout local différent. Elles restent intactes :
+Les **606 checkouts directs correspondent au SHA de leur gitlink indexé**. Les quatre références différées qui divergeaient auparavant ont été alignées sur les HEAD locaux, et les deux nouveaux sous-modules pointent sur leur HEAD présent. Les 120 checkouts sélectionnés correspondent également à leur SHA indexé. La colonne `checkout_status` du CSV contient le contrôle des 606 sources.
 
-| Sous-module | SHA verrouillé | Checkout local |
-| --- | --- | --- |
-| `applications/ark` | `92c7a8d93f94e214612cadb3b600ce88c8541473` | `028d05dc9e4cc867f9f0e3d3494571aa4d82e888` |
-| `applications/cockpit` | `f447659429cda70aa7b9d629ffb7ced254d060de` | `b7de6156607a02d729eb5ed51b0ae618b1afab5c` |
-| `applications/emacs` | `23dceb61f3dfc3c726c8c6752b274d0e62147d35` | `d502a18eb858802b8e79a7b2222ce2f46b6d2c44` |
-| `applications/evolution-data-server` | `878cb6bcc0bc2e3ce9b147d4d81f1d42db0c6ed5` | `fb55127c744e7c7a53b9e4617b41a8aa205d4486` |
-
-Les 120 checkouts sélectionnés correspondent à leur SHA indexé. Les quatre HEAD divergents appartiennent à des sous-modules différés. La colonne `checkout_status` du CSV contient le contrôle des 604 sources.
-
-Le relevé des worktrees trouve **14 sous-modules modifiés localement** parmi les 604 ; leurs changements sont conservés. Trois appartiennent au profil Voyager : `applications/kate` (21 fichiers suivis et 3 non suivis), `firmware/linux-firmware` (66 suivis et 1 non suivi) et `linux`. Les éditions locales initiales du noyau et de Kate sont sauvegardées dans [`local-worktree-backups/`](local-worktree-backups/). Le checkout Linux 6.18.66 reste signalé modifié sur le volume APFS insensible à la casse : ce commit contient des chemins qui ne diffèrent que par la casse, que ce volume ne peut pas représenter simultanément. Il faudra exporter l’arbre Git dans un système de fichiers Linux sensible à la casse avant de compiler le noyau. Le CSV limite les exemples de chaque worktree à 40 entrées pour éviter de recopier d’énormes arbres de fichiers supprimés ou non suivis dans le rapport.
+Le relevé des worktrees trouve **16 sous-modules modifiés localement** parmi les 606. Ces modifications dans les worktrees internes ne sont pas publiées par un `git push` du dépôt parent : le commit VFD-OS ne contient que le SHA de chaque gitlink. Les changements les plus volumineux concernent `runtime/php` (29 123 fichiers suivis modifiés, principalement supprimés), `security/compliance` (14 258) et `applications/freecad` (13 433). Trois worktrees modifiés appartiennent au profil Voyager : `applications/kate` (21 fichiers suivis et 3 non suivis), `firmware/linux-firmware` (66 suivis et 1 non suivi) et `linux`. Les éditions locales initiales du noyau et de Kate sont sauvegardées dans [`local-worktree-backups/`](local-worktree-backups/). Le checkout Linux 6.18.66 reste signalé modifié sur le volume APFS insensible à la casse : ce commit contient des chemins qui ne diffèrent que par la casse, que ce volume ne peut pas représenter simultanément. Il faudra exporter l’arbre Git dans un système de fichiers Linux sensible à la casse avant de compiler le noyau. Le CSV limite les exemples de chaque worktree à 40 entrées pour éviter de recopier d’énormes arbres de fichiers supprimés ou non suivis dans le rapport.
 
 ## Méthode et limites de l’inventaire des dépendances
 
-`scripts/audit-source-dependencies.py` inspecte les fichiers de build et manifestes à la racine de chacun des 604 sous-modules. Il relève les systèmes de build et les dépendances nommées dans CMake, Meson, Autotools, Cargo, Go, npm, Python, Bazel et les fichiers de paquet disponibles. Le CSV conserve les noms déclarés, les fichiers de preuve, les noms associés à un autre sous-module du dépôt et les noms sans correspondance directe.
+`scripts/audit-source-dependencies.py` inspecte les fichiers de build et manifestes à la racine de chacun des 606 sous-modules. Il relève les systèmes de build et les dépendances nommées dans CMake, Meson, Autotools, Cargo, Go, npm, Python, Bazel et les fichiers de paquet disponibles. Le CSV conserve les noms déclarés, les fichiers de preuve, les noms associés à un autre sous-module du dépôt et les noms sans correspondance directe.
 
 Ce relevé est statique. Pour les 120 composants sélectionnés, il trouve un fichier de build racine pour 118 composants et 1 044 occurrences de noms sans correspondance directe avec un sous-module du dépôt. Ces occurrences ne sont pas 1 044 dépendances obligatoires : le scanner ne sait pas séparer complètement les cibles CMake importées, les bibliothèques hôte, les options facultatives et les exigences actives. Un nom correspondant à une source du dépôt n’est pas nécessairement activé dans le build. Les sous-modules imbriqués dans les sources amont ne sont pas ajoutés au verrou du dépôt racine par ce scanner. La fermeture transitive n’est acquise qu’après sélection explicite des options, recettes versionnées et compilation propre.
 
 Les listes du CSV montrent des projets utilisant plusieurs systèmes de build à la fois, souvent pour des composants ou plateformes différents. Il ne faut donc pas appliquer le même jeu de dépendances à chaque projet, ni compiler automatiquement tous les répertoires du dépôt.
 
-L’inspection récursive compte **1 202 gitlinks** au total : les 604 directs et 598 sous-modules imbriqués. Le rapport [récursif](recursive-submodule-status-v1.csv) enregistre **603 correspondances**, **7 HEAD divergents** et **592 sous-modules imbriqués non initialisés**. Les sept divergences incluent quatre checkouts directs différés et trois gitlinks visibles seulement dans le checkout local divergent de Cockpit. Les sous-modules imbriqués ne sont pas initialisés automatiquement : six utilitaires GNU retenus (coreutils, findutils, grep, gzip, sed, tar) ont notamment besoin de leurs gitlinks Gnulib avant bootstrap, et la fermeture récursive OpenSSL/RPM doit être activée au cas par cas.
+L’inspection récursive compte **1 204 gitlinks** au total : les 606 directs et 598 sous-modules imbriqués. Le rapport [récursif](recursive-submodule-status-v1.csv) enregistre **616 correspondances**, **3 HEAD divergents** et **585 sous-modules non initialisés**. Les trois divergences sont des sous-modules imbriqués de Cockpit. Parmi les sous-modules non initialisés, 17 appartiennent au périmètre initial de build. Six utilitaires GNU retenus (coreutils, findutils, grep, gzip, sed, tar) ont notamment besoin de leurs gitlinks Gnulib avant bootstrap, et la fermeture récursive OpenSSL/RPM doit être activée au cas par cas.
 
 ## Incompatibilités de versions avec l’architecture retenue
 
@@ -63,7 +54,7 @@ Les fichiers amont actuels déclarent les besoins suivants :
 - **DNF5 5.4.8.0** déclare `librepo`, fmt, json-c, OpenSSL, libsolv, SQLite et toml11. Ses choix de build activent aussi par défaut ACL, ModuleMD, l’intégration systemd/D-Bus et les tests.
 - **createrepo_c** exige BZip2, curl, libxml2, OpenSSL, zlib, GLib/GIO, liblzma, SQLite, RPM et zstd. Ses options activent par défaut zchunk et ModuleMD.
 
-| Dépendance | Situation dans les 604 sources directes | Conséquence |
+| Dépendance | Situation dans les 606 sources directes | Conséquence |
 | --- | --- | --- |
 | `popt` | Absente | Bloque RPM dans sa configuration amont actuelle |
 | `file` / `libmagic` | Absente | Bloque RPM dans sa configuration amont actuelle |
@@ -87,7 +78,7 @@ Certaines sources nécessaires à des fonctionnalités optionnelles sont déjà 
 ### Base console et image installable
 
 - `system/kbd` n’est pas présent. Calamares et le contrat de l’image live demandent `ckbcomp` ; cette source devient nécessaire au jalon ISO graphique.
-- Le périmètre console de 41 sources ne comprend pas certaines bibliothèques situées ailleurs dans les 604 liens. Les dépendances de systemd, PAM et shadow doivent être fixées selon les options retenues ; leur simple présence dans la branche différée ne suffit pas.
+- Le périmètre console de 41 sources ne comprend pas certaines bibliothèques situées ailleurs dans les 606 liens. Les dépendances de systemd, PAM et shadow doivent être fixées selon les options retenues ; leur simple présence dans la branche différée ne suffit pas.
 - Le bureau Vitte (`desktop/vitte-desktop`, `desktop/vitte-shell`, `desktop/vitte-gui`) reste absent. Cela ne bloque pas Plasma, bureau choisi pour la première image graphique.
 - L’audit historique `missing-submodules-v1.md` a été effectué sur l’ancienne base de 257. Plusieurs propositions y sont déjà résolues dans l’inventaire courant ; par exemple `fmt` est maintenant présent sous un autre chemin. Ce fichier est conservé comme trace de l’audit initial, pas comme état actuel de la fermeture des dépendances.
 

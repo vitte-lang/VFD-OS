@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_set_sha256": "ed6e8087d21900641577f4c519239214ce1f8c33debe7d6d181dfef2e56f2ee2",
+  "source_set_sha256": "932036301a38fe1a58ff161fb720a25f19eb312e6f0446c24b1d6f20a511532e",
   "source_set_hash_inputs": "SHA-256 sur les lignes triées path<TAB>upstream_url<TAB>gitlink_SHA, avec LF final; les branch_hint sont exclus car non exécutoires.",
   "revision_policy": "Chaque révision est le SHA complet du gitlink indexé avec son URL amont. Les branches .gitmodules sont des indications de mise à jour seulement.",
   "build_scope_policy": "Le bootstrap-console, la gestion-paquets et les composants source_roots du profil VFD Voyager 49 sont sélectionnés. Les dépendances transitives restent bloquantes tant qu’elles n’ont pas de recette et une source verrouillée.",
@@ -15,7 +15,7 @@
     {
       "path": "applications/ark",
       "url": "https://github.com/KDE/ark.git",
-      "revision": "92c7a8d93f94e214612cadb3b600ce88c8541473",
+      "revision": "028d05dc9e4cc867f9f0e3d3494571aa4d82e888",
       "branch_hint": null,
       "build_scope": "différé"
     },
@@ -36,7 +36,7 @@
     {
       "path": "applications/cockpit",
       "url": "https://github.com/cockpit-project/cockpit.git",
-      "revision": "f447659429cda70aa7b9d629ffb7ced254d060de",
+      "revision": "b7de6156607a02d729eb5ed51b0ae618b1afab5c",
       "branch_hint": null,
       "build_scope": "différé"
     },
@@ -64,7 +64,7 @@
     {
       "path": "applications/emacs",
       "url": "https://github.com/emacs-mirror/emacs.git",
-      "revision": "23dceb61f3dfc3c726c8c6752b274d0e62147d35",
+      "revision": "d502a18eb858802b8e79a7b2222ce2f46b6d2c44",
       "branch_hint": null,
       "build_scope": "différé"
     },
@@ -78,8 +78,15 @@
     {
       "path": "applications/evolution-data-server",
       "url": "https://github.com/GNOME/evolution-data-server.git",
-      "revision": "878cb6bcc0bc2e3ce9b147d4d81f1d42db0c6ed5",
+      "revision": "fb55127c744e7c7a53b9e4617b41a8aa205d4486",
       "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "applications/freecad",
+      "url": "https://github.com/FreeCAD/FreeCAD.git",
+      "revision": "5b7271517f618e0fee69139f05089be2a436e10f",
+      "branch_hint": "main",
       "build_scope": "différé"
     },
     {
@@ -2208,6 +2215,13 @@
       "url": "https://github.com/firewalld/firewalld.git",
       "revision": "399a21f2a631adb5ca436897f740442f6140260d",
       "branch_hint": null,
+      "build_scope": "différé"
+    },
+    {
+      "path": "security/floss",
+      "url": "https://github.com/mandiant/flare-floss.git",
+      "revision": "e7ee06b44ab91e1f0dcbc9c23ecfa844694504dd",
+      "branch_hint": "master",
       "build_scope": "différé"
     },
     {

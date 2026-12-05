@@ -1811,3 +1811,11 @@
 [submodule "applications/evolution-data-server"]
 	path = applications/evolution-data-server
 	url = https://github.com/GNOME/evolution-data-server.git
+[submodule "applications/freecad"]
+	path = applications/freecad
+	url = https://github.com/FreeCAD/FreeCAD.git
+	branch = main
+[submodule "security/floss"]
+	path = security/floss
+	url = https://github.com/mandiant/flare-floss.git
+	branch = master
